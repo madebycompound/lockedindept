@@ -17,6 +17,11 @@
 .steps li span:last-child{font-size:26px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .steps li.now{border-top-color:var(--yellow);color:var(--yellow);font-size:150px}
 .steps li.now span:last-child{color:var(--yellow)}
+.rows10{list-style:none;margin:44px 0 0;padding:0}
+.rows10 li{display:flex;align-items:baseline;gap:28px;padding:24px 0;border-top:2px solid #3a3a38;font-size:38px;font-weight:500}
+.rows10 li:last-child{border-bottom:2px solid #3a3a38}
+.rows10 li b{font-weight:800;font-size:50px;letter-spacing:-.03em;flex:0 0 300px}
+.rows10 li span{color:#B9B8B3}
 </style>
 <body>
 <section class="s ink" id="s1">
@@ -81,6 +86,20 @@
 <p class="lbl y" style="justify-content:flex-start;margin-top:48px">Now</p>
 <p class="big y" style="font-size:98px;margin-top:14px;line-height:.9">A team.<br>Ideal clients.<br>A £40K month.</p>
 </div>
+</section>
+<!-- Frame 10: context for the 90 days. No price. -->
+<section class="s ink" id="s10">
+<p class="lbl"><span>Coming 1 January</span><span>The 90 days</span></p>
+<div>
+<p class="big" style="font-size:150px">Locked in.<br>Not locked<br><span class="y">away.</span></p>
+<p class="sub" style="font-size:41px;margin-top:40px">Locking in shouldn't mean going missing on the people you love, or making money while you run your body into the ground.</p>
+<ul class="rows10">
+<li><b>Money.</b><span>What the life costs, what you charge.</span></li>
+<li><b>Expertise.</b><span>So clients come to you.</span></li>
+<li><b>Capacity.</b><span>Body and being, every day.</span></li>
+</ul>
+</div>
+<p class="sub" style="font-size:40px">A 90 day group programme for creatives who are burnt out, underpaid or both. <b class="y">Reply 90 and I'll send you the details.</b></p>
 </section>
 <script>
 const q=new URLSearchParams(location.search).get('s');
