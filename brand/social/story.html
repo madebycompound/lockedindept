@@ -39,11 +39,16 @@
 <p class="big" style="font-size:168px">Locked in.<br>Not<br>locked<br>away.</p>
 <p class="sub">Founding cohort. £697 until 20 December, then £1,497.<br><b>Link below.</b></p>
 </section>
+<!-- Frame 4: the number over a portrait. Type sits in the lower half so the face stays clear. -->
+<section class="s ink" id="s4" data-scrim="linear-gradient(180deg,rgba(11,11,11,.35) 0%,rgba(11,11,11,0) 14%,rgba(11,11,11,0) 48%,rgba(11,11,11,.8) 66%,rgba(11,11,11,.92) 100%)">
+<p class="lbl"><span>Case 001</span><span>Josh Gore / Filmmaker</span></p>
+<div><p class="big y" style="font-size:330px" id="n4">£40K</p><p class="big" style="font-size:96px;margin-top:22px">collected<br>in November.</p><p class="sub" style="margin-top:36px;font-size:40px">He started with me at £500 shoots.</p></div>
+</section>
 <script>
 const q=new URLSearchParams(location.search).get('s');
 if(q){document.querySelectorAll('.s').forEach(e=>{if(e.id!=='s'+q)e.remove()});document.body.style.background='#0B0B0B';}
 // ?clear=1 drops the background so a frame can sit over footage (a dark scrim keeps the type readable).
-if(new URLSearchParams(location.search).get('clear')){document.documentElement.style.background='transparent';document.body.style.background='transparent';document.querySelectorAll('.s').forEach(e=>e.style.background='linear-gradient(180deg,rgba(11,11,11,.55) 0%,rgba(11,11,11,.35) 30%,rgba(11,11,11,.7) 60%,rgba(11,11,11,.9) 100%)');}
+if(new URLSearchParams(location.search).get('clear')){document.documentElement.style.background='transparent';document.body.style.background='transparent';document.querySelectorAll('.s').forEach(e=>e.style.background=e.dataset.scrim||'linear-gradient(180deg,rgba(11,11,11,.55) 0%,rgba(11,11,11,.35) 30%,rgba(11,11,11,.7) 60%,rgba(11,11,11,.9) 100%)');}
 const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
 window.setT=t=>{const n=document.getElementById('n');if(n)n.textContent='£'+Math.round(40*ease((t-0.3)/1.8))+'K';};
 </script>
