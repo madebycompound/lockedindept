@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8">
+<!-- Locked In Dept. story frames, 1080x1920. ?s=1|2|3 shows one frame. setT(t) drives the count on frame 1.
+     Top 260px and bottom 360px are kept clear for Instagram's own interface and a link sticker. -->
+<style>
+@font-face{font-family:Archivo;font-weight:500;src:url(/fonts/archivo-500.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:800;src:url(/fonts/archivo-800.woff2) format('woff2')}
+:root{--ink:#0B0B0B;--paper:#ECEBE7;--yellow:#E8FF2A;--mute:#8E8D88}
+*{box-sizing:border-box}html,body{margin:0;background:#333}
+.s{width:1080px;height:1920px;padding:260px 72px 360px;font-family:Archivo,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.ink{background:var(--ink);color:var(--paper)}.yel{background:var(--yellow);color:var(--ink)}
+.lbl{font-size:26px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin:0;display:flex;justify-content:space-between}
+.big{font-weight:800;text-transform:uppercase;letter-spacing:-.055em;line-height:.86;margin:0}
+.sub{font-size:46px;line-height:1.25;font-weight:500;margin:0}
+.y{color:var(--yellow)}.m{color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;font-weight:800;letter-spacing:-.04em;line-height:1}
+.steps li{display:flex;justify-content:space-between;align-items:baseline;padding:34px 0;border-top:2px solid #3a3a38;font-size:78px}
+.steps li span:last-child{font-size:26px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.steps li.now{border-top-color:var(--yellow);color:var(--yellow);font-size:150px}
+.steps li.now span:last-child{color:var(--yellow)}
+</style>
+<body>
+<section class="s ink" id="s1">
+<p class="lbl"><span>Case 001</span><span>Josh Gore / Filmmaker</span></p>
+<div><p class="big y" style="font-size:356px" id="n">£40K</p><p class="big" style="font-size:112px;margin-top:28px">collected<br>in November.</p></div>
+<p class="sub">One month. Cash in the bank.<br><span class="m">He started with me at £500 shoots.</span></p>
+</section>
+<section class="s ink" id="s2">
+<p class="lbl"><span>Case 001</span><span>How it went</span></p>
+<ul class="steps">
+<li><span>£500</span><span>Per shoot</span></li>
+<li><span>£5K</span><span>Monthly retainers</span></li>
+<li><span>£25K</span><span>Months, with a team</span></li>
+<li class="now"><span>£40K</span><span>November 2026</span></li>
+</ul>
+<p class="sub">When we started he was nearly burnt out and charging project to project.</p>
+</section>
+<section class="s yel" id="s3">
+<p class="lbl"><span>Locked In Dept.</span><span>The 90 days</span></p>
+<p class="big" style="font-size:168px">Locked in.<br>Not<br>locked<br>away.</p>
+<p class="sub">Founding cohort. £697 until 20 December, then £1,497.<br><b>Link below.</b></p>
+</section>
+<script>
+const q=new URLSearchParams(location.search).get('s');
+if(q){document.querySelectorAll('.s').forEach(e=>{if(e.id!=='s'+q)e.remove()});document.body.style.background='#0B0B0B';}
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+window.setT=t=>{const n=document.getElementById('n');if(n)n.textContent='£'+Math.round(40*ease((t-0.3)/1.8))+'K';};
+</script>
+</body>
