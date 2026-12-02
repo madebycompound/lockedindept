@@ -570,5 +570,6 @@ document.querySelectorAll('canvas.g').forEach(c=>{
 const cs=document.querySelectorAll('.count'); if(!reduce&&'IntersectionObserver' in window){cs.forEach(el=>{const to=+el.dataset.to; el.textContent='0'; new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();const s0=performance.now();(function f(n){const u=Math.min(1,(n-s0)/1400);el.textContent=Math.round(to*ease(u));if(u<1)requestAnimationFrame(f);})(s0);}},{threshold:.5}).observe(el);});}
 })();
 </script>
+<script src="/grain.js" defer></script>
 </body>
 </html>
