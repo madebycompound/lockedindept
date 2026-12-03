@@ -1,0 +1,152 @@
+<!doctype html><meta charset="utf-8">
+<!-- Locked In Dept. app tease for stories. 1080x1920, 15s. Every frame is a pure function of time: setT(seconds).
+     A phone runs the v2 flow: one next action, one-tap ritual, close the day, score counts up, weekly recap. Figures are examples. -->
+<style>
+@font-face{font-family:Archivo;font-weight:500;src:url(/fonts/archivo-500.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:800;src:url(/fonts/archivo-800.woff2) format('woff2')}
+:root{--ink:#0B0B0B;--paper:#ECEBE7;--yellow:#E8FF2A;--mute:#9D9C97;--line:#2A2A2A;--card:#161616}
+*{box-sizing:border-box}html,body{margin:0;background:#0B0B0B}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:Archivo,Helvetica,Arial,sans-serif;font-weight:500}
+.lbl{font-size:26px;letter-spacing:.08em;text-transform:uppercase}
+.big{font-weight:800;text-transform:uppercase;letter-spacing:-.055em;line-height:.86;margin:0}
+.full{position:absolute;inset:0;padding:270px 72px 380px;display:flex;flex-direction:column;justify-content:space-between}
+#cap{position:absolute;left:72px;right:72px;top:236px}
+#cap .big{font-size:88px;margin-top:16px}
+#phone{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;background:var(--ink);border:3px solid #3A3A38;border-radius:44px;overflow:hidden}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ink);color:var(--paper)}
+.top{padding:44px 20px 0;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.p{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.h{font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.88;margin:0}
+.btn{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 18px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:92px;padding:14px;background:var(--card);border:1px solid var(--line)}
+.tile.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.tile b{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:.95;text-transform:uppercase}
+.row{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid currentColor;font-size:16px}
+.row b{font-weight:800}
+.fld{border-bottom:2px solid #3A3A38;padding:12px 0;font-size:19px;font-weight:800;letter-spacing:-.02em;min-height:48px}
+.bar{height:5px;background:#CFCEC9;margin-top:6px}.bar i{display:block;height:5px;background:var(--ink)}
+#tap{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:rgba(236,235,231,.45);border:2px solid rgba(11,11,11,.5);opacity:0;pointer-events:none}
+</style>
+<body>
+<div id="stage">
+
+<div id="cap"><p class="lbl" style="margin:0;color:var(--mute)" id="capl">Locked In Dept. / The app</p><p class="big" id="capt"></p></div>
+
+<div id="phone">
+<!-- TODAY -->
+<div class="scr" id="today">
+<div class="top"><span>Thu 3 Dec / Day 12</span><span>Streak 9</span></div>
+<div id="card" style="margin:14px 20px 0;padding:20px 18px 18px;background:var(--yellow);color:var(--ink);display:flex;flex-direction:column;gap:14px;min-height:250px">
+<div class="p" style="display:flex;justify-content:space-between"><span>Next</span><span id="cwhen"></span></div>
+<div class="h" style="font-size:44px;line-height:.9;flex-grow:1" id="ctitle"></div>
+<div style="font-size:14px;line-height:1.35" id="cwhy"></div>
+<div class="btn" id="cbtn" style="background:var(--ink);color:var(--paper)"><span id="ccta"></span><span>→</span></div>
+</div>
+<div style="padding:26px 20px 0;display:flex;justify-content:space-between;align-items:baseline"><div class="h" style="font-size:20px;letter-spacing:-.03em">The ritual</div><span class="p" style="color:var(--mute)">One tap each</span></div>
+<div style="padding:10px 20px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="tile" id="t-mind"><span class="p"></span><b>Feed the mind</b></div>
+<div class="tile" id="t-calm"><span class="p"></span><b>Calm the body</b></div>
+<div class="tile" id="t-move"><span class="p"></span><b>Move the body</b></div>
+<div class="tile" id="t-fuel"><span class="p"></span><b>Fuel the body</b></div>
+</div>
+<div style="margin:auto 20px 0;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:30px"><span class="p" style="color:var(--mute)">Locked In score this week</span><span style="font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1" id="tscore"></span></div>
+</div>
+
+<!-- CLOSE THE DAY -->
+<div class="scr" id="close">
+<div class="top"><span>← Today</span><span>About 60 seconds</span></div>
+<div class="h" style="font-size:56px;letter-spacing:-.055em;line-height:.86;margin:14px 20px 0">Close<br>the day.</div>
+<div style="padding:30px 20px 0;display:flex;flex-direction:column;gap:22px">
+<div><div class="p" style="color:var(--mute)">01 / Today's win</div><div class="fld" id="f1"></div></div>
+<div><div class="p" style="color:var(--mute)">02 / Today I'm grateful for</div><div class="fld" id="f2"></div></div>
+<div><div class="p" style="color:var(--mute)">03 / Today's insight</div><div class="fld" id="f3"></div></div>
+</div>
+<div style="padding:0 20px 34px;margin-top:auto"><div class="btn" id="closebtn" style="min-height:64px;background:var(--yellow);color:var(--ink);font-size:15px"><span>Close the day</span><span>→</span></div></div>
+</div>
+
+<!-- DAY CLOSED -->
+<div class="scr" id="finish" style="background:var(--yellow);color:var(--ink)">
+<div class="top" style="color:var(--ink)"><span>Thu 3 Dec</span><span>Day 12 of 90</span></div>
+<div class="h" style="font-size:56px;letter-spacing:-.055em;line-height:.86;margin:14px 20px 0">Day<br>closed.</div>
+<div style="margin:26px 20px 0"><div class="p">Locked In score</div>
+<div style="display:flex;align-items:flex-end;gap:12px"><div style="font-size:236px;font-weight:800;letter-spacing:-.07em;line-height:.8" id="fscore">72</div><div style="padding-bottom:6px;font-size:22px;font-weight:800;letter-spacing:-.03em">+6<br><span class="p" style="font-weight:500">today</span></div></div></div>
+<div style="margin:30px 20px 0"><div class="row" style="border-top-width:2px"><span>Streak</span><b>10 days</b></div><div class="row"><span>Ritual</span><b>4 of 4</b></div><div class="row" style="border-bottom:1px solid"><span>Money move</span><b>Sent</b></div></div>
+</div>
+
+<!-- WEEKLY RECAP -->
+<div class="scr" id="recap">
+<div class="top"><span>← Today</span><span>Your week, ready to share</span></div>
+<div style="margin:14px 40px 0;padding:22px 20px 18px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;gap:14px;flex-grow:1">
+<div class="p" style="display:flex;justify-content:space-between;font-size:10px"><span>Locked In Dept.</span><span>Week 2 of 13</span></div>
+<div><div style="font-size:168px;font-weight:800;letter-spacing:-.07em;line-height:.8">82</div><div class="h" style="margin-top:10px;font-size:22px;letter-spacing:-.04em;line-height:.95">Locked in.<br>Not locked away.</div></div>
+<div style="font-size:13px;margin-top:auto">
+<div style="padding:9px 0;border-top:2px solid var(--ink)"><div style="display:flex;justify-content:space-between"><span>Business</span><b>74</b></div><div class="bar"><i id="b1"></i></div></div>
+<div style="padding:9px 0;border-top:1px solid var(--ink)"><div style="display:flex;justify-content:space-between"><span>Body</span><b>80</b></div><div class="bar"><i id="b2"></i></div></div>
+<div style="padding:9px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)"><div style="display:flex;justify-content:space-between"><span>Being</span><b>92</b></div><div class="bar"><i id="b3"></i></div></div>
+</div>
+</div>
+<div style="padding:14px 20px 34px"><div class="btn" style="min-height:60px;background:var(--yellow);color:var(--ink)"><span>Share to stories</span><span>→</span></div></div>
+</div>
+<div id="tap"></div>
+</div>
+
+<!-- INTRO -->
+<div class="full" id="intro" style="background:var(--ink)">
+<p class="lbl" style="margin:0;display:flex;justify-content:space-between"><span>Locked In Dept.</span><span>Preview</span></p>
+<div><p class="big" style="font-size:206px" id="i1">The 60<br>second<br><span style="color:var(--yellow)">day.</span></p></div>
+<p style="margin:0;font-size:46px;line-height:1.25" id="i2">I've been building an app.</p>
+</div>
+
+<!-- END -->
+<div class="full" id="end" style="background:var(--ink)">
+<p class="lbl" style="margin:0;display:flex;justify-content:space-between"><span>Locked In Dept.</span><span>The app</span></p>
+<div><p class="big" style="font-size:168px" id="e1">Locked in.<br>Not<br>locked<br><span style="color:var(--yellow)">away.</span></p></div>
+<p style="margin:0;font-size:44px;line-height:1.25" id="e2">It comes with The 90 Days. Starting 1 January.<br><b style="font-weight:800;color:var(--yellow)">Reply 90DAYS for the waitlist.</b></p>
+</div>
+
+</div>
+<script>
+const $=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), seg=(t,a,b)=>cl((t-a)/(b-a));
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, eo=x=>1-Math.pow(1-cl(x),3);
+const S=1.4, PX=(1080-390*S)/2, PY=500;
+const STEPS=[{when:'06:30',title:'Gym. Push day.',why:'Session 3 of 4 this week. You booked it on Sunday.',cta:'Done'},{when:'Money move',title:'Send the retainer proposal.',why:'Your one move this week: upsell a current client.',cta:'Sent'}];
+const CAPS=[[2.3,'One thing at a time.'],[5.8,'Close the day in three lines.'],[8.75,'Then watch it move.'],[11.2,'A week worth sharing.']];
+const TXT=["Sent the proposal I'd been sitting on.","A slow morning with my people.","Done beats perfect."];
+const TAPS=[['cbtn',3.8],['t-calm',4.65],['t-fuel',5.15],['closebtn',8.5]];
+window.DUR=15;
+window.setT=function(t){
+  // intro and end cards
+  const io=1-seg(t,1.95,2.3); $('intro').style.opacity=io; $('intro').style.visibility=io>0?'visible':'hidden';
+  $('i1').style.transform='translateY('+(60*(1-eo(seg(t,0.05,0.8))))+'px)'; $('i1').style.opacity=eo(seg(t,0.05,0.6));
+  $('i2').style.opacity=seg(t,0.8,1.2);
+  const eop=seg(t,13.3,13.7); $('end').style.opacity=eop; $('end').style.visibility=eop>0?'visible':'hidden';
+  $('e1').style.transform='translateY('+(60*(1-eo(seg(t,13.3,14.1))))+'px)'; $('e2').style.opacity=seg(t,14.1,14.5);
+  // phone in and out
+  const y=PY+(1920-PY+40)*(1-eo(seg(t,2.2,3.0)))+(1920-PY+40)*eio(seg(t,13.0,13.6));
+  $('phone').style.transform='translate('+PX+'px,'+y+'px) scale('+S+')';
+  // caption
+  let ci=-1; CAPS.forEach((c,i)=>{if(t>=c[0])ci=i;});
+  $('cap').style.opacity=ci<0?0:Math.min(seg(t,CAPS[ci][0],CAPS[ci][0]+0.3),1-seg(t,13.0,13.3)); if(ci>=0)$('capt').textContent=CAPS[ci][1];
+  // today
+  const st=t<4.0?0:1, s=STEPS[st]; $('cwhen').textContent=s.when; $('ctitle').textContent=s.title; $('cwhy').textContent=s.why; $('ccta').textContent=s.cta;
+  const dip=t<4.0?1-seg(t,3.92,4.0):seg(t,4.0,4.2); ['ctitle','cwhy','cwhen'].forEach(k=>$(k).style.opacity=dip);
+  const on={mind:true,move:t>=4.0,calm:t>=4.8,fuel:t>=5.3}; let n=0;
+  Object.keys(on).forEach(k=>{const e=$('t-'+k); e.classList.toggle('on',on[k]); e.firstElementChild.textContent=on[k]?'Done':'Tap when done'; e.firstElementChild.style.opacity=.8; if(on[k])n++;});
+  $('tscore').textContent=50+n*4;
+  const sl=eio(seg(t,5.8,6.2)); $('today').style.transform='translateX('+(-390*sl)+'px)'; $('close').style.transform='translateX('+(390*(1-sl))+'px)';
+  // close the day: lines type themselves
+  [[6.35,7.05],[7.15,7.8],[7.9,8.4]].forEach((w,i)=>{const p=seg(t,w[0],w[1]), e=$('f'+(i+1)); e.textContent=TXT[i].slice(0,Math.round(TXT[i].length*p)); e.style.borderBottomColor=p>0&&p<1?'#E8FF2A':p>=1?'#ECEBE7':'#3A3A38';});
+  // day closed: yellow floods from the button, score counts up
+  $('finish').style.clipPath='circle('+(1100*eio(seg(t,8.75,9.25)))+'px at 195px 770px)';
+  $('fscore').textContent=Math.round(66+6*eo(seg(t,9.2,10.6)));
+  // recap slides up
+  const ru=eio(seg(t,11.2,11.6)); $('recap').style.transform='translateY('+(844*(1-ru))+'px)';
+  [['b1',74],['b2',80],['b3',92]].forEach((b,i)=>$(b[0]).style.width=(b[1]*eo(seg(t,11.6+i*0.12,12.3+i*0.12)))+'%');
+  // taps
+  const tp=$('tap'); let shown=false;
+  TAPS.forEach(a=>{const p=seg(t,a[1],a[1]+0.32); if(p>0&&p<1){const pr=$('phone').getBoundingClientRect(), r=$(a[0]).getBoundingClientRect(); tp.style.left=((r.left+r.width/2-pr.left)/S)+'px'; tp.style.top=((r.top+r.height/2-pr.top)/S)+'px'; tp.style.opacity=Math.sin(p*Math.PI); tp.style.transform='scale('+(0.6+0.5*p)+')'; shown=true;}});
+  if(!shown) tp.style.opacity=0;
+};
+document.fonts.load('800 40px Archivo').then(()=>document.fonts.load('500 40px Archivo')).then(()=>{setT(+(new URLSearchParams(location.search).get('t')||4.9));window.READY=true;});
+</script>
+</body>
