@@ -51,6 +51,11 @@ input:focus{outline:none;border-bottom-color:var(--yellow)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .chip{min-height:52px;min-width:52px;padding:0 16px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+.amtrow{display:flex;align-items:baseline;gap:6px;border-bottom:3px solid var(--ink);font-size:clamp(52px,17vw,72px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.amt input[type=number]{color:var(--ink);font-size:inherit;letter-spacing:inherit;border:0;padding:6px 0;min-width:0;-moz-appearance:textfield}
+.amt input::-webkit-outer-spin-button,.amt input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.amt input::placeholder{color:#A9A8A3;font-weight:800}
+.amt input:focus{outline:none}
 .dots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.dots i{height:4px;background:var(--line)}.dots i.on{background:var(--yellow)}
 .blk{margin-top:20px;border-top:1px solid var(--paper);padding-top:12px}
 .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;text-align:center;font-size:11px;letter-spacing:.06em}
@@ -132,11 +137,11 @@ var V={
  plan:function(){var cards=[
    {a:'Body / Training',q:'Which days are you training?',h:'Pick the days now so the decision is already made. Three is the floor.',o:DAYS,key:'train',multi:1},
    {a:'Body / Food',q:'Is the food sorted?',h:'Tick what is true today. You can tick the rest off during the week.',o:['Meals planned','Shop done','Food prepped'],key:'food',multi:1},
-   {a:'Business / Cash',q:'What will you collect this week?',h:'Cash in the bank, not invoices sent.',o:['£500','£1K','£2K','£3K','£5K','£10K'],key:'cash'},
+   {a:'Business / Cash',q:'What will you collect this week?',h:'Type the figure. Cash landing in the bank this week, not invoices sent.',o:[],key:'cash',num:1},
    {a:'Business / Money move',q:'What is the one move?',h:'One lever for the week. The app puts it in front of you every day.',o:Object.keys(MOVES).map(function(k){return MOVES[k].name}),key:'move'},
    {a:S.partner?'Being / Date night':'Being / Time for you',q:S.partner?'When is date night?':'When is your time?',h:S.partner?'Pick the evening. It goes on the plan like a client would.':'Pick the day. Time that is only for you, booked like a client.',o:DAYS,key:'being'}],c=cards[pi],sel=draft[c.key];
   return '<div class="top p m"><span>Plan the week</span><span>Card '+(pi+1)+' of 5</span></div><div class="dots">'+cards.map(function(x,k){return '<i'+(k<=pi?' class="on"':'')+'></i>'}).join('')+'</div>'+
-  '<div class="pc"><div class="p">'+c.a+'</div><h1 class="h q">'+c.q+'</h1><p style="margin:0;font-size:15px;line-height:1.4;color:#4A4A46">'+c.h+'</p><p class="err" id="err"></p><div class="chips">'+c.o.map(function(o,k){var on=c.multi?sel.indexOf(k)>-1:sel===k;return '<button class="chip" data-chip="'+k+'" aria-pressed="'+on+'">'+o+'</button>'}).join('')+'</div></div>'+
+  '<div class="pc"><div class="p">'+c.a+'</div><h1 class="h q">'+c.q+'</h1><p style="margin:0;font-size:15px;line-height:1.4;color:#4A4A46">'+c.h+'</p><p class="err" id="err"></p>'+(c.num?'<label class="amt" style="margin-top:auto"><span class="p">Cash to collect this week</span><span class="amtrow"><span aria-hidden="true">£</span><input id="amt" type="number" inputmode="numeric" min="1" step="1" placeholder="0" value="'+(sel||'')+'"></span></label>':'')+'<div class="chips"'+(c.num?' hidden':'')+'>'+c.o.map(function(o,k){var on=c.multi?sel.indexOf(k)>-1:sel===k;return '<button class="chip" data-chip="'+k+'" aria-pressed="'+on+'">'+o+'</button>'}).join('')+'</div></div>'+
   '<div style="display:flex;gap:8px;margin-top:14px"><button class="bt o" data-pb style="flex:0 0 96px;justify-content:center"'+(pi?'':' disabled style="opacity:.3"')+'>Back</button><button class="bt y" data-pn><span>'+(pi===4?'Lock the week':'Next')+'</span><span aria-hidden="true">→</span></button></div>'},
  today:function(){var a=nextAction(),d=D(),r=d.ritual;
   return head(dateLbl()+' / Day '+dayNo(),'Streak '+streak())+'<div class="card"><div class="p" style="display:flex;justify-content:space-between"><span>Next</span><span>'+a.when+'</span></div><div class="h t">'+a.t+'</div><div style="font-size:14px;line-height:1.35">'+a.y+'</div><button class="bt k" data-act="'+a.k+'"><span>'+a.c+'</span><span aria-hidden="true">→</span></button></div>'+
@@ -178,18 +183,19 @@ function render(){
   var nav=document.getElementById('nav'); nav.hidden=['today','week','progress'].indexOf(view)<0;
   [].forEach.call(nav.children,function(b){if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
-function startPlan(){var w=W(); draft=w?{train:w.plan.train.slice(),food:['planned','shop','prepped'].map(function(k,i){return w.food[k]?i:-1}).filter(function(i){return i>-1}),cash:[500,1000,2000,3000,5000,10000].indexOf(w.plan.cash),move:Object.keys(MOVES).indexOf(w.plan.move),being:w.plan.beingDay}:{train:[],food:[],cash:null,move:null,being:null}; pi=0; view='plan';}
+function startPlan(){var w=W(); draft=w?{train:w.plan.train.slice(),food:['planned','shop','prepped'].map(function(k,i){return w.food[k]?i:-1}).filter(function(i){return i>-1}),cash:w.plan.cash,move:Object.keys(MOVES).indexOf(w.plan.move),being:w.plan.beingDay}:{train:[],food:[],cash:null,move:null,being:null}; pi=0; view='plan';}
+function grab(){var a=document.getElementById('amt'); if(a){var v=Math.round(parseFloat(a.value)); draft.cash=v>0?v:null;}}
 function lockPlan(){var k=wkKey(now()),old=S.weeks[k]||{cashIn:0,beingDone:false};
-  S.weeks[k]={plan:{train:draft.train.slice().sort(),cash:[500,1000,2000,3000,5000,10000][draft.cash],move:Object.keys(MOVES)[draft.move],beingDay:draft.being},food:{planned:draft.food.indexOf(0)>-1,shop:draft.food.indexOf(1)>-1,prepped:draft.food.indexOf(2)>-1},cashIn:old.cashIn,beingDone:old.beingDone}; save(); go('today');}
+  S.weeks[k]={plan:{train:draft.train.slice().sort(),cash:draft.cash,move:Object.keys(MOVES)[draft.move],beingDay:draft.being},food:{planned:draft.food.indexOf(0)>-1,shop:draft.food.indexOf(1)>-1,prepped:draft.food.indexOf(2)>-1},cashIn:old.cashIn,beingDone:old.beingDone}; save(); go('today');}
 
 document.getElementById('app').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; var d=b.dataset;
   if('go' in d) return go(d.go);
   if('ob' in d){S.partner=d.ob==='1';S.start=fmt(now());save();startPlan();return render();}
   if('chip' in d){var keys=['train','food','cash','move','being'],k=keys[pi],n=+d.chip; if(k==='train'||k==='food'){var a=draft[k],p=a.indexOf(n); if(p>-1)a.splice(p,1); else a.push(n);} else draft[k]=n; return render();}
-  if('pb' in d){if(pi>0){pi--;render()} return;}
-  if('pn' in d){var er=document.getElementById('err');
+  if('pb' in d){grab(); if(pi>0){pi--;render()} return;}
+  if('pn' in d){grab(); var er=document.getElementById('err');
     if(pi===0&&draft.train.length<3){er.textContent='Pick at least three days. That is the floor.';return}
-    if(pi===2&&draft.cash===null){er.textContent='Pick a number to aim at.';return}
+    if(pi===2&&!(draft.cash>0)){er.textContent='Type a figure above zero.';return}
     if(pi===3&&draft.move===null){er.textContent='Pick one move. There is always a cash move in the week.';return}
     if(pi===4&&draft.being===null){er.textContent='Pick a day.';return}
     if(pi<4){pi++;return render()} return lockPlan();}
@@ -210,6 +216,7 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
   if('replan' in d){startPlan(); return render();}
   if('reset' in d){ if(!armed){armed=true; return render();} try{localStorage.removeItem(KEY)}catch(x){} armed=false; load(); view='today'; return render(); }
 });
+document.getElementById('app').addEventListener('input',function(e){ if(e.target.id==='amt'){var er=document.getElementById('err'); if(er) er.textContent='';} });
 load(); render();
 })();
 </script>
