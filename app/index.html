@@ -115,7 +115,7 @@ function closedDays(){return weekDays().filter(function(k){return peek(k).closed
 function ritualPct(){var el=idx(now())+1,t=0;weekDays().slice(0,el).forEach(function(k){var r=peek(k).ritual||{};RIT.forEach(function(x){if(r[x[0]])t++})});return t/(el*4)}
 function areas(){var w=W(); if(!w) return {b:0,o:0,g:0};
   var body=(Math.min(1,sessions()/w.plan.train.length)+['planned','shop','prepped'].filter(function(k){return w.food[k]}).length/3+ritualPct())/3;
-  var biz=(Math.min(1,w.cashIn/w.plan.cash)+Math.min(1,moveDays()/3))/2;
+  var biz=w.plan.cash>0?(Math.min(1,w.cashIn/w.plan.cash)+Math.min(1,moveDays()/3))/2:Math.min(1,moveDays()/3);
   var being=((w.beingDone?1:0)+Math.min(1,closedDays()/(idx(now())+1)))/2;
   return {b:Math.round(biz*100),o:Math.round(body*100),g:Math.round(being*100)};}
 function score(){var a=areas();return Math.round((a.b+a.o+a.g)/3)}
@@ -137,11 +137,11 @@ var V={
  plan:function(){var cards=[
    {a:'Body / Training',q:'Which days are you training?',h:'Pick the days now so the decision is already made. Three is the floor.',o:DAYS,key:'train',multi:1},
    {a:'Body / Food',q:'Is the food sorted?',h:'Tick what is true today. You can tick the rest off during the week.',o:['Meals planned','Shop done','Food prepped'],key:'food',multi:1},
-   {a:'Business / Cash',q:'What will you collect this week?',h:'Type the figure. Cash landing in the bank this week, not invoices sent.',o:[],key:'cash',num:1},
+   {a:'Business / Cash',q:'What will you collect this week?',h:'Type the figure. Cash landing in the bank this week, not invoices sent. If nothing is due, enter 0. Your money move still counts.',o:[],key:'cash',num:1},
    {a:'Business / Money move',q:'What is the one move?',h:'One lever for the week. The app puts it in front of you every day.',o:Object.keys(MOVES).map(function(k){return MOVES[k].name}),key:'move'},
    {a:S.partner?'Being / Date night':'Being / Time for you',q:S.partner?'When is date night?':'When is your time?',h:S.partner?'Pick the evening. It goes on the plan like a client would.':'Pick the day. Time that is only for you, booked like a client.',o:DAYS,key:'being'}],c=cards[pi],sel=draft[c.key];
   return '<div class="top p m"><span>Plan the week</span><span>Card '+(pi+1)+' of 5</span></div><div class="dots">'+cards.map(function(x,k){return '<i'+(k<=pi?' class="on"':'')+'></i>'}).join('')+'</div>'+
-  '<div class="pc"><div class="p">'+c.a+'</div><h1 class="h q">'+c.q+'</h1><p style="margin:0;font-size:15px;line-height:1.4;color:#4A4A46">'+c.h+'</p><p class="err" id="err"></p>'+(c.num?'<label class="amt" style="margin-top:auto"><span class="p">Cash to collect this week</span><span class="amtrow"><span aria-hidden="true">£</span><input id="amt" type="number" inputmode="numeric" min="1" step="1" placeholder="0" value="'+(sel||'')+'"></span></label>':'')+'<div class="chips"'+(c.num?' hidden':'')+'>'+c.o.map(function(o,k){var on=c.multi?sel.indexOf(k)>-1:sel===k;return '<button class="chip" data-chip="'+k+'" aria-pressed="'+on+'">'+o+'</button>'}).join('')+'</div></div>'+
+  '<div class="pc"><div class="p">'+c.a+'</div><h1 class="h q">'+c.q+'</h1><p style="margin:0;font-size:15px;line-height:1.4;color:#4A4A46">'+c.h+'</p><p class="err" id="err"></p>'+(c.num?'<label class="amt" style="margin-top:auto"><span class="p">Cash to collect this week</span><span class="amtrow"><span aria-hidden="true">£</span><input id="amt" type="number" inputmode="numeric" min="0" step="1" placeholder="0" value="'+(sel===null||sel===undefined?'':sel)+'"></span></label>':'')+'<div class="chips"'+(c.num?' hidden':'')+'>'+c.o.map(function(o,k){var on=c.multi?sel.indexOf(k)>-1:sel===k;return '<button class="chip" data-chip="'+k+'" aria-pressed="'+on+'">'+o+'</button>'}).join('')+'</div></div>'+
   '<div style="display:flex;gap:8px;margin-top:14px"><button class="bt o" data-pb style="flex:0 0 96px;justify-content:center"'+(pi?'':' disabled style="opacity:.3"')+'>Back</button><button class="bt y" data-pn><span>'+(pi===4?'Lock the week':'Next')+'</span><span aria-hidden="true">→</span></button></div>'},
  today:function(){var a=nextAction(),d=D(),r=d.ritual;
   var can=['train','move','being'].indexOf(a.k)>-1;
@@ -160,7 +160,7 @@ var V={
   return head('This week','Score '+score())+'<h1 class="h h1">The week.</h1>'+
   '<section class="blk"><div class="sec" style="margin:0"><h2 class="h h2">Body</h2><span class="p m">'+sessions()+' of '+w.plan.train.length+' sessions</span></div><div class="strip">'+DAYS.map(function(n,i){var c=peek(wd[i]).trained?'dn':(w.plan.train.indexOf(i)>-1?'pl':'');return '<span class="'+c+(i===ti?' td':'')+'">'+n[0]+'</span>'}).join('')+'</div>'+
   '<div class="tog">'+[['planned','Meals planned'],['shop','Shop done'],['prepped','Food prepped']].map(function(f){return '<button data-food="'+f[0]+'" aria-pressed="'+!!w.food[f[0]]+'">'+f[1]+'</button>'}).join('')+'</div></section>'+
-  '<section class="blk"><div class="sec" style="margin:0"><h2 class="h h2">Business</h2><span class="p m">Target '+money(w.plan.cash)+'</span></div><div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span style="font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1">'+money(w.cashIn)+'</span><span class="p m">collected</span></div><div class="bar"><i style="width:'+Math.min(100,w.cashIn/w.plan.cash*100)+'%"></i></div>'+
+  '<section class="blk"><div class="sec" style="margin:0"><h2 class="h h2">Business</h2><span class="p m">'+(w.plan.cash>0?'Target '+money(w.plan.cash):'Nothing due this week')+'</span></div><div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span style="font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1">'+money(w.cashIn)+'</span><span class="p m">collected</span></div><div class="bar"><i style="width:'+(w.plan.cash>0?Math.min(100,w.cashIn/w.plan.cash*100):(w.cashIn>0?100:0))+'%"></i></div>'+
   '<div style="display:flex;gap:8px;align-items:flex-end;margin-top:12px"><label style="flex:1"><span class="p m">Log cash collected (£)</span><input id="cash" type="number" inputmode="numeric" min="0" placeholder="0"></label><button class="bt w" data-cash style="width:auto;min-height:48px">Add</button></div>'+
   '<div class="rw" style="margin-top:14px"><span>'+MOVES[w.plan.move].name+'</span><b>'+moveDays()+(moveDays()===1?' day':' days')+' this week</b></div></section>'+
   '<section class="blk"><div class="sec" style="margin:0"><h2 class="h h2">Being</h2><span class="p m">'+DAYS[w.plan.beingDay]+'</span></div><div class="tog"><button data-being aria-pressed="'+!!w.beingDone+'" style="flex:1 1 100%">'+(S.partner?'Date night':'Time for you')+(w.beingDone?' / done':' / tap when it has happened')+'</button></div></section>'+
@@ -185,7 +185,7 @@ function render(){
   [].forEach.call(nav.children,function(b){if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 function startPlan(){var w=W(); draft=w?{train:w.plan.train.slice(),food:['planned','shop','prepped'].map(function(k,i){return w.food[k]?i:-1}).filter(function(i){return i>-1}),cash:w.plan.cash,move:Object.keys(MOVES).indexOf(w.plan.move),being:w.plan.beingDay}:{train:[],food:[],cash:null,move:null,being:null}; pi=0; view='plan';}
-function grab(){var a=document.getElementById('amt'); if(a){var v=Math.round(parseFloat(a.value)); draft.cash=v>0?v:null;}}
+function grab(){var a=document.getElementById('amt'); if(a){var v=Math.round(parseFloat(a.value)); draft.cash=v>=0?v:null;}}
 function lockPlan(){var k=wkKey(now()),old=S.weeks[k]||{cashIn:0,beingDone:false};
   S.weeks[k]={plan:{train:draft.train.slice().sort(),cash:draft.cash,move:Object.keys(MOVES)[draft.move],beingDay:draft.being},food:{planned:draft.food.indexOf(0)>-1,shop:draft.food.indexOf(1)>-1,prepped:draft.food.indexOf(2)>-1},cashIn:old.cashIn,beingDone:old.beingDone}; save(); go('today');}
 
@@ -196,7 +196,7 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
   if('pb' in d){grab(); if(pi>0){pi--;render()} return;}
   if('pn' in d){grab(); var er=document.getElementById('err');
     if(pi===0&&draft.train.length<3){er.textContent='Pick at least three days. That is the floor.';return}
-    if(pi===2&&!(draft.cash>0)){er.textContent='Type a figure above zero.';return}
+    if(pi===2&&draft.cash===null){er.textContent='Type a figure. Enter 0 if nothing is due this week.';return}
     if(pi===3&&draft.move===null){er.textContent='Pick one move. There is always a cash move in the week.';return}
     if(pi===4&&draft.being===null){er.textContent='Pick a day.';return}
     if(pi<4){pi++;return render()} return lockPlan();}
