@@ -1,9 +1,10 @@
 // Renders brand/social/dec.html: stills (JPEG) for every slide and 6 second MP4s for the animated ones, with the brand static.
-// Needs the repo served on :8765. Usage: node render-dec.js <out dir> [stills|video|all]
+// Needs the repo served on :8765. Usage: node render-dec.js <out dir> [stills|video|all] [comma separated ids]
 const {chromium}=require('playwright'); const {execSync}=require('child_process'); const fs=require('fs'); const path=require('path');
 const OUT=process.argv[2]||path.join(__dirname,'out','dec'); const WHAT=process.argv[3]||'all'; fs.mkdirSync(OUT,{recursive:true});
-const IDS=['b1','b2','b3','b4','b5','b6','b7','b8','a1','a2','a3','a4','a5','a6','a7','open','h48','tomorrow','last','thanks'];
-const VID=['b1','a1','open','h48','tomorrow','last','thanks']; const FPS=30, SEC=6;
+const ALL=['c1','c2','c3','c4','c5','c6','c7','c8','april','b1','b2','b3','b4','b5','b6','b7','b8','a1','a2','a3','a4','a5','a6','a7','open','h48','tomorrow','last','thanks'];
+const ONLY=process.argv[4]?process.argv[4].split(','):null; const IDS=ONLY?ALL.filter(i=>ONLY.includes(i)):ALL;
+const VID=['c1','april','b1','a1','open','h48','tomorrow','last','thanks']; const FPS=30, SEC=6;
 (async()=>{const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1080,height:1920}});
   for(const id of IDS){ await p.goto('http://localhost:8765/brand/social/dec.html?s='+id,{waitUntil:'networkidle'}); await p.evaluate(()=>document.fonts.ready);
     const el=await p.$('#'+id);
