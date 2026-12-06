@@ -91,7 +91,7 @@
 
   // ---- shared chrome ----
   function chrome() {
-    var nav = [["/portal/home", "Home"], ["/portal/library", "Library"], ["/portal/check-in", "Check-in"], ["/portal/calls", "Calls"], ["/portal/agents", "Agents"], ["/portal/assistant", "Assistant"]];
+    var nav = [["/app/", "App"], ["/portal/home", "Home"], ["/portal/library", "Library"], ["/portal/check-in", "Check-in"], ["/portal/calls", "Calls"], ["/portal/agents", "Agents"], ["/portal/assistant", "Assistant"]];
     if (P.isCoach()) nav.push(["/portal/coach", "Coach"]);
     var cur = "/portal/" + ((location.pathname.split("/").pop() || "home").replace(/\.html$/, "") || "home");
     var links = nav.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === cur ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join("");
