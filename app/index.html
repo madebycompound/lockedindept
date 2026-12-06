@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline
 .tile b{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:.95;text-transform:uppercase}
 .score{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:18px}
 .score b{font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:0 8px calc(10px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:var(--ink)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:0 8px calc(10px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:var(--ink)}
 nav button{padding:16px 0 12px;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-top:2px solid transparent;margin-top:-1px}
 nav button[aria-current=page]{color:var(--yellow);border-top-color:var(--yellow)}
 label{display:flex;flex-direction:column;gap:6px}
@@ -78,6 +78,13 @@ input:focus{outline:none;border-bottom-color:var(--yellow)}
 .done .rw{border-color:var(--ink)}
 .note{font-size:14px;line-height:1.45;color:var(--mute);margin:10px 0 0}
 .err{color:#B3261E;font-size:13px;font-weight:800;min-height:18px;margin:0}
+.ls{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;min-height:52px;padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.25}
+.ls b{font-weight:800}.ls .p{flex:0 0 auto}
+.ls.cur{border-top-color:var(--yellow)}.ls.cur .p{color:var(--yellow)}
+.stp{display:flex;gap:14px;align-items:flex-start;width:100%;padding:16px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+.stp i{flex:0 0 26px;height:26px;border:2px solid var(--paper);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:14px;margin-top:1px}
+.stp[aria-pressed=true]{color:var(--mute)}.stp[aria-pressed=true] i{background:var(--paper);color:var(--ink)}
+.mo{margin:26px 0 4px}
 .pre{margin:0;padding:8px 12px;background:#000;color:var(--mute);text-align:center}
 @media (prefers-reduced-motion:no-preference){.card,.pc{animation:in .35s cubic-bezier(.2,.7,.2,1)}@keyframes in{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}}
 </style></head>
@@ -86,15 +93,38 @@ input:focus{outline:none;border-bottom-color:var(--yellow)}
 <p class="p pre">Preview. Saved on this phone only.</p>
 <main id="v" aria-live="polite"></main>
 <nav id="nav" aria-label="Sections" hidden>
-<button data-go="today">Today</button><button data-go="week">Week</button><button data-go="progress">Progress</button>
+<button data-go="today">Today</button><button data-go="week">Week</button><button data-go="programme">90 days</button><button data-go="progress">Progress</button>
 </nav>
 </div>
+<script src="/portal/data.js"></script>
 <script>
 (function(){
 var KEY='lid-app-v1', DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 var MOVES={payfull:{name:'Pay in full offer',act:'Make one pay in full offer.'},upsell:{name:'Upsell a client',act:'Make one upgrade offer.'},referral:{name:'Ask for referrals',act:'Ask one client for a referral.'},old:{name:'Old leads',act:'Message three old leads.'}};
 var RIT=[['mind','Feed the mind'],['calm','Calm the body'],['move','Move the body'],['fuel','Fuel the body']];
-var S, view='today', pi=0, draft=null, armed=false;
+var S, view='today', pi=0, draft=null, armed=false, wsel=1, lsel=null, lback='programme';
+var L=(window.LID_DATA&&window.LID_DATA.lessons)||[], MOD={sprint:'Cash sprint',money:'Money',expertise:'Expertise',capacity:'Capacity',leverage:'Leverage'};
+var SPRINT=L.filter(function(l){return l.module==='sprint'}).map(function(l){return l.n});
+var WEEKS=[
+ {d:'Tue 5 Jan',mo:'January',t:'Kick-off',c:'Core Four, your number, and your 90-day outcome for business, body and being, with milestones at day 30, 60 and 90.',n:'First Sunday plan done',l:['01','10']},
+ {d:'Tue 12 Jan',t:'Mining for gold',c:'The cash ladder: pay in full, upsell, referrals, old leads. Hot seats on real client lists.',n:'Offers sent',l:SPRINT},
+ {d:'Tue 19 Jan',t:'Pricing on value',c:'Price the outcome, rebuild the rate card, and practise the quote conversation live.',n:'Offers sent and cash collected',l:['02','03','04']},
+ {d:'Tue 26 Jan',t:'Day 30 review',c:'Milestone check, wins, and moving up a ritual level.',n:'Milestone one hit or reset',l:['11']},
+ {d:'Tue 2 Feb',mo:'February',t:'What you actually sell',c:'Tighten the offer and the client you want.',n:'Offer sent to five people',l:['05','06']},
+ {d:'Tue 9 Feb',t:'Pull: content you can keep up',c:'A content plan built in the session.',n:'Pieces of content out',l:['07','08']},
+ {d:'Tue 16 Feb',t:'Push: outreach like a human',c:'Targeted outreach by message, phone and in person.',n:'Outreach sent and replies',l:['15']},
+ {d:'Tue 23 Feb',t:'Day 60 review',c:'Milestone check. What to drop and what to double.',n:'Milestone two hit or reset',l:['09']},
+ {d:'Tue 2 Mar',mo:'March',t:'Constraints first',c:'What breaks when you add a client, and what to hand off.',n:'Hours saved target set',l:['12']},
+ {d:'Tue 9 Mar',t:'Build-along: your first agent',c:'Everyone installs their first agent, live.',n:'One agent running',l:['13']},
+ {d:'Tue 16 Mar',t:'The inbox and proposals',c:'The inbox you never touch, and proposals in minutes.',n:'Hours saved',l:['14']},
+ {d:'Tue 23 Mar',t:'Hot seats',c:'Every member, their biggest block.',n:'Cash collected',l:[]},
+ {d:'Tue 30 Mar',t:'Day 90',c:'Core Four rescored, results against your 90-day outcome, and what comes next.',n:'Final numbers logged',l:[]}];
+function les(c){for(var i=0;i<L.length;i++)if(L[i].n===c)return L[i]}
+function lp(c){S.lessons=S.lessons||{}; if(!S.lessons[c])S.lessons[c]={steps:[],done:false}; return S.lessons[c]}
+function ldone(c){return !!(S.lessons&&S.lessons[c]&&S.lessons[c].done)}
+function cw(){return Math.max(1,Math.min(13,Math.ceil(dayNo()/7)))}
+function nextLesson(){var q=SPRINT.slice(); for(var w=0;w<cw();w++)WEEKS[w].l.forEach(function(c){if(q.indexOf(c)<0)q.push(c)}); for(var i=0;i<q.length;i++)if(les(q[i])&&!ldone(q[i]))return q[i]; return null}
+function lrow(c){var l=les(c); if(!l) return ''; return '<button class="ls" data-lesson="'+c+'"><span><b>'+esc(l.title)+'</b></span><span class="p m">'+(ldone(c)?'Done':l.mins+' min')+'</span></button>'}
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null} if(!S||!S.days) S={start:null,partner:null,weeks:{},days:{}};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function fmt(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
@@ -128,6 +158,7 @@ function nextAction(){var w=W(),d=D(),i=idx(now()),planned=w.plan.train.length,s
   if(w.plan.train.indexOf(i)>-1&&!d.trained&&!sk.train) return {k:'train',when:'Body',t:'Train.',y:'Session '+(sessions()+1)+' of '+planned+' this week. You booked it on Sunday.',c:'Done'};
   if(!d.moveDone&&!sk.move) return {k:'move',when:'Money move',t:MOVES[w.plan.move].act,y:'Your one move this week: '+MOVES[w.plan.move].name.toLowerCase()+'.',c:'Done'};
   if(w.plan.beingDay===i&&!w.beingDone&&!sk.being) return {k:'being',when:'Being',t:S.partner?'Date night.':'Time for you.',y:'You put it in the plan on Sunday. Protect it.',c:'Done'};
+  var nl=nextLesson(); if(nl&&!sk.lesson&&!(d.lessonDone)) return {k:'lesson',when:'Lesson / '+les(nl).mins+' min',t:les(nl).title+'.',y:MOD[les(nl).module]+'. Read it, then do the first step today.',c:'Open',code:nl};
   if(!d.closed) return {k:'close',when:'Tonight',t:'Close the day.',y:'Three lines. Sixty seconds.',c:'Open'};
   return {k:'none',when:'Done',t:'Day closed.',y:'Nothing left today. See you tomorrow.',c:'See the week'};}
 
@@ -144,7 +175,7 @@ var V={
   '<div class="pc"><div class="p">'+c.a+'</div><h1 class="h q">'+c.q+'</h1><p style="margin:0;font-size:15px;line-height:1.4;color:#4A4A46">'+c.h+'</p><p class="err" id="err"></p>'+(c.num?'<label class="amt" style="margin-top:auto"><span class="p">Cash to collect this week</span><span class="amtrow"><span aria-hidden="true">£</span><input id="amt" type="number" inputmode="numeric" min="0" step="1" placeholder="0" value="'+(sel===null||sel===undefined?'':sel)+'"></span></label>':'')+'<div class="chips"'+(c.num?' hidden':'')+'>'+c.o.map(function(o,k){var on=c.multi?sel.indexOf(k)>-1:sel===k;return '<button class="chip" data-chip="'+k+'" aria-pressed="'+on+'">'+o+'</button>'}).join('')+'</div></div>'+
   '<div style="display:flex;gap:8px;margin-top:14px"><button class="bt o" data-pb style="flex:0 0 96px;justify-content:center"'+(pi?'':' disabled style="opacity:.3"')+'>Back</button><button class="bt y" data-pn><span>'+(pi===4?'Lock the week':'Next')+'</span><span aria-hidden="true">→</span></button></div>'},
  today:function(){var a=nextAction(),d=D(),r=d.ritual;
-  var can=['train','move','being'].indexOf(a.k)>-1;
+  var can=['train','move','being','lesson'].indexOf(a.k)>-1;
   return head(dateLbl()+' / Day '+dayNo(),'Score '+score()+' / Streak '+streak())+'<div class="card"><div class="p" style="display:flex;justify-content:space-between"><span>Next</span><span>'+a.when+'</span></div><div class="h t">'+a.t+'</div><div style="font-size:14px;line-height:1.35">'+a.y+'</div><button class="bt k" data-act="'+a.k+'"><span>'+a.c+'</span><span aria-hidden="true">→</span></button>'+(can?'<button class="p" data-skip="'+a.k+'" style="min-height:44px;text-align:center;text-decoration:underline;text-underline-offset:4px">Not today</button>':'')+'</div>'+
   '<div class="sec"><h2 class="h h2">The ritual</h2><span class="p m">One tap each</span></div><div class="tiles">'+RIT.map(function(x){return '<button class="tile" data-rit="'+x[0]+'" aria-pressed="'+!!r[x[0]]+'"><span class="p">'+(r[x[0]]?'Done':'Tap when done')+'</span><b>'+x[1]+'</b></button>'}).join('')+'</div>'+
   (a.k==='close'||a.k==='none'?'':'<button class="bt o" data-go="close" style="margin-top:16px"><span>'+(d.closed?'Day closed. Edit your three lines':'Close the day')+'</span><span aria-hidden="true">→</span></button>')+(d.closed&&a.k==='none'?'<button class="bt o" data-go="close" style="margin-top:16px"><span>Edit your three lines</span><span aria-hidden="true">→</span></button>':'')},
@@ -171,9 +202,30 @@ var V={
   Object.keys(S.days).sort().reverse().forEach(function(k){var j=S.days[k].journal;if(j&&js.length<5)js.push('<div class="rw" style="flex-direction:column;gap:4px"><span class="p m">'+k+'</span><span>'+esc([j.win,j.grat,j.ins].filter(Boolean).join(' / ')||'Closed with no notes')+'</span></div>')});
   return head('The 90 days',Math.max(0,90-dn)+' days left')+'<h1 class="h h1">Day '+dn+'<br>of 90.</h1><div class="grid" role="img" aria-label="Ninety day grid">'+g+'</div>'+
   '<div class="two"><div><b>'+money(tot)+'</b><span class="p m">Collected</span></div><div><b>'+streak()+(streak()===1?' day':' days')+'</b><span class="p m">Streak</span></div></div>'+
+  '<div class="rw" style="margin-top:14px;border-bottom:1px solid var(--line)"><span>Lessons done</span><b>'+L.filter(function(l){return ldone(l.n)}).length+' of '+L.length+'</b></div>'+
   '<section style="margin-top:20px"><h2 class="h h2">This week</h2>'+[['Business',a.b],['Body',a.o],['Being',a.g]].map(function(x){return '<div style="padding:11px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+x[0]+'</span><b style="font-weight:800">'+x[1]+'</b></div><div class="thin"><i style="width:'+x[1]+'%"></i></div></div>'}).join('')+'</section>'+
   '<section style="margin-top:20px"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Journal</h2><span class="p m">Only on this phone</span></div>'+(js.join('')||'<p class="note">Close a day and your three lines appear here.</p>')+'</section>'+
   '<button class="bt o" data-reset style="margin-top:24px;justify-content:center">'+(armed?'Tap again to wipe everything':'Reset the preview')+'</button>'}
+,
+ programme:function(){var n=nextLesson(),nl=n&&les(n),out=head('The 90 days','Week '+cw()+' of 13')+'<h1 class="h h1">The 90<br>days.</h1>';
+  out+='<div class="card" style="min-height:0"><div class="p" style="display:flex;justify-content:space-between"><span>Up next</span><span>'+(nl?MOD[nl.module]+' / '+nl.mins+' min':'All caught up')+'</span></div><div class="h t" style="font-size:clamp(28px,9vw,36px);line-height:.95">'+(nl?esc(nl.title)+'.':'Nothing waiting.')+'</div>'+(nl?'<button class="bt k" data-lesson="'+n+'"><span>Open the lesson</span><span aria-hidden="true">→</span></button>':'')+'</div>';
+  out+='<section class="mo"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Cash sprint</h2><span class="p m">'+SPRINT.filter(ldone).length+' of '+SPRINT.length+' done</span></div><p class="note" style="margin:0 0 10px">Yours the day you join. Go at your own pace.</p>'+SPRINT.map(lrow).join('')+'</section>';
+  WEEKS.forEach(function(w,i){ if(w.mo) out+='<h2 class="h h2 mo">'+w.mo+'</h2>'; var dn=w.l.filter(ldone).length;
+   out+='<button class="ls'+(i+1===cw()?' cur':'')+'" data-wk="'+(i+1)+'"><span><span class="p m" style="display:block;margin-bottom:4px">'+('0'+(i+1)).slice(-2)+' / '+w.d+(i+1===cw()?' / This week':'')+'</span><b>'+w.t+'</b></span><span class="p m">'+(w.l.length?dn+' of '+w.l.length:'Live')+'</span></button>'; });
+  return out},
+ wk:function(){var w=WEEKS[wsel-1];
+  return '<div class="top p m"><button data-go="programme" class="p m" style="padding:12px 0">← The 90 days</button><span>Week '+wsel+' of 13</span></div><p class="p" style="margin:14px 0 0;color:var(--yellow)">Live / '+w.d+'</p><h1 class="h" style="font-size:clamp(36px,11vw,48px);margin-top:10px">'+w.t+'.</h1>'+
+  '<section class="blk"><h2 class="p m" style="margin:0 0 8px;font-weight:500">On the call</h2><p style="margin:0;font-size:17px;line-height:1.45">'+w.c+'</p></section>'+
+  '<section class="blk"><h2 class="p m" style="margin:0 0 8px;font-weight:500">Your number this week</h2><p class="h" style="font-size:26px;letter-spacing:-.03em;line-height:1">'+w.n+'</p></section>'+
+  '<section class="blk"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Lessons</h2><span class="p m">'+(w.l.length?w.l.filter(ldone).length+' of '+w.l.length+' done':'None this week')+'</span></div>'+(w.l.map(lrow).join('')||'<p class="note">This week is all live. Bring your numbers.</p>')+'</section>'+
+  '<p class="note" style="margin-top:22px">Every call is recorded. Watching the recording the same week counts.</p>'},
+ lesson:function(){var l=les(lsel),st=lp(lsel),steps=l.steps||[],n;
+  var out='<div class="top p m"><button data-go="'+lback+'" class="p m" style="padding:12px 0">← Back</button><span>'+MOD[l.module]+' / '+l.mins+' min</span></div><p class="p m" style="margin:14px 0 0">Lesson '+l.n+'</p><h1 class="h" style="font-size:clamp(34px,10.5vw,46px);margin-top:10px">'+esc(l.title)+'.</h1><p style="margin:16px 0 0;font-size:18px;line-height:1.45">'+esc(l.summary)+'</p>';
+  out+=l.video?'<a class="bt w" href="'+esc(l.video)+'" target="_blank" rel="noopener" style="margin-top:18px;text-decoration:none"><span>Watch the video</span><span aria-hidden="true">→</span></a>':'<p class="note" style="margin-top:16px;padding:14px;border:1px solid var(--line)">The video for this lesson comes from the live call. Until then, the steps are the lesson.</p>';
+  out+='<section style="margin-top:22px"><div class="sec" style="margin:0 0 4px"><h2 class="h h2">Do this</h2><span class="p m">'+steps.filter(function(x,i){return st.steps[i]}).length+' of '+steps.length+'</span></div>'+steps.map(function(t,i){return '<button class="stp" data-step="'+i+'" aria-pressed="'+!!st.steps[i]+'"><i aria-hidden="true">'+(st.steps[i]?'✓':'')+'</i><span>'+esc(t)+'</span></button>'}).join('')+'</section>';
+  if(st.done){n=nextLesson(); out+='<div style="margin-top:22px"><p class="p" style="color:var(--yellow);margin:0 0 10px">Lesson done</p>'+(n?'<button class="bt y" data-lesson="'+n+'"><span>Next: '+esc(les(n).title)+'</span><span aria-hidden="true">→</span></button>':'<button class="bt o" data-go="programme"><span>Back to the 90 days</span><span aria-hidden="true">→</span></button>')+'</div>';}
+  else out+='<button class="bt y" data-ldone style="margin-top:22px"><span>Mark lesson done</span><span aria-hidden="true">→</span></button>';
+  return out}
 };
 
 function go(v){view=v; if(v!=='progress') armed=false; render(); scrollTo(0,0)}
@@ -181,7 +233,7 @@ function render(){
   if(!S.start) view='onboard'; else if(!W()&&view!=='plan'){startPlan()}
   var el=document.getElementById('v'); el.className=view==='done'?'done':''; el.innerHTML=V[view]();
   document.getElementById('app').style.background=view==='done'?'var(--yellow)':'';
-  var nav=document.getElementById('nav'); nav.hidden=['today','week','progress'].indexOf(view)<0;
+  var nav=document.getElementById('nav'); nav.hidden=['today','week','programme','progress'].indexOf(view)<0;
   [].forEach.call(nav.children,function(b){if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 function startPlan(){var w=W(); draft=w?{train:w.plan.train.slice(),food:['planned','shop','prepped'].map(function(k,i){return w.food[k]?i:-1}).filter(function(i){return i>-1}),cash:w.plan.cash,move:Object.keys(MOVES).indexOf(w.plan.move),being:w.plan.beingDay}:{train:[],food:[],cash:null,move:null,being:null}; pi=0; view='plan';}
@@ -205,8 +257,13 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
     else if(d.act==='move'){day.moveDone=true}
     else if(d.act==='being'){w.beingDone=true}
     else if(d.act==='close'){return go('close')}
+    else if(d.act==='lesson'){lsel=nextLesson(); lback='today'; return go('lesson')}
     else {return go('week')}
     save(); return render();}
+  if('wk' in d){wsel=+d.wk; return go('wk');}
+  if('lesson' in d){ if(view!=='lesson') lback=view; lsel=d.lesson; return go('lesson');}
+  if('step' in d){var lpz=lp(lsel),l0=les(lsel); lpz.steps[+d.step]=!lpz.steps[+d.step]; if((l0.steps||[]).length&&(l0.steps||[]).every(function(x,i){return lpz.steps[i]})){lpz.done=true; D().lessonDone=true;} save(); return render();}
+  if('ldone' in d){lp(lsel).done=true; D().lessonDone=true; save(); return render();}
   if('skip' in d){var dy=D(); dy.skip=dy.skip||{}; dy.skip[d.skip]=true; save(); return render();}
   if('rit' in d){var r=D().ritual; r[d.rit]=!r[d.rit]; save(); return render();}
   if('fin' in d){var before=score(),dd=D(); dd.journal={win:document.getElementById('j1').value.trim(),grat:document.getElementById('j2').value.trim(),ins:document.getElementById('j3').value.trim()}; dd.closed=true; save(); go('done');
