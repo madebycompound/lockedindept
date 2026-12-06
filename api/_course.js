@@ -1,7 +1,7 @@
 // The 5-day email course that follows the Retainer Pricing Kit. Day 0 is the kit delivery, sent by api/kit.js.
 // Days 1 to 5 are sent by api/course.js (daily cron), one per calendar day after signup.
 const SITE = "https://lockedindept.com";
-const CLOSE = Date.UTC(2026, 11, 20, 23, 59, 59); // applications close 20 Dec 2026
+const CLOSE = Date.UTC(2026, 11, 31, 23, 59, 59); // founding price ends 31 Dec 2026
 const open = () => Date.now() <= CLOSE;
 module.exports = {
   kit: (first) => ({
@@ -39,7 +39,7 @@ module.exports = {
     (first, c) => ({
       subject: "The number you're scared to say",
       kicker: "Lesson 05 of 05 / Belief", title: "The number you're scared to say.",
-      body: `${first}, last one.\n\nYou can know all of this and still quote low. Pricing isn't a maths problem. It's a belief problem. The number you're scared to say out loud is usually the right one.\n\n${c && c.price ? `For you, that number is £${c.price.toLocaleString("en-GB")} a month. Say it out loud once today.\n\n` : ""}Josh Gore went from £500 shoots to £5,000 a month retainers, then landed a room of 100 of his ideal clients. He didn't get better at filming. He stopped thinking like a freelancer and started acting like the expert he already was.\n\nAnd start from the life, not the business. Decide the constraint first: how many hours you'll work, what's protected for your health and your family. Mine is four-hour days, building toward a multi seven-figure business inside them. Yours doesn't have to be seven figures. A £20k to £50k a month agency that doesn't own you is a great business, and it's closer than you think. The constraint is what forces you to charge like the expert and build leverage, because selling hours stops being an option.\n\nThat's what the 90 days are for. Money, expertise and capacity: we fix the offer, the price and the pitch, and we work on the person who has to say the number, with a daily ritual to get you back to full power. It's £697 for the founding cohort. After 20 December the price is £1,497, and the 14-day cash sprint opens the day you join. Guarantee: do the work, and if you haven't made back the £697 by day 90, your seat in the next cohort is free.\n\n${open() ? "Doors close 20 December." : "Doors for January have closed. Reply to this email and I'll tell you when the next round opens."}\n\nJosh`,
+      body: `${first}, last one.\n\nYou can know all of this and still quote low. Pricing isn't a maths problem. It's a belief problem. The number you're scared to say out loud is usually the right one.\n\n${c && c.price ? `For you, that number is £${c.price.toLocaleString("en-GB")} a month. Say it out loud once today.\n\n` : ""}Josh Gore went from £500 shoots to £5,000 a month retainers, then landed a room of 100 of his ideal clients. He didn't get better at filming. He stopped thinking like a freelancer and started acting like the expert he already was.\n\nAnd start from the life, not the business. Decide the constraint first: how many hours you'll work, what's protected for your health and your family. Mine is four-hour days, building toward a multi seven-figure business inside them. Yours doesn't have to be seven figures. A £20k to £50k a month agency that doesn't own you is a great business, and it's closer than you think. The constraint is what forces you to charge like the expert and build leverage, because selling hours stops being an option.\n\nThat's what the 90 days are for. Money, expertise and capacity: we fix the offer, the price and the pitch, and we work on the person who has to say the number, with a daily ritual to get you back to full power. It's £697 for the founding cohort. After 31 December the price is £1,497, and the 14-day cash sprint opens the day you join. Guarantee: do the work, and if you haven't made back the £697 by day 90, your seat in the next cohort is free.\n\n${open() ? "Doors close 31 December." : "Doors for January have closed. Reply to this email and I'll tell you when the next round opens."}\n\nJosh`,
       cta: open() ? "Join for £697" : null, url: open() ? SITE + "/90-days#join" : ""
     })
   ],
@@ -48,7 +48,7 @@ module.exports = {
     (first) => ({
       subject: "Five days left for January",
       kicker: "90 days / Closing soon", title: "Five days left.",
-      body: `${first}, doors for the founding cohort close on 20 December.\n\nIf you're undercharging, overbooked or running on empty, the 90 days is built for you. Money, expertise and capacity, with a daily ritual so you stop paying for the business with your health and your people.\n\nIt's £697, or 3 payments of £247. After 20 December the same programme costs £1,497. Join today and the 14-day cash sprint opens straight away, so it can pay for itself before January.\n\nJosh`,
+      body: `${first}, doors for the founding cohort close on 31 December.\n\nIf you're undercharging, overbooked or running on empty, the 90 days is built for you. Money, expertise and capacity, with a daily ritual so you stop paying for the business with your health and your people.\n\nIt's £697, or 3 payments of £247. After 31 December the same programme costs £1,497. Join today and the 14-day cash sprint opens straight away, so you can start earning it back before we begin on 1 January.\n\nJosh`,
       cta: "Join for £697", url: SITE + "/90-days#join"
     }),
     (first) => ({
