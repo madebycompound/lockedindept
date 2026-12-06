@@ -17,7 +17,8 @@ def torus_mer(p,a,r):      # great circle through the poles, rotated a about y
     u=-p[...,0]*s+p[...,2]*c
     q=np.sqrt(u*u+p[...,1]**2)-1.0
     return np.sqrt(q*q+n*n)-r
-TH=0.06 if V!='fine' else 0.03
+import os
+TH=float(os.environ.get('TH',0.06 if V!='fine' else 0.03))
 LATS=[-60,-30,0,30,60] if V!='fine' else [-67.5,-45,-22.5,0,22.5,45,67.5]
 MERS=[0,60,120] if V!='fine' else [0,30,60,90,120,150]
 def sdf(p):
@@ -45,7 +46,7 @@ def env(d):                # studio: black room, big top softbox, two side strip
     return c
 S=N; ys,xs=np.mgrid[0:S,0:S]
 u=(xs+0.5)/S*2-1; v=1-(ys+0.5)/S*2
-ext=1.22 if V!='orbit' else 1.72
+ext=float(os.environ.get('EXT',1.22 if V!='orbit' else 1.72))
 ro=np.stack([u*ext,v*ext,np.full_like(u,4.0)],-1).astype(np.float64)
 rd=np.stack([u*0.10,v*0.10,-np.ones_like(u)],-1); rd/=np.linalg.norm(rd,axis=-1,keepdims=True)
 def march(f,ro,rd,steps=90):
