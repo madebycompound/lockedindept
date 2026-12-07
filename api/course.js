@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
   const H = { apikey: key, authorization: "Bearer " + key, "content-type": "application/json" };
   if (q.unsub) {
     const id = String(q.unsub);
-    if (!/^[0-9a-f-]{36}$/i.test(id) || q.t !== token(id)) { res.setHeader("content-type", "text/html"); return res.status(400).send(page("Link expired.", "That unsubscribe link didn't work. DM @lockedin.dept on Instagram and we'll take you off by hand.")); }
+    if (!/^[0-9a-f-]{36}$/i.test(id) || q.t !== token(id)) { res.setHeader("content-type", "text/html"); return res.status(400).send(page("Link expired.", "That unsubscribe link didn't work. DM @jdpearson on Instagram and we'll take you off by hand.")); }
     if (key) {
       const g = await fetch(`${URL_}/rest/v1/leads?id=eq.${id}&select=note`, { headers: H }); const row = (await g.json())[0];
       if (row && !/UNSUBSCRIBED/.test(row.note || "")) await fetch(`${URL_}/rest/v1/leads?id=eq.${id}`, { method: "PATCH", headers: H, body: JSON.stringify({ note: (row.note || "") + "\nUNSUBSCRIBED " + new Date().toISOString().slice(0, 10) }) });

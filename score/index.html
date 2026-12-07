@@ -162,7 +162,7 @@ const VIDEOS = {
   balanced:      { title:"The Next Level", url:"", length:"6 min",
                    blurb:"You're strong across the board. This is about going from creative founder to leader with a much bigger vision." }
 };
-const DM_URL = "https://ig.me/m/lockedin.dept";
+const DM_URL = "https://ig.me/m/jdpearson";
 const SB_URL = "https://pqsgymxddtrmzpcawzxi.supabase.co", SB_KEY = "sb_publishable_wBq1dszXPJ2CZzqkQIRXTA_hXE3b3zI";
 function uuid(){ try{ return crypto.randomUUID(); }catch(e){ return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&0x3|0x8)).toString(16);}); } }
 async function sb(table, row){ try{ row = Object.assign({id: uuid()}, row); const r = await fetch(SB_URL+"/rest/v1/"+table, {method:"POST", headers:{apikey:SB_KEY, authorization:"Bearer "+SB_KEY, "content-type":"application/json", prefer:"return=minimal"}, body:JSON.stringify(row)}); return r.ok ? row : null; }catch(e){ return null; } }
@@ -377,7 +377,7 @@ function results(){
     <div class="copybox" id="sum">${esc(summary)}</div>
     <div class="row">
       <button class="btn ghost" id="copy">Copy my score <span>⧉</span></button>
-      <a class="btn ghost" href="${DM_URL}" target="_blank" rel="noopener">DM @lockedin.dept <span>→</span></a>
+      <a class="btn ghost" href="${DM_URL}" target="_blank" rel="noopener">DM @jdpearson <span>→</span></a>
     </div>
     <button class="btn ghost" id="redo" style="align-self:flex-start">Retake the assessment</button>
   </section>`;

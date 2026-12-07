@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
       await send({ to: r.email, subject: "Your place is held.", kicker: "Locked In Dept. / The 90 days", title: "Place held.", body: `${r.name.split(" ")[0]}, your place in the founding cohort is held at the founding price (${r.plan}).\n\nJosh will send your payment link personally. As soon as you pay you get the portal and the 14-day cash sprint.\n\nWhile you wait, score your Core Four. It's where we start: https://lockedindept.com/score`, cta: "Score your Core Four", url: "https://lockedindept.com/score" });
       ok = true;
     } catch (e) {}
-    return ok ? res.status(200).json({ ok: true }) : res.status(502).json({ error: "Something went wrong. DM LOCKED IN to @lockedin.dept instead." });
+    return ok ? res.status(200).json({ ok: true }) : res.status(502).json({ error: "Something went wrong. DM LOCKED IN to @jdpearson instead." });
   }
   const a = {
     name: clean(b.name, 120), email: clean(b.email, 200).toLowerCase(), handle: clean(b.handle, 80).replace(/^@/, ""),
@@ -50,6 +50,6 @@ module.exports = async (req, res) => {
       body: `${a.name.split(" ")[0]}, your application for the founding cohort is in.\n\nJosh reads every one himself.\n\nNext step: book your 30-minute call. Pick any time that suits you.\n\nBefore the call, score your Core Four. It's what we'll start with: https://lockedindept.com/score`,
       cta: "Book your call", url: "https://lockedindept.com/book" });
   } catch (e) {}
-  if (!saved && !mailed) return res.status(502).json({ error: "Something went wrong. DM LOCKED IN to @lockedin.dept instead." });
+  if (!saved && !mailed) return res.status(502).json({ error: "Something went wrong. DM LOCKED IN to @jdpearson instead." });
   return res.status(200).json({ ok: true });
 };
