@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8">
+<!-- Scan language samples: image first, almost no type, redaction-bar headlines. 1080x1350. ?s=<id>, &bare=1 drops the background for video overlays. -->
+<style>
+@font-face{font-family:Archivo;font-weight:500;src:url(/fonts/archivo-500.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:800;src:url(/fonts/archivo-800.woff2) format('woff2')}
+*{box-sizing:border-box}html,body{margin:0;background:#333}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0A0B0F center/cover no-repeat;color:#E2E4EE;font-family:Archivo,Helvetica,Arial,sans-serif;font-weight:500}
+.s>*{position:absolute;margin:0}
+.tag,.foot{left:60px;right:60px;display:flex;justify-content:space-between;font-size:17px;letter-spacing:.2em;text-transform:uppercase}
+.tag{top:58px}.foot{bottom:56px}
+.bars{left:60px;bottom:120px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.bars span{background:#E2E4EE;color:#0A0B0F;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1;padding:.12em .22em .1em}
+.bars .y{background:#E8FF2A}
+.read{font-size:15px;letter-spacing:.18em;text-transform:uppercase;line-height:1.9;opacity:.85}
+.line{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1}
+</style>
+<body>
+<section class="s" id="a" style="background-image:url(fx/solar_run.jpg)">
+  <p class="tag"><span>Locked In Dept.</span><span>Subject 001</span></p>
+  <p class="line" style="left:60px;bottom:118px;font-size:58px">Creatives are<br>the new athletes.</p>
+  <p class="foot"><span>The 90 Days</span><span>01.01.27</span></p>
+</section>
+<section class="s" id="b" style="background-image:url(fx/scan_josh.jpg)">
+  <p class="tag"><span>Locked In Dept.</span><span>Day 00 / 90</span></p>
+  <p class="read" style="right:60px;top:110px;text-align:right">Scan 01<br>Body / Business / Being</p>
+  <div class="bars" style="font-size:66px"><span>Imagine</span><span style="margin-left:70px">the version of you</span><span class="y" style="margin-left:24px">90 days</span><span style="margin-left:150px">from now.</span></div>
+  <p class="foot"><span>The 90 Days</span><span>DM me 90 DAYS</span></p>
+</section>
+<section class="s" id="c">
+  <p class="tag"><span>Locked In Dept.</span><span>Season 001</span></p>
+  <p class="line" style="left:60px;bottom:118px;font-size:58px">Locked in.<br>Not locked away.</p>
+  <p class="foot"><span>The 90 Days</span><span>Starts 01.01.27</span></p>
+</section>
+<section class="s" id="d" style="background-image:url(fx/pglobe.jpg);background-position:50% 0">
+  <p class="tag"><span>Locked In Dept.</span><span>Admit one</span></p>
+  <div class="bars" style="font-size:58px;bottom:118px"><span>The 90 Days</span><span style="margin-left:90px">Starts 1 January</span><span style="margin-left:30px">13 live Tuesdays</span><span class="y" style="margin-left:130px">£697 until 31.12</span></div>
+  <p class="foot"><span>Then £1,497</span><span>DM me 90 DAYS</span></p>
+</section>
+<script>const P=new URLSearchParams(location.search),q=P.get('s');if(q){document.querySelectorAll('.s').forEach(e=>{if(e.id!==q)e.remove()});document.body.style.background='#0A0B0F'}
+if(P.get('bare')){document.documentElement.style.background='transparent';document.body.style.background='transparent';document.querySelectorAll('.s').forEach(e=>{e.style.background='transparent'})}</script>
+</body>
