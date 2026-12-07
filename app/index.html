@@ -328,4 +328,24 @@ if(sb){ sb.auth.getSession().then(function(r){ user=r&&r.data&&r.data.session?r.
 else render();
 })();
 </script>
+<!-- Home screen: keep working offline, and show how to install when opened in a browser tab -->
+<div id="a2hs" hidden style="position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;background:#E8FF2A;color:#0B0B0B;padding:14px 16px;font:500 15px/1.35 Archivo,Helvetica,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)">
+  <b style="font-weight:800;text-transform:uppercase;letter-spacing:-.02em;display:block;margin-bottom:4px">Put this on your home screen</b>
+  <span id="a2hs-how"></span>
+  <button id="a2hs-x" type="button" style="display:block;margin-top:10px;background:#0B0B0B;color:#E8FF2A;border:0;padding:9px 14px;font:800 12px/1 Archivo,Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase">Got it</button>
+</div>
+<script>
+(function(){
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(function(){})})}
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var seen=false;try{seen=localStorage.getItem('lid-a2hs')==='1'}catch(e){}
+  if(standalone||seen)return;
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  if(!ios&&!android)return;
+  var box=document.getElementById('a2hs'),how=document.getElementById('a2hs-how');
+  how.textContent=ios?'Tap the Share button, then "Add to Home Screen". It opens like an app from then on.':'Tap the menu (three dots), then "Add to Home screen" or "Install app".';
+  setTimeout(function(){box.hidden=false},1500);
+  document.getElementById('a2hs-x').onclick=function(){box.hidden=true;try{localStorage.setItem('lid-a2hs','1')}catch(e){}};
+})();
+</script>
 </body></html>
