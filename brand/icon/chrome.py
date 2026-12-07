@@ -6,7 +6,8 @@ V=sys.argv[1]; OUT=sys.argv[2]; N=int(sys.argv[3]) if len(sys.argv)>3 else 1000
 def rotx(a): c,s=np.cos(a),np.sin(a); return np.array([[1,0,0],[0,c,-s],[0,s,c]])
 def roty(a): c,s=np.cos(a),np.sin(a); return np.array([[c,0,s],[0,1,0],[-s,0,c]])
 def rotz(a): c,s=np.cos(a),np.sin(a); return np.array([[c,-s,0],[s,c,0],[0,0,1]])
-M=rotz(np.radians(-20))@rotx(np.radians(26))@roty(np.radians(18))   # globe orientation
+import os as _os
+M=rotz(np.radians(-20))@rotx(np.radians(26))@roty(np.radians(18+float(_os.environ.get('ROT',0))))   # globe orientation; ROT spins it on its own axis
 Mi=M.T
 def torus_y(p,h,R,r):      # ring around the y axis at height h
     q=np.sqrt(p[...,0]**2+p[...,2]**2)-R
