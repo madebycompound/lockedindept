@@ -194,6 +194,49 @@ img{max-width:100%}
 .faq2{border-top:1px solid var(--ink);padding-block:clamp(64px,8vw,112px)}
 </style>
 
+<style>
+/* Cash ladder, the week with a working phone, thirteen Tuesdays, the agents. */
+.ladder{list-style:none;margin:40px 0 0;padding:0;counter-reset:l}
+.ladder li{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;align-items:baseline;padding-block:22px;border-top:1px solid var(--ink);counter-increment:l}
+.ladder li:last-child{border-bottom:1px solid var(--ink)}
+.ladder li::before{content:"0" counter(l);font-size:11px;letter-spacing:.04em}
+.ladder b{font-weight:800;text-transform:uppercase;letter-spacing:-.035em;font-size:clamp(26px,3.4vw,52px);line-height:.95}
+.ladder span{font-size:17px;line-height:1.45;color:#3a3a38}
+@media (max-width:760px){.ladder li{grid-template-columns:32px minmax(0,1fr)}.ladder span{grid-column:2}}
+.beat{margin:32px 0 0}
+.beat div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:6px 24px;padding-block:18px;border-top:1px solid var(--ink)}
+.beat dt{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:22px;line-height:1}
+.beat dt small{display:block;font-size:11px;font-weight:500;letter-spacing:.04em;margin-top:8px;color:var(--mute)}
+.beat dd{margin:0;font-size:16px;line-height:1.5;color:#3a3a38}
+@media (max-width:520px){.beat div{grid-template-columns:1fr}}
+.dates{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+.dates p{margin:0;font-size:15px;line-height:1.5}.dates b{display:block;font-weight:800;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+@media (max-width:760px){.dates{grid-template-columns:1fr}}
+.jobs{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.jobs li{padding-block:18px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.jobs b{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(20px,2vw,28px);line-height:1}
+.jobs span{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:760px){.jobs{grid-template-columns:1fr}}
+/* the phone */
+.phw{justify-self:center;width:min(100%,330px)}
+.phb{position:relative;width:100%;aspect-ratio:390/844;border:3px solid var(--ink);border-radius:38px;overflow:hidden;background:#0B0B0B}
+.ph{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;background:#0B0B0B;color:#ECEBE7;font-family:var(--body);font-weight:500}
+.ph .sc{position:absolute;inset:0;display:flex;flex-direction:column}
+.ph .tp{padding:44px 20px 0;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9D9C97}
+.ph .p{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ph .h{font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.88;margin:0}
+.ph button{font:inherit;color:inherit;border:0;border-radius:0;cursor:pointer;text-align:left;margin:0}
+.ph .bt{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;padding:0 18px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ph .tl2{display:flex;flex-direction:column;justify-content:space-between;min-height:92px;padding:14px;background:#161616;border:1px solid #2A2A2A;color:#ECEBE7}
+.ph .tl2[aria-pressed="true"]{background:#ECEBE7;color:#0B0B0B;border-color:#ECEBE7}
+.ph .tl2 b{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:.95;text-transform:uppercase}
+.ph input{font:inherit;font-size:19px;font-weight:800;letter-spacing:-.02em;color:#ECEBE7;background:transparent;border:0;border-bottom:2px solid #3A3A38;border-radius:0;padding:12px 0;width:100%}
+.ph input::placeholder{color:#8A8984;font-weight:500}
+.ph input:focus{outline:none;border-bottom-color:#E8FF2A}
+.ph button:focus-visible{outline:2px solid #E8FF2A;outline-offset:2px}
+.ph .rw{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid currentColor;font-size:16px}
+.ph .rw b{font-weight:800}
+</style>
 </head>
 <body>
 
@@ -204,7 +247,7 @@ img{max-width:100%}
 <span style="font-weight:700">Locked In Dept.</span>
 <span>Founding cohort / £697</span>
 <span>Doors close 31 December</span>
-<nav aria-label="Main"><a href="/">Home</a><a href="#idea">The idea</a><a href="#ritual">The ritual</a><a href="#case">Case 001</a><a href="#join">Join</a></nav>
+<nav aria-label="Main"><a href="/">Home</a><a href="#cash">The money</a><a href="#week">The week</a><a href="#roadmap">13 Tuesdays</a><a href="#case">Case 001</a><a href="#join">Join</a></nav>
 </div>
 </header>
 
@@ -260,18 +303,74 @@ img{max-width:100%}
 <div class="gfx"><canvas class="g" data-g="rings" aria-label="Three rings of capacity, financial, mental and physical, expanding outward" role="img"></canvas></div>
 </section>
 
-<!-- The pillars: one animated graphic, three short lines -->
-<section class="flow gut twoup rev" id="pillars" aria-label="Three pillars">
-<div class="gfx"><canvas class="g" data-g="venn" aria-label="Money, expertise and capacity overlapping. Freedom sits where all three meet." role="img"></canvas></div>
+<!-- How the fee comes back: the cash ladder -->
+<section class="flow gut" id="cash" aria-label="How the £697 comes back">
+<p class="lbl">03 / How the £697 comes back</p>
+<h2 class="big rv" style="font-size:clamp(40px,5.6vw,88px);max-width:15ch">Four places the money already is.</h2>
+<p class="lead rv" style="margin-top:20px">You don't need an audience or a single new lead for any of these. This is the 14-day cash sprint, and you get it the day you join.</p>
+<ol class="ladder">
+<li class="rv"><b>Pay in full</b><span>Offer the clients who pay you monthly a better rate to pay three, six or twelve months up front.</span></li>
+<li class="rv"><b>Upsell</b><span>Find where a current client needs more from you, and make the upgrade offer.</span></li>
+<li class="rv"><b>Referrals</b><span>A simple ask, built into how you work, so it happens every month without feeling awkward.</span></li>
+<li class="rv"><b>Old leads</b><span>Everyone who was interested and didn't go ahead. Go back with one sharp offer.</span></li>
+</ol>
+<p class="rv" style="margin-top:32px;font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;max-width:22ch">Make back the £697 in 90 days, or your next cohort is free.</p>
+<p style="margin-top:10px"><a class="lnk" href="#join">See the guarantee <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></p>
+</section>
+
+<!-- The week: three beats and a phone that works -->
+<section class="flow gut twoup" id="week" aria-label="How the week runs">
 <div>
-<p class="lbl">03 / Three pillars</p>
-<h2 class="big rv" style="font-size:clamp(40px,5.6vw,88px)">Money. Expertise. Capacity.</h2>
-<p class="lead rv" style="margin-top:20px">Built on every week for ninety days, not one per month. Where all three meet is the business that gives you your life back.</p>
-<dl class="pl">
-<div class="rv"><dt>Money</dt><dd>What the life costs, what you charge, and the cash coming in this month.</dd></div>
-<div class="rv"><dt>Expertise</dt><dd>Who you serve, the message, the offer. Lead your corner so clients come to you.</dd></div>
-<div class="rv"><dt>Capacity</dt><dd>Body and being. The daily ritual that gets you back to full power.</dd></div>
+<p class="lbl">04 / The week</p>
+<h2 class="big rv" style="font-size:clamp(40px,5.6vw,88px)">Sunday. Sixty seconds. Tuesday.</h2>
+<p class="lead rv" style="margin-top:20px">The same three beats every week for ninety days, run from an app on your phone.</p>
+<dl class="beat">
+<div class="rv"><dt>Sunday<small>2 minutes</small></dt><dd>Plan the week. Training days, food, a cash target, one money move, and date night or time for you in the calendar.</dd></div>
+<div class="rv"><dt>Every day<small>60 seconds</small></dt><dd>One next thing to do. Tick the ritual. Close the day in three lines: a win, what you're grateful for, what you learned.</dd></div>
+<div class="rv"><dt>Tuesday<small>Live with Josh</small></dt><dd>One thing taught, hot seats on real businesses, and the number you're accountable for next week.</dd></div>
 </dl>
+<p class="rv" style="margin-top:28px;font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase">You versus you.</p>
+<p class="rv" style="margin-top:8px;font-size:16px;line-height:1.5;max-width:520px;color:#3a3a38">Your score measures what you did against what you planned. Nobody else's standard, nobody else's week.</p>
+</div>
+<div class="phw">
+<p class="lbl" style="margin-bottom:12px;display:flex;justify-content:space-between"><span>The app</span><span>Tap it</span></p>
+<div class="phb"><div class="ph" id="ph">
+<div class="sc" id="ph-today">
+<div class="tp"><span>Day 12 of 90</span><span>Streak 9</span></div>
+<div style="margin:14px 20px 0;padding:20px 18px 18px;background:#E8FF2A;color:#0B0B0B;display:flex;flex-direction:column;gap:14px;min-height:250px">
+<div class="p" style="display:flex;justify-content:space-between"><span>Next</span><span id="ph-when"></span></div>
+<div class="h" style="font-size:44px;line-height:.9;flex-grow:1" id="ph-title"></div>
+<div style="font-size:14px;line-height:1.35" id="ph-why"></div>
+<button type="button" class="bt" id="ph-do" style="background:#0B0B0B;color:#ECEBE7"><span id="ph-cta"></span><span aria-hidden="true">→</span></button>
+</div>
+<div style="padding:24px 20px 0;display:flex;justify-content:space-between;align-items:baseline"><div class="h" style="font-size:20px;letter-spacing:-.03em">The ritual</div><span class="p" style="color:#9D9C97">One tap each</span></div>
+<div style="padding:10px 20px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px" id="ph-tiles">
+<button type="button" class="tl2" aria-pressed="true"><span class="p">Done</span><b>Feed the mind</b></button>
+<button type="button" class="tl2" aria-pressed="false"><span class="p">Tap when done</span><b>Calm the body</b></button>
+<button type="button" class="tl2" aria-pressed="false"><span class="p">Tap when done</span><b>Move the body</b></button>
+<button type="button" class="tl2" aria-pressed="false"><span class="p">Tap when done</span><b>Fuel the body</b></button>
+</div>
+<div style="margin:auto 20px 0;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:28px"><span class="p" style="color:#9D9C97">Locked In score this week</span><span style="font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1" id="ph-score">54</span></div>
+</div>
+<div class="sc" id="ph-close" hidden>
+<div class="tp"><button type="button" id="ph-back" class="p" style="background:none;padding:12px 0;color:#9D9C97">← Today</button><span style="padding-top:12px">About 60 seconds</span></div>
+<div class="h" style="font-size:56px;letter-spacing:-.055em;line-height:.86;margin:6px 20px 0">Close<br>the day.</div>
+<div style="padding:26px 20px 0;display:flex;flex-direction:column;gap:20px">
+<label><span class="p" style="color:#9D9C97">01 / Today's win</span><input id="ph-i1" type="text" placeholder="What went right today?" autocomplete="off"></label>
+<label><span class="p" style="color:#9D9C97">02 / Today I'm grateful for</span><input id="ph-i2" type="text" placeholder="One person or thing" autocomplete="off"></label>
+<label><span class="p" style="color:#9D9C97">03 / Today's insight</span><input id="ph-i3" type="text" placeholder="What did today teach you?" autocomplete="off"></label>
+</div>
+<div style="padding:0 20px 34px;margin-top:auto"><button type="button" class="bt" id="ph-fin" style="min-height:64px;background:#E8FF2A;color:#0B0B0B;font-size:15px"><span>Close the day</span><span aria-hidden="true">→</span></button></div>
+</div>
+<div class="sc" id="ph-done" hidden style="background:#E8FF2A;color:#0B0B0B">
+<div class="tp" style="color:#0B0B0B"><span>Day 12 of 90</span><span>Streak 10</span></div>
+<div class="h" style="font-size:56px;letter-spacing:-.055em;line-height:.86;margin:14px 20px 0">Day<br>closed.</div>
+<div style="margin:26px 20px 0"><div class="p">Locked In score</div><div style="font-size:236px;font-weight:800;letter-spacing:-.07em;line-height:.8;font-variant-numeric:tabular-nums" id="ph-big">72</div></div>
+<div style="margin:30px 20px 0"><div class="rw" style="border-top-width:2px"><span>Ritual</span><b id="ph-rit">4 of 4</b></div><div class="rw" style="border-bottom:1px solid"><span>Money move</span><b>Sent</b></div></div>
+<div style="padding:0 20px 34px;margin-top:auto"><button type="button" class="bt" id="ph-again" style="background:#0B0B0B;color:#ECEBE7"><span>Run it again</span><span aria-hidden="true">→</span></button></div>
+</div>
+</div></div>
+<p class="lbl" style="margin-top:12px;color:var(--mute)">Example figures. The app opens with the programme on 1 January.</p>
 </div>
 </section>
 
@@ -279,7 +378,7 @@ img{max-width:100%}
 <section class="dark-ch" id="ritual" aria-label="The Locked In Ritual">
 <div class="flow gut twoup" style="padding-block:96px">
 <div>
-<p class="lbl" style="color:#A9A8A3">04 / The Locked In Ritual</p>
+<p class="lbl" style="color:#A9A8A3">05 / The Locked In Ritual</p>
 <h2 class="big rv" style="font-size:clamp(40px,5.6vw,88px)">Four habits. <span style="color:var(--yellow)">Every day.</span></h2>
 <ol class="rit">
 <li class="rv"><span>01</span><div><b>Feed the mind.</b> Books, wisdom, people who lift you.</div></li>
@@ -293,16 +392,23 @@ img{max-width:100%}
 </div>
 </section>
 
-<!-- The roadmap: one timeline, no boxes -->
-<section class="flow gut" id="roadmap" aria-label="The roadmap">
-<p class="lbl">05 / The roadmap</p>
+<!-- Thirteen Tuesdays -->
+<section class="flow gut" id="roadmap" aria-label="Thirteen Tuesdays">
+<p class="lbl">06 / Thirteen Tuesdays</p>
 <h2 class="big rv" style="font-size:clamp(40px,5.6vw,88px);max-width:14ch">Start earning before it starts.</h2>
+<p class="lead rv" style="margin-top:20px">Thirteen live calls with Josh, a review every thirty days, and one number you're accountable for each week.</p>
 <ol class="tl">
-<li class="rv hot"><span class="lbl">The day you join</span><b>The 14-day cash sprint</b><p>Instant access. Bring money in from past clients, warm leads and one sharp offer. At your own pace, over Christmas or in a day.</p></li>
-<li class="rv"><span class="lbl">January</span><b>Reset and cash</b><p>Core Four, your constraints, your number. Start the ritual. Get money moving.</p></li>
-<li class="rv"><span class="lbl">February</span><b>Expertise to market</b><p>Niche, message, offer, price. Take yourself to market and send the offers.</p></li>
-<li class="rv"><span class="lbl">March</span><b>Scale and leverage</b><p>Agents doing the work you do at midnight. More of the result, fewer of your hours.</p></li>
+<li class="rv hot"><span class="lbl">The day you join</span><b>The 14-day cash sprint</b><p>Instant access, at your own pace. Money in from the four places it already is.</p></li>
+<li class="rv"><span class="lbl">January</span><b>Reset and cash</b><p>Kick-off sets your 90-day outcome for business, body and being. Then the cash ladder, pricing, and your day 30 review.</p></li>
+<li class="rv"><span class="lbl">February</span><b>Expertise to market</b><p>The offer, content you can keep up, outreach done like a human. Day 60 review.</p></li>
+<li class="rv"><span class="lbl">March</span><b>Scale and leverage</b><p>What breaks when you add a client, and your first AI agent installed live. Day 90: rescored, results in.</p></li>
 </ol>
+<div class="dates">
+<p class="rv"><b>January</b>Tuesdays 5, 12, 19 and 26.</p>
+<p class="rv"><b>February</b>Tuesdays 2, 9, 16 and 23.</p>
+<p class="rv"><b>March</b>Tuesdays 2, 9, 16, 23 and 30.</p>
+</div>
+<p class="lbl src">Every call is recorded. Watching the recording the same week counts.</p>
 </section>
 
 <section class="bleed short" aria-hidden="true">
@@ -310,7 +416,7 @@ img{max-width:100%}
 </section>
 
 <section class="flow gut" id="case" aria-label="Case 001">
-<p class="lbl">06 / Case 001 / Josh Gore, filmmaker</p>
+<p class="lbl">07 / Case 001 / Josh Gore, filmmaker</p>
 <!-- Case 001 interview film. To go live, replace the .vid div's contents with a <video> element. -->
 <figure style="margin:24px 0 0">
 <div class="vid" style="position:relative;aspect-ratio:16/9;width:100%;background:var(--ink);color:var(--paper);overflow:hidden">
@@ -333,17 +439,32 @@ img{max-width:100%}
 <p class="lbl" style="margin-top:20px;color:var(--mute)">Individual result over several years of work together. Yours depends on your work, your market and your effort.</p>
 </section>
 
+<!-- The agents, by job -->
+<section class="flow gut" id="agents" aria-label="The agents">
+<p class="lbl">08 / The agents</p>
+<h2 class="big rv" style="font-size:clamp(40px,5.6vw,88px);max-width:14ch">AI does the midnight work.</h2>
+<p class="lead rv" style="margin-top:20px">Each one is installed into your own Claude and set up for your business. AI drafts. You send.</p>
+<ul class="jobs">
+<li class="rv"><b>Shapes the offer</b><span>Offer creator</span></li>
+<li class="rv"><b>Writes the proposal</b><span>Proposal builder</span></li>
+<li class="rv"><b>Clears the inbox</b><span>Inbox agent</span></li>
+<li class="rv"><b>Onboards the client</b><span>Client onboarding</span></li>
+<li class="rv"><b>Plans the content</b><span>Content scheduler</span></li>
+<li class="rv"><b>Builds your training plan</b><span>Trainer</span></li>
+</ul>
+</section>
+
 <section class="split founder" aria-label="Founder">
 <div class="fig wp" style="flex:0 1 440px;min-width:260px;min-height:480px;background:var(--ink)"><img src="/img/josh-pearson-2.webp" alt="Josh Pearson, founder of Locked In Dept." loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%"></div>
 <div class="cell" style="flex:1 1 420px;gap:24px;padding-top:56px;padding-bottom:56px;justify-content:center">
-<p class="lbl">07 / Who's behind it / Josh Pearson</p>
+<p class="lbl">09 / Who's behind it / Josh Pearson</p>
 <p class="big rv" style="font-size:clamp(28px,3.2vw,50px);line-height:.95;letter-spacing:-.04em">The bigger the climb in business, the bigger the climb you make inside your own head.</p>
 <p class="rv" style="font-size:16px;line-height:1.6;max-width:560px">I started my first business at 13. More than a decade behind a camera, retainers from £1,000 to about £15,000 a month. I've coached creatives from burning out at £5k months to their first £20k, £30k and £40k months, and I was a personal trainer before any of it. The work was never what held them back. It was what they believed they could charge, and whether they had the energy to back themselves.</p>
 </div>
 </section>
 
 <section id="join" aria-label="Join" class="flow gut joinx">
-<p class="lbl">08 / Join the founding cohort / Doors close 31 December</p>
+<p class="lbl">10 / Join the founding cohort / Doors close 31 December</p>
 <div class="twoup" style="padding:0;margin-top:24px;align-items:start">
 <div>
 <p class="rv" style="font-size:clamp(80px,11vw,170px);line-height:.82;font-weight:800;letter-spacing:-.06em;margin:0">£697</p>
@@ -360,8 +481,9 @@ img{max-width:100%}
 <p class="lbl" style="margin-bottom:18px">What you get</p>
 <ul class="got">
 <li class="rv"><b>The 14-day cash sprint</b>, the moment you join.</li>
-<li class="rv"><b>Weekly group calls</b> on Tuesdays from 5 January, recorded.</li>
-<li class="rv"><b>The portal</b>: ritual tracker, Core Four, your numbers, and an AI assistant trained on all of it.</li>
+<li class="rv"><b>Thirteen live calls with Josh</b>, Tuesdays from 5 January to 30 March, all recorded.</li>
+<li class="rv"><b>Three reviews</b> at day 30, 60 and 90, against the outcome you set at kick-off.</li>
+<li class="rv"><b>The app</b>: your week planned in two minutes, your day closed in sixty seconds, your score, and an AI assistant trained on the programme.</li>
 <li class="rv"><b>The agents</b>, installed into your own Claude: offer creator, trainer, inbox, proposals, outreach and more.</li>
 <li class="rv"><b>The room.</b> A cohort doing the same work, at the same time.</li>
 </ul>
@@ -394,7 +516,7 @@ img{max-width:100%}
 </section>
 
 <section class="faq2 gut" id="faq" aria-label="Questions">
-<p class="lbl">09 / Questions</p>
+<p class="lbl">11 / Questions</p>
 <h2 class="big" style="font-size:clamp(36px,4.4vw,68px);margin:16px 0 24px">Before you join.</h2>
 <div class="faq">
 <details><summary>Who is it for?</summary><p>Freelance filmmakers, photographers, editors and designers who have done paid work and feel stuck: undercharging, overbooked, burnt out, or all three. You don't need to be making big money. You need to want the next 90 days to be different.</p></details>
@@ -573,5 +695,26 @@ const cs=document.querySelectorAll('.count'); if(!reduce&&'IntersectionObserver'
 })();
 </script>
 <script src="/grain.js" defer></script>
+<script>
+/* The phone on this page: a small working model of the daily flow. Nothing is saved or sent. */
+(function(){
+  var ph=document.getElementById('ph'); if(!ph) return; var box=ph.parentNode, $=function(i){return document.getElementById(i)};
+  function fit(){ph.style.transform='scale('+(box.clientWidth/390)+')';} fit(); addEventListener('resize',fit);
+  var steps=[{w:'06:30',t:'Gym. Push day.',y:'Session 3 of 4 this week. You booked it on Sunday.',c:'Done'},{w:'Money move',t:'Send the retainer proposal.',y:'Your one move this week: upsell a current client.',c:'Sent'},{w:'Tonight',t:'Close the day.',y:'Three lines. Sixty seconds.',c:'Open'}], i=0;
+  var tiles=[].slice.call(document.querySelectorAll('#ph-tiles .tl2'));
+  function count(){return tiles.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length}
+  function show(id){['ph-today','ph-close','ph-done'].forEach(function(k){$(k).hidden=k!==id;});}
+  function draw(){var s=steps[i]; $('ph-when').textContent=s.w; $('ph-title').textContent=s.t; $('ph-why').textContent=s.y; $('ph-cta').textContent=s.c; $('ph-score').textContent=50+count()*4+i*3;}
+  function setTile(b,on){b.setAttribute('aria-pressed',on?'true':'false'); b.firstElementChild.textContent=on?'Done':'Tap when done';}
+  tiles.forEach(function(b){b.addEventListener('click',function(){setTile(b,b.getAttribute('aria-pressed')!=='true'); draw();});});
+  $('ph-do').addEventListener('click',function(){ if(i===0) setTile(tiles[2],true); if(i<2){i++; draw();} else show('ph-close'); });
+  $('ph-back').addEventListener('click',function(){show('ph-today');});
+  $('ph-fin').addEventListener('click',function(){ show('ph-done'); $('ph-rit').textContent=count()+' of 4'; var to=56+count()*4, from=to-6, t0=Date.now(), el=$('ph-big');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to;return;}
+    (function tick(){var p=Math.min(1,(Date.now()-t0)/1200), e=1-Math.pow(1-p,3); el.textContent=Math.round(from+(to-from)*e); if(p<1) requestAnimationFrame(tick);})(); });
+  $('ph-again').addEventListener('click',function(){ i=0; tiles.forEach(function(b,k){setTile(b,k===0);}); ['ph-i1','ph-i2','ph-i3'].forEach(function(k){$(k).value='';}); draw(); show('ph-today'); });
+  draw();
+})();
+</script>
 </body>
 </html>
