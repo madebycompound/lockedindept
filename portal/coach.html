@@ -22,6 +22,7 @@
 <div><p class="lbl" style="margin-bottom:12px" id="cweek"></p><h1 class="big">Monday</h1></div>
 <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span class="lbl" id="ccount"></span><span class="note" id="cflags"></span></div>
 </section>
+<section id="needs" class="gut" style="padding-block:8px 32px" hidden></section>
 <section id="members" style="display:flex;flex-direction:column"></section>
 <section id="leads" hidden>
 <div class="head gut" style="padding-top:56px"><div><p class="lbl" style="margin-bottom:12px">Core Four Score</p><h2 class="big" style="font-size:clamp(40px,6vw,88px)">Leads</h2></div><span class="lbl" id="leadcount"></span></div>
@@ -61,18 +62,51 @@ document.addEventListener("lid:ready", async function () {
     ];
     notes = [];
   }
-  rows.sort(function (a, b) { return (a.state.name || a.email || "").localeCompare(b.state.name || b.email || ""); });
+  // Early warning, read from the app. Who has gone quiet, who has no plan, who lost a streak.
+  var RP = {}; if (LID.live) { var rp = await LID.sb.from("room_profiles").select("user_id,name,ig"); (rp.data || []).forEach(function (x) { RP[x.user_id] = x; }); }
+  var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+  var gapDays = function (a, b) { return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); };
+  var coaches = (LID.config.COACH_EMAILS || []).map(function (x) { return x.toLowerCase(); });
+  function risk(m) {
+    if (coaches.indexOf((m.email || "").toLowerCase()) > -1) return [];
+    var A = (m.state || {}).app, now = new Date(), today = iso(now), out = [];
+    if (!A || !A.start) return [{ t: "Not set up in the app", s: 2 }];
+    if (A.start > today) return [];
+    var days = A.days || {}, closed = Object.keys(days).filter(function (k) { return days[k] && days[k].closed; }).sort(), last = closed[closed.length - 1] || null;
+    var gap = gapDays(last || A.start, today);
+    if (!last && gap >= 2) out.push({ t: "Never closed a day", s: 3 });
+    else if (last && gap >= 4) out.push({ t: "Quiet " + (gap - 1) + " days", s: 3 });
+    else if (last && gap === 3) out.push({ t: "Missed 2 days", s: 2 });
+    var di = (now.getDay() + 6) % 7, mon = new Date(now); mon.setDate(now.getDate() - di); var w = (A.weeks || {})[iso(mon)];
+    if (!w && di >= 1) out.push({ t: "No plan this week", s: 2 });
+    if (w && w.plan) {
+      var due = (w.plan.train || []).filter(function (i) { return i < di; }).length, done = 0;
+      for (var g = 0; g < 7; g++) { var k = new Date(mon); k.setDate(mon.getDate() + g); if ((days[iso(k)] || {}).trained) done++; }
+      if (due >= 2 && !done) out.push({ t: "No sessions yet, " + due + " planned", s: 1 });
+      if (w.plan.cash > 0 && di >= 4 && !(w.cashIn > 0)) out.push({ t: "No cash logged this week", s: 1 });
+    }
+    if (A.sum && A.sum.streak >= 5 && last && gap >= 3) out.push({ t: "Lost a " + A.sum.streak + " day streak", s: 3 });
+    return out;
+  }
+  rows.forEach(function (m) { m._risk = risk(m); m._sev = m._risk.reduce(function (a, x) { return Math.max(a, x.s); }, 0); m._name = (m.state || {}).name || (RP[m.user_id] || {}).name || (m.email || "").split("@")[0]; });
+  rows.sort(function (a, b) { return (b._sev - a._sev) || a._name.localeCompare(b._name); });
+  var need = rows.filter(function (m) { return m._sev >= 2; }), nb = document.getElementById("needs");
+  if (need.length) { nb.hidden = false; nb.innerHTML = '<div class="meta lbl" style="padding-bottom:12px;border-bottom:1px solid var(--line)"><span>Needs you today</span><span>' + need.length + '</span></div>' + need.map(function (m) {
+    var first = m._name.split(" ")[0], ig = (RP[m.user_id] || {}).ig;
+    return '<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)"><span style="flex:1 1 220px;font-size:21px;font-weight:800;letter-spacing:-.03em;text-transform:uppercase">' + m._name.replace(/</g, "&lt;") + '</span><span style="flex:2 1 320px;font-size:15px">' + m._risk.map(function (x) { return x.t; }).join(" / ") + '</span>' +
+      (ig ? '<a class="link" href="https://ig.me/m/' + ig + '" target="_blank" rel="noopener" style="min-height:auto">Message on Instagram →</a>' : '') +
+      (m.email ? '<a class="link" href="mailto:' + m.email + '?subject=' + encodeURIComponent("Checking in, " + first) + '" style="min-height:auto">Email →</a>' : '') + '</div>'; }).join(""); }
   var flags = 0;
   document.getElementById("members").innerHTML = rows.map(function (m) {
-    var S = m.state || {}, name = S.name || (m.email || "").split("@")[0], N = LID.numbers(S), PF = S.profile || {};
+    var S = m.state || {}, name = m._name, N = LID.numbers(S), PF = S.profile || {};
     var age = PF.dob ? Math.floor((Date.now() - new Date(PF.dob)) / 31557600000) : null;
     var bio = [PF.business, m.email, age ? age + "" : null, PF.site].filter(Boolean).join(" / ");
     var ws = (S.weeks || []).slice().sort(function (a, b) { return a.week < b.week ? 1 : -1; });
     var w = ws.find(function (x) { return x.week === wk; }) || ws.find(function (x) { return x.week === lastwk; }); var cur = ws[0];
     var replied = notes.some(function (n) { return n.user_id === m.user_id && w && n.week === w.week; });
     var fl = [];
-    if (!N) fl.push("No baseline"); if (!w) fl.push("No check-in"); if (w && w.reps && !(w.reps.quotes > 0)) fl.push("Zero quotes"); if (w && !replied) fl.push("Needs reply");
-    if (fl.length) flags++;
+    m._risk.forEach(function (x) { fl.push(x.t); });
+    if (m._sev >= 2) flags++;
     var reps = w && w.reps ? w.reps : {};
     var rate = N ? (N.now ? N.now.rate : N.base.rate) : 0;
     var goalsPrev = (function () { var p = ws.filter(function (x) { return w && x.week < w.week; })[0]; return p ? p.goals || [] : []; })();
@@ -92,7 +126,7 @@ document.addEventListener("lid:ready", async function () {
     var appLine = AP ? "App week of " + AP.week + ": score " + AP.score + " (business " + AP.areas.b + ", body " + AP.areas.o + ", being " + AP.areas.g + "), streak " + AP.streak + ", " + AP.sessions[0] + "/" + AP.sessions[1] + " sessions, " + LID.gbp(AP.cashIn) + " of " + LID.gbp(AP.target) + " collected, money move done on " + AP.moveDays + " days, " + AP.closed + " days closed, " + AP.lessons + " lessons done." + ((AP.wins || []).length ? " Recent wins: " + AP.wins.join("; ") + "." : "") : "";
     var act = [cur ? "Checked in " + ago(cur.at) : "Never checked in", lastDay ? "rituals " + ago(lastDay) : "no rituals logged", (goalsPrev.length ? goalsPrev.filter(function (g) { return g.hit; }).length + "/" + goalsPrev.length + " goals hit" : null)].filter(Boolean).join(" · ");
     return '<details class="m" data-id="' + m.user_id + '" data-email="' + (m.email || "") + '" data-name="' + name.replace(/"/g, "&quot;") + '" data-week="' + (w ? w.week : wk) + '">' +
-      '<summary><span style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px"><span class="who">' + name + '</span><span class="note" style="text-transform:none;letter-spacing:0;font-size:12px">' + act + '</span></span>' + (N ? '<span class="lbl">' + LID.gbp(rate) + '/hr</span>' : '') + (w && w.reps ? '<span class="lbl">' + (reps.quotes || 0) + ' quotes / top ' + LID.gbp(reps.top) + '</span>' : '') + fl.map(function (f) { return '<span class="badge ' + (f === "Needs reply" ? "soft" : "flag") + '">' + f + '</span>'; }).join("") + '</summary>' +
+      '<summary><span style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px"><span class="who">' + name + '</span><span class="note" style="text-transform:none;letter-spacing:0;font-size:12px">' + act + '</span></span>' + (N ? '<span class="lbl">' + LID.gbp(rate) + '/hr</span>' : '') + (w && w.reps ? '<span class="lbl">' + (reps.quotes || 0) + ' quotes / top ' + LID.gbp(reps.top) + '</span>' : '') + fl.map(function (f) { return '<span class="badge ' + (/^(Quiet|Never|Lost)/.test(f) ? "flag" : "soft") + '">' + f + '</span>'; }).join("") + '</summary>' +
       '<div class="body"><div class="col">' + (AP ? '<div><span class="lbl">The app, week of ' + new Date(AP.week).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + '</span><div class="kv"><span>Score / streak</span><b>' + AP.score + ' / ' + AP.streak + (AP.streak === 1 ? ' day' : ' days') + '</b></div><div class="kv"><span>Business / body / being</span><b>' + AP.areas.b + ' / ' + AP.areas.o + ' / ' + AP.areas.g + '</b></div><div class="kv"><span>Sessions</span><b>' + AP.sessions[0] + ' of ' + AP.sessions[1] + '</b></div><div class="kv"><span>Cash collected</span><b>' + LID.gbp(AP.cashIn) + ' of ' + LID.gbp(AP.target) + '</b></div><div class="kv"><span>Money move / days closed</span><b>' + AP.moveDays + ' / ' + AP.closed + '</b></div><div class="kv"><span>Lessons done</span><b>' + AP.lessons + ' of ' + (D.lessons || []).length + '</b></div>' + ((AP.wins || []).length ? '<div class="kv" style="align-items:flex-start"><span>Recent wins</span><b style="text-align:right">' + AP.wins.slice().reverse().map(function (x) { return String(x).replace(/[&<>]/g, ""); }).join('<br>') + '</b></div>' : '') + '<div class="kv"><span>Last closed a day</span><b>' + (AP.lastClosed ? ago(AP.lastClosed) : 'never') + '</b></div></div>' : '') + (bio ? '<span class="note" style="text-transform:none;letter-spacing:0;font-size:12px">' + bio.replace(/</g, "&lt;") + '</span>' : '') +
       (w ? '<div><span class="lbl">Week of ' + new Date(w.week).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + '</span>' +
         '<div class="kv"><span>Earned / hours</span><b>' + LID.gbp(reps.income) + ' / ' + (reps.hours || 0) + 'h</b></div>' +
