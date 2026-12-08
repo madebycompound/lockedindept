@@ -50,8 +50,8 @@ module.exports = async (req, res) => {
     const H = { apikey: key, authorization: "Bearer " + key, "content-type": "application/json" };
     try { const r = await fetch(SB + "/rest/v1/leads", { method: "POST", headers: Object.assign({ prefer: "return=minimal" }, H),
       body: JSON.stringify({ email, note: `PURCHASE / 90 days\nName: ${name}\nPlan: ${PLANS[plan]}\nStripe: ${s.id}` }) }); done.lead = r.ok; } catch (e) { done.lead = false; }
-    // 3. Invite to the portal (sends the branded invite email with a sign-in link).
-    try { const r = await fetch(SB + "/auth/v1/invite", { method: "POST", headers: H, body: JSON.stringify({ email, data: { name, plan } }) }); done.invite = r.ok || r.status === 422; } catch (e) { done.invite = false; }
+    // 3. Invite to the app (sends the branded invite email; its link opens the app).
+    try { const r = await fetch(SB + "/auth/v1/invite?redirect_to=" + encodeURIComponent("https://lockedindept.com/app/"), { method: "POST", headers: H, body: JSON.stringify({ email, data: { name, plan } }) }); done.invite = r.ok || r.status === 422; } catch (e) { done.invite = false; }
   }
 
   // 4. Emails.
