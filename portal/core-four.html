@@ -37,7 +37,7 @@ document.addEventListener("lid:ready", function () {
     return '<div class="cell' + (i < D.coreFour.length - 1 ? ' cellR' : '') + '" style="flex:1 1 300px;justify-content:space-between;min-height:320px">' +
       '<div class="meta lbl"><span>0' + (i + 1) + '</span><span>/ 10</span></div>' +
       '<div><label for="s-' + c.key + '" class="big" style="display:block;font-size:clamp(28px,2.6vw,38px);margin-bottom:12px">' + c.title + '</label><p style="font-size:15px;line-height:1.5">' + c.q + '</p></div>' +
-      '<div style="display:flex;align-items:center;gap:16px"><input id="s-' + c.key + '" name="' + c.key + '" type="range" min="1" max="10" value="' + v + '" style="flex:1;accent-color:#0B0B0B"><output class="big" style="font-size:48px;min-width:2ch;text-align:right" for="s-' + c.key + '">' + v + '</output></div></div>';
+      '<div style="display:flex;align-items:center;gap:16px"><input id="s-' + c.key + '" name="' + c.key + '" type="range" min="1" max="10" value="' + v + '" style="flex:1;accent-color:#E8FF2A"><output class="big" style="font-size:48px;min-width:2ch;text-align:right" for="s-' + c.key + '">' + v + '</output></div></div>';
   }).join("");
   function total() { var t = 0; D.coreFour.forEach(function (c) { t += +f.elements[c.key].value; }); document.getElementById("total").textContent = "Total " + t + " / 40"; }
   f.addEventListener("input", function (e) { if (e.target.type === "range") { e.target.nextElementSibling.value = e.target.value; total(); } });

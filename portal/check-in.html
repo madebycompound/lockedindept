@@ -51,7 +51,7 @@
 <p class="lbl" style="margin-bottom:6px">Last week you said</p>
 <div id="lastgoalslist" style="display:flex;flex-direction:column"></div>
 </div>
-<div id="joshnote" hidden style="background:var(--ink);color:var(--paper);padding:24px"><p class="lbl" style="margin-bottom:10px" id="joshwhen">From Josh</p><p id="joshtext" style="font-size:19px;line-height:1.4;font-weight:500;white-space:pre-line"></p></div>
+<div id="joshnote" hidden style="background:var(--yellow);color:#0B0B0B;padding:24px"><p class="lbl" style="margin-bottom:10px" id="joshwhen">From Josh</p><p id="joshtext" style="font-size:19px;line-height:1.4;font-weight:500;white-space:pre-line"></p></div>
 <div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><span class="big" style="font-size:34px">The numbers</span><span class="lbl">This week, honest</span></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 32px">
@@ -140,7 +140,7 @@ document.addEventListener("lid:ready", function () {
   if (thisWeek) { ["wins", "insights", "honesty"].forEach(function (k) { document.getElementById(k).value = thisWeek[k] || ""; }); (thisWeek.goals || []).forEach(function (g, i) { document.getElementById("g" + (i + 1)).value = g.text || ""; }); }
   if (prev && (prev.goals || []).length) {
     document.getElementById("lastgoals").hidden = false;
-    document.getElementById("lastgoalslist").innerHTML = prev.goals.map(function (g, i) { return '<label style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:17px;cursor:pointer"><input type="checkbox" data-i="' + i + '" ' + (g.hit ? 'checked' : '') + ' style="width:22px;height:22px;accent-color:#0B0B0B;margin:0"><span style="flex:1;' + (g.hit ? 'color:var(--mute);text-decoration:line-through' : '') + '">' + g.text + '</span></label>'; }).join("");
+    document.getElementById("lastgoalslist").innerHTML = prev.goals.map(function (g, i) { return '<label style="display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:17px;cursor:pointer"><input type="checkbox" data-i="' + i + '" ' + (g.hit ? 'checked' : '') + ' style="width:22px;height:22px;accent-color:#E8FF2A;margin:0"><span style="flex:1;' + (g.hit ? 'color:var(--mute);text-decoration:line-through' : '') + '">' + g.text + '</span></label>'; }).join("");
     document.getElementById("lastgoalslist").addEventListener("change", async function (e) { var i = +e.target.dataset.i; prev.goals[i].hit = e.target.checked; await LID.set({ weeks: S.weeks }); });
   }
   document.getElementById("v-week").addEventListener("submit", async function (e) {
