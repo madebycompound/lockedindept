@@ -149,3 +149,10 @@ a:hover .frame::after,.frame:hover::after{opacity:.6}
 .hero-v iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%);border:0;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.35),rgba(11,11,11,.1) 40%,rgba(11,11,11,.85));pointer-events:none}
 .hero .in{z-index:1}
+
+/* Clean media: images and films sit above the site-wide static, so the grain stays on the page but not on the work. */
+.frame.media{z-index:41}
+.frame.media::after{display:none}
+.gal img,img.clean{position:relative;z-index:41}
+.hero-v,.hero::after{z-index:41}
+.hero .in{z-index:42}
