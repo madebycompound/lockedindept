@@ -1,0 +1,4 @@
+-- The Room (applied 8 Dec 2026 as migration "the_room"). Kept here for reference.
+-- Tables: room_profiles (name, Instagram handle, small photo), room_posts (shared wins), room_respects (one tap per member per post).
+-- Members can read all three, and write or remove only their own rows. The coach can remove any post.
+-- room_stats() returns cohort totals only: members, days closed yesterday and today, cash collected and sessions trained this week.

@@ -1,0 +1,47 @@
+/* ---- The Room: shared wins, one-tap respect, cohort totals. Supabase tables room_profiles, room_posts, room_respects. ---- */
+var ROOM={st:null,posts:null,me:null,loaded:false,draft:'',pending:null,pic:null,msg:''};
+function ago(iso){var m=Math.max(0,Math.round((Date.now()-new Date(iso))/6e4)); return m<1?'now':m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d'}
+function roomStats(){ if(!user||!sb) return; sb.rpc('room_stats').then(function(r){ if(r&&r.data){ROOM.st=r.data; if(view==='today'||view==='room') render();} },function(){}); }
+function roomFetch(){ if(!user||!sb) return; roomStats();
+  Promise.all([sb.from('room_profiles').select('user_id,name,ig,pic').eq('user_id',user.id).maybeSingle(),
+    sb.from('room_posts').select('id,user_id,kind,text,created_at,room_profiles(name,ig,pic),room_respects(user_id)').order('created_at',{ascending:false}).limit(40)])
+  .then(function(a){ ROOM.me=a[0].data||null; ROOM.posts=a[1].data||[]; ROOM.loaded=true; ROOM.msg=a[1].error?'Could not load the room. Check your connection.':''; if(view==='room') render(); },function(){ROOM.msg='Could not load the room. Check your connection.'; if(view==='room') render();}); }
+function roomPost(text,kind){ text=(text||'').trim().slice(0,280); if(!text||!user||!sb) return;
+  if(!ROOM.me){ROOM.pending={t:text,k:kind}; return go('rme');}
+  sb.from('room_posts').insert({text:text,kind:kind||'win'}).then(function(r){ if(r.error){cheer('Not shared. Try again.');return} ROOM.draft=''; cheer('Shared with the room.'); roomFetch(); },function(){cheer('Not shared. Try again.')}); }
+function av(p){p=p||{}; return p.pic?'<img class="av" src="'+esc(p.pic)+'" alt="">':'<span class="av" aria-hidden="true">'+esc((p.name||'?').charAt(0).toUpperCase())+'</span>'}
+V.room=function(){var st=ROOM.st,out=head('Locked In Dept.','The room')+'<h1 class="h h1">The<br>room.</h1>';
+  if(!user) return out+'<p style="margin:16px 0 0;font-size:18px;line-height:1.45">Where the cohort shares wins. It opens when you are logged in.</p><button class="bt o" data-showlogin style="margin-top:20px"><span>Log in</span><span aria-hidden="true">→</span></button>';
+  out+='<div class="cols"><div>'+(st?'<div class="two" style="margin-top:0"><div><b>'+st.closedYesterday+' of '+st.members+'</b><span class="p m">Closed yesterday</span></div><div><b>'+money(st.cashWeek)+'</b><span class="p m">Collected this week</span></div></div><div class="rw" style="margin-top:8px;border-bottom:1px solid var(--line)"><span>Sessions trained this week</span><b>'+st.sessionsWeek+'</b></div>':'')+
+   '<label style="margin-top:22px"><span class="p m">Share a win</span><input id="rtx" type="text" maxlength="280" placeholder="Sent the quote I was scared to send" value="'+esc(ROOM.draft)+'"></label><button class="bt y" data-rpost style="margin-top:12px"><span>Share with the room</span><span aria-hidden="true">→</span></button>'+
+   '<p class="note">Everyone in the cohort sees what you share here. Wins only for now. Bring questions to Tuesday.</p>'+
+   '<button class="ls" data-go="rme" style="margin-top:14px"><span style="display:flex;gap:12px;align-items:center">'+av(ROOM.me)+'<span><b>'+(ROOM.me?esc(ROOM.me.name):'Set up your name and photo')+'</b><span class="p m" style="display:block;margin-top:4px">'+(ROOM.me&&ROOM.me.ig?'@'+esc(ROOM.me.ig):'How you show up in the room')+'</span></span></span><span class="p m">Edit →</span></button></div><div>';
+  if(ROOM.msg) out+='<p class="note" style="color:var(--yellow)">'+esc(ROOM.msg)+'</p>';
+  if(!ROOM.loaded) out+='<p class="note">Loading the room.</p>';
+  else if(!ROOM.posts.length) out+='<div class="sec" style="margin-top:0"><h2 class="h h2">Wins</h2><span class="p m">Latest first</span></div><p class="note">Nobody has shared yet. Be the first.</p>';
+  else out+='<div class="sec" style="margin-top:0"><h2 class="h h2">Wins</h2><span class="p m">Latest first</span></div>'+ROOM.posts.map(function(p){var pr=p.room_profiles||{},rs=p.room_respects||[],mine=rs.some(function(x){return x.user_id===user.id});
+    return '<div class="post">'+av(pr)+'<div style="flex:1;min-width:0"><div class="p" style="display:flex;justify-content:space-between;gap:10px"><span><b style="color:var(--paper)">'+esc(pr.name||'Member')+'</b>'+(pr.ig?' <a href="https://instagram.com/'+esc(pr.ig)+'" target="_blank" rel="noopener" style="color:var(--mute);margin-left:6px;text-transform:none;letter-spacing:0">@'+esc(pr.ig)+'</a>':'')+'</span><span class="m">'+ago(p.created_at)+'</span></div><p style="margin:8px 0 0;font-size:17px;line-height:1.35;font-weight:800;letter-spacing:-.01em">'+esc(p.text)+'</p><div style="display:flex;gap:14px;align-items:center;margin-top:10px"><button class="rsp" data-rsp="'+p.id+'" aria-pressed="'+mine+'">Respect'+(rs.length?' / '+rs.length:'')+'</button>'+(p.user_id===user.id?'<button class="p m" data-rdel="'+p.id+'" style="min-height:36px;text-decoration:underline;text-underline-offset:4px">Remove</button>':'')+'</div></div></div>'}).join('');
+  return out+'</div></div>'};
+V.rme=function(){var me=ROOM.me||{},pic=ROOM.pic||me.pic;
+  return '<div class="top p m"><button data-go="room" class="p m" style="padding:12px 0">← The room</button><span>You</span></div><h1 class="h h1">How you<br>show up.</h1><p class="note" style="font-size:15px">The cohort sees this next to anything you share.</p>'+
+   '<div style="display:flex;gap:16px;align-items:center;margin-top:20px">'+(pic?'<img class="av" id="rprev" src="'+esc(pic)+'" alt="" style="width:72px;height:72px;flex-basis:72px">':'<span class="av" id="rprev" style="width:72px;height:72px;flex-basis:72px">?</span>')+'<label class="bt o" style="flex:1;cursor:pointer;flex-direction:row"><span>'+(pic?'Change photo':'Add a photo')+'</span><span aria-hidden="true">→</span><input id="rpic" type="file" accept="image/*" hidden></label></div>'+
+   '<label style="margin-top:22px"><span class="p m">First name</span><input id="rnm" type="text" maxlength="40" autocomplete="given-name" placeholder="Josh" value="'+esc(me.name||'')+'"></label>'+
+   '<label style="margin-top:18px"><span class="p m">Instagram, optional</span><input id="rig" type="text" maxlength="31" autocapitalize="none" autocorrect="off" placeholder="@yourhandle" value="'+(me.ig?'@'+esc(me.ig):'')+'"></label>'+
+   '<p class="note" id="rerr" role="status" style="min-height:20px;color:var(--yellow)"></p><button class="bt y" data-rsave><span>'+(ROOM.pending?'Save and share':'Save')+'</span><span aria-hidden="true">→</span></button>'};
+document.getElementById('app').addEventListener('change',function(e){ if(e.target.id!=='rpic'||!e.target.files||!e.target.files[0]) return; var img=new Image(),u=URL.createObjectURL(e.target.files[0]);
+  img.onload=function(){var c=document.createElement('canvas'),z=Math.min(img.width,img.height); c.width=c.height=160; c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,160,160); ROOM.pic=c.toDataURL('image/jpeg',.82); URL.revokeObjectURL(u);
+    var nm=document.getElementById('rnm'),ig=document.getElementById('rig'); ROOM.me=Object.assign({},ROOM.me||{},{name:nm?nm.value:'',ig:ig?ig.value.replace(/^@/,''):''}); ROOM._tmp=true; render(); };
+  img.onerror=function(){var er=document.getElementById('rerr'); if(er) er.textContent='That photo would not open. Try another.'}; img.src=u; });
+function rclick(d,b){
+  if('rpost' in d){var el=document.getElementById('rtx'); ROOM.draft=el?el.value:''; if(!ROOM.draft.trim()) return true; roomPost(ROOM.draft,'win'); return true;}
+  if('rshare' in d){document.getElementById('cheer').hidden=true; roomPost(d.rshare,'win'); return true;}
+  if('wshare' in d){var x=(S.wins||[])[+d.wshare]; if(x){x.s=1; save(); roomPost(x.p||x.t,'win'); render();} return true;}
+  if('rsave' in d){var nm=(document.getElementById('rnm').value||'').trim(),ig=(document.getElementById('rig').value||'').trim().replace(/^@/,''),er=document.getElementById('rerr');
+    if(!nm){er.textContent='Add your first name.';return true} if(ig&&!/^[A-Za-z0-9._]{1,30}$/.test(ig)){er.textContent='That handle does not look right. Letters, numbers, dots and underscores only.';return true}
+    er.textContent='Saving.'; var row={user_id:user.id,name:nm,ig:ig||null,pic:ROOM.pic||(ROOM.me&&ROOM.me.pic)||null,updated_at:new Date().toISOString()};
+    sb.from('room_profiles').upsert(row).then(function(r){ if(r.error){er.textContent='Not saved. Try again.';return} ROOM.me=row; ROOM.pic=null; var pe=ROOM.pending; ROOM.pending=null; go('room'); if(pe) roomPost(pe.t,pe.k); },function(){er.textContent='Not saved. Check your connection.'}); return true;}
+  if('rsp' in d){var p=(ROOM.posts||[]).filter(function(x){return x.id===d.rsp})[0]; if(!p) return true; p.room_respects=p.room_respects||[]; var i=-1; p.room_respects.forEach(function(x,k){if(x.user_id===user.id)i=k});
+    if(i>-1){p.room_respects.splice(i,1); sb.from('room_respects').delete().eq('post_id',p.id).eq('user_id',user.id).then(function(){},function(){});} else {p.room_respects.push({user_id:user.id}); sb.from('room_respects').insert({post_id:p.id}).then(function(){},function(){});}
+    var el=document.getElementById('rtx'); if(el) ROOM.draft=el.value; render(); return true;}
+  if('rdel' in d){ROOM.posts=(ROOM.posts||[]).filter(function(x){return x.id!==d.rdel}); sb.from('room_posts').delete().eq('id',d.rdel).then(function(){},function(){}); render(); return true;}
+  return false; }

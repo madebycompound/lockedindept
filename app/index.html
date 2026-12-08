@@ -101,6 +101,10 @@ input:focus{outline:none;border-bottom-color:var(--yellow)}
 .ff input[type=number]{color:var(--ink);border:0;font-size:24px;padding:6px 0;min-width:0;-moz-appearance:textfield}.ff input::placeholder{color:#A9A8A3}
 .ff input::-webkit-outer-spin-button,.ff input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 #cheer{position:fixed;z-index:30;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(440px,calc(100% - 24px));margin:0;padding:16px 18px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);font-weight:800;font-size:20px;letter-spacing:-.03em;line-height:1;text-transform:uppercase;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#cheer button{display:block;margin-top:12px;padding:12px 14px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;width:100%}
+.av{width:40px;height:40px;flex:0 0 40px;object-fit:cover;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--paper)}
+.post{display:flex;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.rsp{min-height:36px;padding:0 12px;border:1px solid #3A3A38;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.rsp[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 #cheer span{display:block;margin-top:8px;font-size:14px;font-weight:500;letter-spacing:0;line-height:1.35;text-transform:none}
 @media (prefers-reduced-motion:no-preference){#cheer.in{animation:cheer .45s cubic-bezier(.2,.8,.2,1)}@keyframes cheer{from{transform:translate(-50%,-140%)}to{transform:translate(-50%,0)}}}
 .cmd{display:flex;margin-top:12px;border:1px solid var(--line);background:#000}.cmd code{flex:1 1 auto;min-width:0;overflow-x:auto;white-space:nowrap;padding:15px 14px;font-family:SF Mono,Menlo,Consolas,monospace;font-size:12px;color:var(--paper)}
@@ -135,7 +139,7 @@ nav{grid-template-columns:repeat(5,1fr)}nav .dk,nav .brand{display:none}
 <p id="cheer" role="status" hidden></p>
 <main id="v" aria-live="polite"></main>
 <nav id="nav" aria-label="Sections" hidden>
-<span class="brand">Locked In Dept.</span><button data-go="today">Today</button><button data-go="week">Week</button><button data-go="programme">90 days</button><button data-go="progress">Progress</button><button data-go="train" class="dk">Training</button><button data-go="agents" class="dk">Agents</button><button data-go="calls" class="dk">Calls</button><button data-go="more" class="mb">More</button>
+<span class="brand">Locked In Dept.</span><button data-go="today">Today</button><button data-go="week">Week</button><button data-go="programme">90 days</button><button data-go="progress">Progress</button><button data-go="room" class="dk">The room</button><button data-go="train" class="dk">Training</button><button data-go="agents" class="dk">Agents</button><button data-go="calls" class="dk">Calls</button><button data-go="more" class="mb">More</button>
 </nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -238,8 +242,8 @@ function head(l,r){return '<div class="top p m"><span>'+l+'</span><span>'+r+'</s
 function dateLbl(){var d=now();return DAYS[idx(d)]+' '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}
 
 var cheerT;
-function cheer(t,sub){var el=document.getElementById('cheer'); if(!el) return; el.innerHTML=esc(t)+(sub?'<span>'+esc(sub)+'</span>':''); el.hidden=false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); clearTimeout(cheerT); cheerT=setTimeout(function(){el.hidden=true},sub?5600:3600)}
-function win(t,sub){S.wins=S.wins||[]; S.wins.push({k:fmt(now()),t:t}); if(S.wins.length>80) S.wins=S.wins.slice(-80); cheer(t,sub)}
+function cheer(t,sub,pub){var el=document.getElementById('cheer'); if(!el) return; el.innerHTML=esc(t)+(sub?'<span>'+esc(sub)+'</span>':'')+(pub&&user?'<button data-rshare="'+esc(pub)+'">Share with the room →</button>':''); el.hidden=false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); clearTimeout(cheerT); cheerT=setTimeout(function(){el.hidden=true},pub&&user?9000:sub?5600:3600)}
+function win(t,sub,pub){S.wins=S.wins||[]; var w={k:fmt(now()),t:t}; if(pub) w.p=pub; S.wins.push(w); if(S.wins.length>80) S.wins=S.wins.slice(-80); cheer(t,sub,pub||t)}
 function lessonWin(){var n=L.filter(function(l){return ldone(l.n)}).length; if(SPRINT.length&&SPRINT.every(ldone)&&!S.sprintDone){S.sprintDone=true; win('Cash sprint complete.','Fourteen days of action over thinking. Keep that.')} else if(n===1) win('First lesson done.','Knowing was never the problem. Doing is. You did.'); else cheer('Lesson done. '+n+' of '+L.length+'.')}
 function weekDone(){var w=W(); if(w&&w.plan.train.length&&sessions()===w.plan.train.length&&!w.allDone){w.allDone=true; win('Every session this week.','You did what you said you would. That is the whole method.')}}
 var LINES=['You control the effort. Not the result. Put everything into the first one.','The work you are avoiding is the work.','Discomfort is the price of the life you said you wanted.','Nobody is coming to do this for you. Good.','Do the small thing properly. It is the big thing in disguise.','You do not need to feel ready. You need to start.','A quote sent beats a quote perfected.','The day will be over either way. Decide what it was for.','Calm is a skill. Train it like one.','What you do when nobody is watching is the brand.','You cannot control the client. You can control the ask.','Comparison is a tax you choose to pay. Stop paying it.','Hard now, easy later. Easy now, hard later.','One promise kept to yourself is worth ten made to other people.','You have survived every bad week so far. This one is not special.','The obstacle in front of you is the next rep.','Rest is part of the work. Hiding is not rest.','Say the price. Then stop talking.','Less, done fully.','Be the person your plan assumed you would be.','Today is the only day you can train.'];
@@ -278,7 +282,7 @@ var V={
   var can=['train','move','being','lesson'].indexOf(a.k)>-1;
   return head(dateLbl()+' / '+dayLbl(),'Score '+score()+' / Streak '+streak())+'<div class="cols"><div><div class="card"><div class="p" style="display:flex;justify-content:space-between"><span>Next</span><span>'+a.when+'</span></div><div class="h t">'+a.t+'</div><div style="font-size:14px;line-height:1.35">'+a.y+'</div><button class="bt k" data-act="'+a.k+'"><span>'+a.c+'</span><span aria-hidden="true">→</span></button>'+(can?'<button class="p" data-skip="'+a.k+'" style="min-height:44px;text-align:center;text-decoration:underline;text-underline-offset:4px">Not today</button>':'')+'</div><p class="line">'+dayLine(a.k)+'</p></div><div>'+
   '<div class="sec"><h2 class="h h2">The ritual</h2><button class="p m" data-go="ritual" style="min-height:44px;text-decoration:underline;text-underline-offset:4px">How it works</button></div><div class="tiles">'+RIT.map(function(x){return '<button class="tile" data-rit="'+x[0]+'" aria-pressed="'+!!r[x[0]]+'"><span class="p">'+(r[x[0]]?'Done':'Tap when done')+'</span><b>'+x[1]+'</b></button>'}).join('')+'</div>'+'<button class="bt o" data-go="train" style="margin-top:16px"><span>'+(S.tr&&S.tr.plan?'Training plan':'Build your training plan')+'</span><span aria-hidden="true">→</span></button>'+
-  (a.k==='close'||a.k==='none'?'':'<button class="bt o" data-go="close" style="margin-top:16px"><span>'+(d.closed?'Day closed. Edit your three lines':'Close the day')+'</span><span aria-hidden="true">→</span></button>')+(d.closed&&a.k==='none'?'<button class="bt o" data-go="close" style="margin-top:16px"><span>Edit your three lines</span><span aria-hidden="true">→</span></button>':'')+'</div></div>'},
+  (a.k==='close'||a.k==='none'?'':'<button class="bt o" data-go="close" style="margin-top:16px"><span>'+(d.closed?'Day closed. Edit your three lines':'Close the day')+'</span><span aria-hidden="true">→</span></button>')+(d.closed&&a.k==='none'?'<button class="bt o" data-go="close" style="margin-top:16px"><span>Edit your three lines</span><span aria-hidden="true">→</span></button>':'')+(user?'<button class="ls" data-go="room" style="margin-top:16px"><span><span class="p m" style="display:block;margin-bottom:4px">The room</span><b>'+(ROOM.st?ROOM.st.closedYesterday+' of '+ROOM.st.members+' closed yesterday. '+money(ROOM.st.cashWeek)+' collected this week.':'See what the cohort is doing')+'</b></span><span class="p m">→</span></button>':'')+'</div></div>'},
  ritual:function(){var d=D().ritual,n=RIT.filter(function(x){return d[x[0]]}).length;
   var out='<div class="top p m"><button data-go="today" class="p m" style="padding:12px 0">← Today</button><span>'+n+' of 4 today</span></div><h1 class="h h1">The<br>ritual.</h1><p style="margin:16px 0 0;font-size:18px;line-height:1.45">Four habits, one tap each. This is the floor. On the days nothing else goes to plan, you still do these.</p>';
   RIT.forEach(function(x,i){var g=RITG[x[0]];
@@ -312,7 +316,7 @@ var V={
   '<div class="two"><div><b>'+money(tot)+'</b><span class="p m">Collected</span></div><div><b>'+streak()+(streak()===1?' day':' days')+'</b><span class="p m">Streak</span></div></div>'+
   '</div><div><div class="rw" style="margin-top:14px;border-bottom:1px solid var(--line)"><span>Lessons done</span><b>'+L.filter(function(l){return ldone(l.n)}).length+' of '+L.length+'</b></div>'+
   '<section style="margin-top:20px"><h2 class="h h2">This week</h2>'+[['Business',a.b],['Body',a.o],['Being',a.g]].map(function(x){return '<div style="padding:11px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+x[0]+'</span><b style="font-weight:800">'+x[1]+'</b></div><div class="thin"><i style="width:'+x[1]+'%"></i></div></div>'}).join('')+'</section>'+
-  '<section style="margin-top:20px"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Wins</h2><span class="p m">'+(S.wins||[]).length+' so far</span></div>'+((S.wins||[]).slice(-8).reverse().map(function(x){var d=parse(x.k);return '<div class="rw"><span><b>'+esc(x.t)+'</b></span><span class="p m" style="flex:0 0 auto">'+DAYS[idx(d)]+' '+d.getDate()+'</span></div>'}).join('')||'<p class="note">Close a day, finish a session or hit your cash target and it lands here.</p>')+'</section>'+
+  '<section style="margin-top:20px"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Wins</h2><span class="p m">'+(S.wins||[]).length+' so far</span></div>'+((S.wins||[]).slice(-8).reverse().map(function(x){var d=parse(x.k);var ix=S.wins.indexOf(x);return '<div class="rw" style="align-items:center"><span><b>'+esc(x.t)+'</b></span><span class="p m" style="flex:0 0 auto;display:flex;gap:12px;align-items:center">'+(user?(x.s?'<span>Shared</span>':'<button class="p" data-wshare="'+ix+'" style="min-height:36px;color:var(--yellow);text-decoration:underline;text-underline-offset:4px">Share</button>'):'')+'<span>'+DAYS[idx(d)]+' '+d.getDate()+'</span></span></div>'}).join('')||'<p class="note">Close a day, finish a session or hit your cash target and it lands here.</p>')+'</section>'+
   '<section style="margin-top:20px"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Journal</h2><span class="p m">Only on this phone</span></div>'+(js.join('')||'<p class="note">Close a day and your three lines appear here.</p>')+'</section>'+
   (user?'<p class="note" style="margin-top:24px">Logged in as '+esc(user.email||'')+'. Your plan, scores and lessons save to your account. Your journal lines stay on this phone.</p><button class="bt o" data-logout style="margin-top:10px;justify-content:center">Log out</button>':'<button class="bt o" data-reset style="margin-top:24px;justify-content:center">'+(armed?'Tap again to wipe everything':'Reset the preview')+'</button>')+'</div></div>'}
 ,
@@ -340,14 +344,14 @@ var V={
   return out}
 };
 
-function go(v){view=v; if(v!=='progress') armed=false; render(); scrollTo(0,0)}
+function go(v){ if(v==='room') roomFetch(); view=v; if(v!=='progress') armed=false; render(); scrollTo(0,0)}
 function render(){
   if(view==='login'){} else if(!S.start) view='onboard'; else if(!W()&&view!=='plan'){startPlan()}
-  var el=document.getElementById('v'); el.className=(view==='done'?'done':'')+(['today','train','trs','agents','calls','programme','progress','food'].indexOf(view)>-1?' wide':''); el.innerHTML=V[view]();
+  var el=document.getElementById('v'); el.className=(view==='done'?'done':'')+(['today','train','trs','agents','calls','programme','progress','food','room'].indexOf(view)>-1?' wide':''); el.innerHTML=V[view]();
   document.getElementById('app').style.background=view==='done'?'var(--yellow)':'';
-  strip(); var nav=document.getElementById('nav'); nav.hidden=['today','week','programme','progress','more'].indexOf(view)<0;
+  strip(); var nav=document.getElementById('nav'); nav.hidden=['today','week','programme','progress','more','room'].indexOf(view)<0;
   document.getElementById('app').classList.toggle('bare',['login','onboard'].indexOf(view)>-1||(!user&&!S.start));
-  var cur=PARENT[view]||view, wide=window.matchMedia&&matchMedia('(min-width:900px)').matches; if(!wide&&['train','agents','calls'].indexOf(cur)>-1) cur='more';
+  var cur=PARENT[view]||view, wide=window.matchMedia&&matchMedia('(min-width:900px)').matches; if(!wide&&['train','agents','calls','room'].indexOf(cur)>-1) cur='more';
   [].forEach.call(nav.children,function(b){if(b.dataset.go===cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 function startPlan(){var w=W(); draft=w?{train:w.plan.train.slice(),food:['planned','shop','prepped'].map(function(k,i){return w.food[k]?i:-1}).filter(function(i){return i>-1}),cash:w.plan.cash,move:Object.keys(MOVES).indexOf(w.plan.move),being:w.plan.beingDay}:{train:[],food:[],cash:null,move:null,being:null}; pi=0; view='plan';}
@@ -492,11 +496,11 @@ V.trs=function(){var t=T(),p=t.plan,c=t.cur; if(!p||!c) return V.train(); var da
     out+='</section>'; });
   return out+'</div><button class="bt y" data-tfin style="margin-top:26px"><span>Finish session</span><span aria-hidden="true">→</span></button><p class="note">Numbers save as you type. Finish to log the session and tick Move the body.</p>'; };
 /* ---- One product: More, Agents and Calls live in the app. ---- */
-var CFG=window.LID_CONFIG||{}, PARENT={trs:'train',trq:'train',food:'train',fq:'train',ritual:'today',close:'today',done:'today',wk:'programme',lesson:'programme',plan:'week'};
+var CFG=window.LID_CONFIG||{}, PARENT={rme:'room',trs:'train',trq:'train',food:'train',fq:'train',ritual:'today',close:'today',done:'today',wk:'programme',lesson:'programme',plan:'week'};
 function callDates(){var a=[],d=new Date(2027,0,5);for(var i=0;i<13;i++){a.push(new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*i))}return a}
 function mrow(go,t,sub){return '<button class="ls" data-go="'+go+'"><span><b>'+t+'</b><span class="p m" style="display:block;margin-top:4px">'+sub+'</span></span><span class="p m">→</span></button>'}
 V.more=function(){var t=S.tr&&S.tr.plan;
-  return head('Locked In Dept.','More')+'<h1 class="h h1">More.</h1><div style="margin-top:18px">'+mrow('train','Training plan',t?'Your plan and every set you have logged':'Seven questions, four week plan')+mrow('food','Food plan',S.tr&&S.tr.food?'Your example days and targets':'Three questions, two example days')+mrow('agents','Agents','Your AI team, with install commands')+mrow('calls','Calls','Thirteen live Tuesdays')+mrow('ritual','The ritual','What counts and how it scores')+'</div>'+
+  return head('Locked In Dept.','More')+'<h1 class="h h1">More.</h1><div style="margin-top:18px">'+mrow('room','The room','Wins from the cohort')+mrow('train','Training plan',t?'Your plan and every set you have logged':'Seven questions, four week plan')+mrow('food','Food plan',S.tr&&S.tr.food?'Your example days and targets':'Three questions, two example days')+mrow('agents','Agents','Your AI team, with install commands')+mrow('calls','Calls','Thirteen live Tuesdays')+mrow('ritual','The ritual','What counts and how it scores')+'</div>'+
   (user?'<p class="note" style="margin-top:24px">Logged in as '+esc(user.email||'')+'.</p><button class="bt o" data-logout style="margin-top:10px;justify-content:center">Log out</button>':'')+'<p class="note" style="margin-top:18px">Stuck? Email '+esc(CFG.SUPPORT_EMAIL||'hello@lockedindept.com')+'.</p>'};
 V.agents=function(){var A=(window.LID_DATA&&LID_DATA.agents)||[];
   var out='<div class="top p m"><button data-go="more" class="p m bk" style="padding:12px 0">← More</button><span>'+A.filter(function(a){return a.download}).length+' ready</span></div><h1 class="h h1">Your<br>team.</h1><p style="margin:16px 0 0;font-size:18px;line-height:1.45">Agents that do the work you do at midnight. Each one installs into Claude Code on your computer with one command.</p><div class="grid2">';
@@ -560,6 +564,54 @@ function fclick(d){
     if(fq<2){fq++;render();return true} T().food={diet:fdraft.diet,avoid:fdraft.avoid.slice(),meals:fdraft.meals}; save(); go('food'); return true;}
   return false; }
 
+/* ---- The Room: shared wins, one-tap respect, cohort totals. Supabase tables room_profiles, room_posts, room_respects. ---- */
+var ROOM={st:null,posts:null,me:null,loaded:false,draft:'',pending:null,pic:null,msg:''};
+function ago(iso){var m=Math.max(0,Math.round((Date.now()-new Date(iso))/6e4)); return m<1?'now':m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d'}
+function roomStats(){ if(!user||!sb) return; sb.rpc('room_stats').then(function(r){ if(r&&r.data){ROOM.st=r.data; if(view==='today'||view==='room') render();} },function(){}); }
+function roomFetch(){ if(!user||!sb) return; roomStats();
+  Promise.all([sb.from('room_profiles').select('user_id,name,ig,pic').eq('user_id',user.id).maybeSingle(),
+    sb.from('room_posts').select('id,user_id,kind,text,created_at,room_profiles(name,ig,pic),room_respects(user_id)').order('created_at',{ascending:false}).limit(40)])
+  .then(function(a){ ROOM.me=a[0].data||null; ROOM.posts=a[1].data||[]; ROOM.loaded=true; ROOM.msg=a[1].error?'Could not load the room. Check your connection.':''; if(view==='room') render(); },function(){ROOM.msg='Could not load the room. Check your connection.'; if(view==='room') render();}); }
+function roomPost(text,kind){ text=(text||'').trim().slice(0,280); if(!text||!user||!sb) return;
+  if(!ROOM.me){ROOM.pending={t:text,k:kind}; return go('rme');}
+  sb.from('room_posts').insert({text:text,kind:kind||'win'}).then(function(r){ if(r.error){cheer('Not shared. Try again.');return} ROOM.draft=''; cheer('Shared with the room.'); roomFetch(); },function(){cheer('Not shared. Try again.')}); }
+function av(p){p=p||{}; return p.pic?'<img class="av" src="'+esc(p.pic)+'" alt="">':'<span class="av" aria-hidden="true">'+esc((p.name||'?').charAt(0).toUpperCase())+'</span>'}
+V.room=function(){var st=ROOM.st,out=head('Locked In Dept.','The room')+'<h1 class="h h1">The<br>room.</h1>';
+  if(!user) return out+'<p style="margin:16px 0 0;font-size:18px;line-height:1.45">Where the cohort shares wins. It opens when you are logged in.</p><button class="bt o" data-showlogin style="margin-top:20px"><span>Log in</span><span aria-hidden="true">→</span></button>';
+  out+='<div class="cols"><div>'+(st?'<div class="two" style="margin-top:0"><div><b>'+st.closedYesterday+' of '+st.members+'</b><span class="p m">Closed yesterday</span></div><div><b>'+money(st.cashWeek)+'</b><span class="p m">Collected this week</span></div></div><div class="rw" style="margin-top:8px;border-bottom:1px solid var(--line)"><span>Sessions trained this week</span><b>'+st.sessionsWeek+'</b></div>':'')+
+   '<label style="margin-top:22px"><span class="p m">Share a win</span><input id="rtx" type="text" maxlength="280" placeholder="Sent the quote I was scared to send" value="'+esc(ROOM.draft)+'"></label><button class="bt y" data-rpost style="margin-top:12px"><span>Share with the room</span><span aria-hidden="true">→</span></button>'+
+   '<p class="note">Everyone in the cohort sees what you share here. Wins only for now. Bring questions to Tuesday.</p>'+
+   '<button class="ls" data-go="rme" style="margin-top:14px"><span style="display:flex;gap:12px;align-items:center">'+av(ROOM.me)+'<span><b>'+(ROOM.me?esc(ROOM.me.name):'Set up your name and photo')+'</b><span class="p m" style="display:block;margin-top:4px">'+(ROOM.me&&ROOM.me.ig?'@'+esc(ROOM.me.ig):'How you show up in the room')+'</span></span></span><span class="p m">Edit →</span></button></div><div>';
+  if(ROOM.msg) out+='<p class="note" style="color:var(--yellow)">'+esc(ROOM.msg)+'</p>';
+  if(!ROOM.loaded) out+='<p class="note">Loading the room.</p>';
+  else if(!ROOM.posts.length) out+='<div class="sec"><h2 class="h h2">Wins</h2><span class="p m">Latest first</span></div><p class="note">Nobody has shared yet. Be the first.</p>';
+  else out+='<div class="sec"><h2 class="h h2">Wins</h2><span class="p m">Latest first</span></div>'+ROOM.posts.map(function(p){var pr=p.room_profiles||{},rs=p.room_respects||[],mine=rs.some(function(x){return x.user_id===user.id});
+    return '<div class="post">'+av(pr)+'<div style="flex:1;min-width:0"><div class="p" style="display:flex;justify-content:space-between;gap:10px"><span><b style="color:var(--paper)">'+esc(pr.name||'Member')+'</b>'+(pr.ig?' <a href="https://instagram.com/'+esc(pr.ig)+'" target="_blank" rel="noopener" style="color:var(--mute);margin-left:6px;text-transform:none;letter-spacing:0">@'+esc(pr.ig)+'</a>':'')+'</span><span class="m">'+ago(p.created_at)+'</span></div><p style="margin:8px 0 0;font-size:17px;line-height:1.35;font-weight:800;letter-spacing:-.01em">'+esc(p.text)+'</p><div style="display:flex;gap:14px;align-items:center;margin-top:10px"><button class="rsp" data-rsp="'+p.id+'" aria-pressed="'+mine+'">Respect'+(rs.length?' / '+rs.length:'')+'</button>'+(p.user_id===user.id?'<button class="p m" data-rdel="'+p.id+'" style="min-height:36px;text-decoration:underline;text-underline-offset:4px">Remove</button>':'')+'</div></div></div>'}).join('');
+  return out+'</div></div>'};
+V.rme=function(){var me=Object.assign({},ROOM.me||{},ROOM.form||{}),pic=ROOM.pic||me.pic;
+  return '<div class="top p m"><button data-go="room" class="p m" style="padding:12px 0">← The room</button><span>You</span></div><h1 class="h h1">How you<br>show up.</h1><p class="note" style="font-size:15px">The cohort sees this next to anything you share.</p>'+
+   '<div style="display:flex;gap:16px;align-items:center;margin-top:20px">'+(pic?'<img class="av" id="rprev" src="'+esc(pic)+'" alt="" style="width:72px;height:72px;flex-basis:72px">':'<span class="av" id="rprev" style="width:72px;height:72px;flex-basis:72px">?</span>')+'<label class="bt o" style="flex:1;cursor:pointer;flex-direction:row"><span>'+(pic?'Change photo':'Add a photo')+'</span><span aria-hidden="true">→</span><input id="rpic" type="file" accept="image/*" hidden></label></div>'+
+   '<label style="margin-top:22px"><span class="p m">First name</span><input id="rnm" type="text" maxlength="40" autocomplete="given-name" placeholder="Josh" value="'+esc(me.name||'')+'"></label>'+
+   '<label style="margin-top:18px"><span class="p m">Instagram, optional</span><input id="rig" type="text" maxlength="31" autocapitalize="none" autocorrect="off" placeholder="@yourhandle" value="'+(me.ig?'@'+esc(me.ig):'')+'"></label>'+
+   '<p class="note" id="rerr" role="status" style="min-height:20px;color:var(--yellow)"></p><button class="bt y" data-rsave><span>'+(ROOM.pending?'Save and share':'Save')+'</span><span aria-hidden="true">→</span></button>'};
+document.getElementById('app').addEventListener('change',function(e){ if(e.target.id!=='rpic'||!e.target.files||!e.target.files[0]) return; var img=new Image(),u=URL.createObjectURL(e.target.files[0]);
+  img.onload=function(){var c=document.createElement('canvas'),z=Math.min(img.width,img.height); c.width=c.height=160; c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,160,160); ROOM.pic=c.toDataURL('image/jpeg',.82); URL.revokeObjectURL(u);
+    var nm=document.getElementById('rnm'),ig=document.getElementById('rig'); ROOM.form={name:nm?nm.value:'',ig:ig?ig.value.replace(/^@/,''):''}; render(); };
+  img.onerror=function(){var er=document.getElementById('rerr'); if(er) er.textContent='That photo would not open. Try another.'}; img.src=u; });
+function rclick(d,b){
+  if('rpost' in d){var el=document.getElementById('rtx'); ROOM.draft=el?el.value:''; if(!ROOM.draft.trim()) return true; roomPost(ROOM.draft,'win'); return true;}
+  if('rshare' in d){document.getElementById('cheer').hidden=true; roomPost(d.rshare,'win'); return true;}
+  if('wshare' in d){var x=(S.wins||[])[+d.wshare]; if(x){x.s=1; save(); roomPost(x.p||x.t,'win'); render();} return true;}
+  if('rsave' in d){var nm=(document.getElementById('rnm').value||'').trim(),ig=(document.getElementById('rig').value||'').trim().replace(/^@/,''),er=document.getElementById('rerr');
+    if(!nm){er.textContent='Add your first name.';return true} if(ig&&!/^[A-Za-z0-9._]{1,30}$/.test(ig)){er.textContent='That handle does not look right. Letters, numbers, dots and underscores only.';return true}
+    er.textContent='Saving.'; var row={user_id:user.id,name:nm,ig:ig||null,pic:ROOM.pic||(ROOM.me&&ROOM.me.pic)||null,updated_at:new Date().toISOString()};
+    sb.from('room_profiles').upsert(row).then(function(r){ if(r.error){er.textContent='Not saved. Try again.';return} ROOM.me=row; ROOM.pic=null; ROOM.form=null; var pe=ROOM.pending; ROOM.pending=null; go('room'); if(pe) roomPost(pe.t,pe.k); },function(){er.textContent='Not saved. Check your connection.'}); return true;}
+  if('rsp' in d){var p=(ROOM.posts||[]).filter(function(x){return x.id===d.rsp})[0]; if(!p) return true; p.room_respects=p.room_respects||[]; var i=-1; p.room_respects.forEach(function(x,k){if(x.user_id===user.id)i=k});
+    if(i>-1){p.room_respects.splice(i,1); sb.from('room_respects').delete().eq('post_id',p.id).eq('user_id',user.id).then(function(){},function(){});} else {p.room_respects.push({user_id:user.id}); sb.from('room_respects').insert({post_id:p.id}).then(function(){},function(){});}
+    var el=document.getElementById('rtx'); if(el) ROOM.draft=el.value; render(); return true;}
+  if('rdel' in d){ROOM.posts=(ROOM.posts||[]).filter(function(x){return x.id!==d.rdel}); sb.from('room_posts').delete().eq('id',d.rdel).then(function(){},function(){}); render(); return true;}
+  return false; }
+
 document.getElementById('app').addEventListener('input',function(e){var d=e.target.dataset; if(!d||!('ts' in d)) return; var a=d.ts.split('.'),c=T().cur; if(!c) return; var v=parseFloat(e.target.value); c.sets[a[0]][a[1]][a[2]]=v>=0?v:''; save(); });
 function tclick(d,b){
   if('tstart' in d){var a=T().ans; tdraft=a?{level:a.level,exp:a.exp,kit:a.kit,time:a.time,goal:a.goal,inj:(a.inj||[]).slice(),sex:null,job:null}:{level:null,exp:null,kit:null,time:null,goal:null,inj:[],sex:null,job:null}; tq=0; go('trq'); return true;}
@@ -581,6 +633,7 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
   if(tclick(d,b)) return;
   if(oclick(d,b)) return;
   if(fclick(d)) return;
+  if(rclick(d,b)) return;
   if('go' in d) return go(d.go);
   if('showlogin' in d){view='login'; return render();}
   if('preview' in d){try{localStorage.setItem(PVKEY,'1')}catch(x){} view='today'; return render();}
@@ -598,7 +651,7 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
     sb.auth.verifyOtp({email:lemail,token:cd,type:'email'}).then(function(r){ b.disabled=false;
       if(r.error||!r.data||!r.data.session){lm2.textContent='That code did not work. Check it, or send a new one.';return}
       user=r.data.session.user; lstep=false; view='today';
-      return Promise.resolve(pull()).catch(function(){}).then(function(){render()}); }).catch(function(){b.disabled=false; lm2.textContent='No connection. Try again in a moment.';});
+      return Promise.resolve(pull()).catch(function(){}).then(function(){render(); roomStats()}); }).catch(function(){b.disabled=false; lm2.textContent='No connection. Try again in a moment.';});
     return;}
   if('logout' in d){var done=function(){user=null; try{localStorage.removeItem(KEY)}catch(x){} S=blank(); view='login'; render();}; return sb?sb.auth.signOut().then(done,done):done();}
   if('ob' in d){S.partner=d.ob==='1';S.start=(user&&fmt(now())<PS)?PS:fmt(now());save();startPlan();return render();}
@@ -629,7 +682,7 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
     var to=score(),el=document.getElementById('big'),t0=Date.now(); if(matchMedia('(prefers-reduced-motion: reduce)').matches||to<=before) return;
     (function tick(){var p=Math.min(1,(Date.now()-t0)/1200),ez=1-Math.pow(1-p,3); el.textContent=Math.round(before+(to-before)*ez); if(p<1)requestAnimationFrame(tick)})(); return;}
   if('food' in d){var f=W().food; f[d.food]=!f[d.food]; save(); return render();}
-  if('cash' in d){var v=parseFloat(document.getElementById('cash').value); if(v>0){var cw_=W(),b4=cw_.cashIn; cw_.cashIn+=v; if(cw_.plan.cash>0&&b4<cw_.plan.cash&&cw_.cashIn>=cw_.plan.cash) win('Target hit. '+money(cw_.cashIn)+' collected this week.','You asked. They paid. Remember this the next time you want to discount.'); else cheer(money(v)+' in. Logged.'); save(); render();} return;}
+  if('cash' in d){var v=parseFloat(document.getElementById('cash').value); if(v>0){var cw_=W(),b4=cw_.cashIn; cw_.cashIn+=v; if(cw_.plan.cash>0&&b4<cw_.plan.cash&&cw_.cashIn>=cw_.plan.cash) win('Target hit. '+money(cw_.cashIn)+' collected this week.','You asked. They paid. Remember this the next time you want to discount.','Cash target hit this week.'); else cheer(money(v)+' in. Logged.'); save(); render();} return;}
   if('being' in d){var ww=W(); ww.beingDone=!ww.beingDone; save(); return render();}
   if('replan' in d){startPlan(); return render();}
   if('reset' in d){ if(!armed){armed=true; return render();} try{localStorage.removeItem(KEY)}catch(x){} armed=false; load(); view='today'; return render(); }
@@ -637,7 +690,7 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
 addEventListener('online',function(){ if(user) push(); });
 document.getElementById('app').addEventListener('input',function(e){ if(e.target.id==='amt'){var er=document.getElementById('err'); if(er) er.textContent='';} });
 load(); loadJ();
-if(sb){ sb.auth.getSession().then(function(r){ user=r&&r.data&&r.data.session?r.data.session.user:null; if(user) return pull(); }).catch(function(){}).then(function(){ if(!user&&!S.start&&!pv()) view='login'; render(); }); }
+if(sb){ sb.auth.getSession().then(function(r){ user=r&&r.data&&r.data.session?r.data.session.user:null; if(user) return pull(); }).catch(function(){}).then(function(){ if(!user&&!S.start&&!pv()) view='login'; render(); roomStats(); }); }
 else render();
 })();
 </script>
