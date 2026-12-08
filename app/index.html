@@ -132,11 +132,44 @@ nav{grid-template-columns:repeat(5,1fr)}nav .dk,nav .brand{display:none}
  .bk{visibility:hidden}
  .h1{font-size:64px}
 }
+
+/* Motion and texture. Only on arriving at a screen, never on every tap, and never for people who ask for reduced motion. */
+#grain{position:fixed;inset:0;pointer-events:none;z-index:25;opacity:.06;background:url(/img/grain.png);mix-blend-mode:screen}
+.gl{display:block;width:96px;height:96px;margin:18px 0 0 -8px}
+.tile,.sk,.rsp,.chip,.bt,.ls{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .12s ease}
+.tile:active,.bt:active,.chip:active,.sk:active,.rsp:active{transform:scale(.97)}
+@media (prefers-reduced-motion:no-preference){
+ #grain{animation:grain .5s steps(1) infinite}
+ @keyframes grain{0%{background-position:0 0}25%{background-position:-37px 61px}50%{background-position:53px -29px}75%{background-position:-71px -43px}}
+ main.enter>*,main.enter .cols>div>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+ main.enter>*:nth-child(2),main.enter .cols>div>*:nth-child(2){animation-delay:.05s}
+ main.enter>*:nth-child(3),main.enter .cols>div>*:nth-child(3){animation-delay:.1s}
+ main.enter>*:nth-child(4),main.enter .cols>div>*:nth-child(4){animation-delay:.15s}
+ main.enter>*:nth-child(5),main.enter .cols>div>*:nth-child(5){animation-delay:.2s}
+ main.enter>*:nth-child(6),main.enter .cols>div>*:nth-child(6){animation-delay:.25s}
+ main.enter>*:nth-child(n+7),main.enter .cols>div>*:nth-child(n+7){animation-delay:.3s}
+ main.enter>.cols{animation:none}
+ @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ main.enter .tiles .tile{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+ main.enter .tiles .tile:nth-child(2){animation-delay:.06s}main.enter .tiles .tile:nth-child(3){animation-delay:.12s}main.enter .tiles .tile:nth-child(4){animation-delay:.18s}
+ main.enter .bar i,main.enter .thin i{animation:grow .9s cubic-bezier(.2,.7,.2,1) .15s both}
+ @keyframes grow{from{width:0}}
+ main.enter .grid i.c,main.enter .grid i.x{animation:cell .35s ease both;animation-delay:calc(var(--i,0)*9ms)}
+ @keyframes cell{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+ main.enter .h1{animation:head .6s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes head{from{opacity:0;transform:translateY(22px);letter-spacing:-.09em}to{opacity:1;transform:none}}
+ .pop{animation:pop .32s cubic-bezier(.3,1.6,.5,1)}
+ .sk[aria-pressed=true]{animation:pop .32s cubic-bezier(.3,1.6,.5,1)}
+ @keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.05)}100%{transform:none}}
+ .gl{animation:glow 5s ease-in-out infinite}
+ @keyframes glow{0%,100%{filter:brightness(.9)}50%{filter:brightness(1.2)}}
+}
 @media (prefers-reduced-motion:no-preference){.card,.pc{animation:in .35s cubic-bezier(.2,.7,.2,1)}@keyframes in{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}}
 </style></head>
 <body>
 <div id="app">
 <p class="p pre" id="strip">Locked In</p>
+<div id="grain" aria-hidden="true"></div>
 <p id="cheer" role="status" hidden></p>
 <main id="v" aria-live="polite"></main>
 <nav id="nav" aria-label="Sections" hidden>
@@ -265,10 +298,10 @@ var V={
   if(lstep) return head('Locked In Dept.','Members')+'<h1 class="h h1">Enter<br>the code.</h1><p class="note" style="font-size:16px;color:var(--paper);margin-top:18px">We sent a code to '+esc(lemail)+'. Type it here and you are in. It can take a minute to arrive.</p>'+
   '<label style="margin-top:26px"><span class="p m">Code from the email</span><input id="cd" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="123456"></label><p class="note" id="lmsg" role="status" style="min-height:20px;color:var(--yellow)"></p><button class="bt y" data-code><span>Log in</span><span aria-hidden="true">→</span></button>'+
   '<button class="p m" data-relogin style="min-height:48px;margin-top:8px;text-decoration:underline;text-underline-offset:4px">Use a different email or send again</button>';
-  return head('Locked In Dept.','Members')+'<h1 class="h h1">Log in.</h1><p class="note" style="font-size:16px;color:var(--paper);margin-top:18px">Enter the email you joined with. We email you a code, you type it here, and you are in. No password.</p>'+
+  return head('Locked In Dept.','Members')+'<img class="gl" src="/img/icon-512.png?v=3" alt="" width="96" height="96"><h1 class="h h1">Log in.</h1><p class="note" style="font-size:16px;color:var(--paper);margin-top:18px">Enter the email you joined with. We email you a code, you type it here, and you are in. No password.</p>'+
   '<label style="margin-top:26px"><span class="p m">Email</span><input id="em" type="text" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="you@example.com"></label><p class="note" id="lmsg" role="status" style="min-height:20px;color:var(--yellow)"></p><button class="bt y" data-login><span>Email me a code</span><span aria-hidden="true">→</span></button>'+
   '<div style="margin-top:auto;padding-top:28px"><button class="bt o" data-preview><span>Try it without an account</span><span aria-hidden="true">→</span></button><p class="note">Nothing is saved to an account. It stays on this phone.</p></div>'},
- onboard:function(){return head('Locked In Dept.','The app')+'<h1 class="h h1">Locked in.<br>Not locked<br>away.</h1><p class="note" style="font-size:16px;color:var(--paper);margin-top:18px">Plan the week on Sunday. Sixty seconds a day. One score: what you did against what you planned.</p>'+
+ onboard:function(){return head('Locked In Dept.','The app')+'<img class="gl" src="/img/icon-512.png?v=3" alt="" width="96" height="96"><h1 class="h h1">Locked in.<br>Not locked<br>away.</h1><p class="note" style="font-size:16px;color:var(--paper);margin-top:18px">Plan the week on Sunday. Sixty seconds a day. One score: what you did against what you planned.</p>'+
   '<div style="margin-top:auto"><p class="p m" style="margin:0 0 10px">One question first. Are you in a relationship?</p><div style="display:flex;gap:8px"><button class="bt y" data-ob="1" style="justify-content:center">Yes</button><button class="bt o" data-ob="0" style="justify-content:center">No</button></div><p class="note">It decides whether the plan asks about date night or time for you.</p></div>'},
  plan:function(){var cards=[
    {a:'Body / Training',q:'Which days are you training?',h:'Pick the days now so the decision is already made. Three is the floor.',o:DAYS,key:'train',multi:1},
@@ -310,11 +343,11 @@ var V={
   '<section class="blk"><div class="sec" style="margin:0"><h2 class="h h2">Being</h2><span class="p m">'+DAYS[w.plan.beingDay]+'</span></div><div class="tog"><button data-being aria-pressed="'+!!w.beingDone+'" style="flex:1 1 100%">'+(S.partner?'Date night':'Time for you')+(w.beingDone?' / done':' / tap when it has happened')+'</button></div></section>'+
   '<button class="bt o" data-replan style="margin-top:22px"><span>Change the plan</span><span aria-hidden="true">→</span></button>'},
  progress:function(){var a=areas(),dn=dayNo(),st=parse(S.start),g='',tot=0,js=[];
-  for(var i=0;i<90;i++){var k=fmt(add(st,i)),c=peek(k).closed?'c':(i<dn-1?'x':(i===dn-1?'t':''));g+='<i class="'+c+'"></i>'}
+  for(var i=0;i<90;i++){var k=fmt(add(st,i)),c=peek(k).closed?'c':(i<dn-1?'x':(i===dn-1?'t':''));g+='<i class="'+c+'" style="--i:'+i+'"></i>'}
   Object.keys(S.weeks).forEach(function(k){tot+=S.weeks[k].cashIn||0});
   Object.keys(J).sort().reverse().forEach(function(k){var j=J[k];if(j&&js.length<5)js.push('<div class="rw" style="flex-direction:column;gap:4px"><span class="p m">'+k+'</span><span>'+esc([j.win,j.grat,j.ins].filter(Boolean).join(' / ')||'Closed with no notes')+'</span></div>')});
   return head('The 90 days',dn>0?Math.max(0,90-dn)+' days left':(1-dn)+' days to go')+'<h1 class="h h1">'+(dn>0?'Day '+dn+'<br>of 90.':'Starts<br>1 January.')+'</h1><div class="cols"><div><div class="grid" role="img" aria-label="Ninety day grid">'+g+'</div>'+
-  '<div class="two"><div><b>'+money(tot)+'</b><span class="p m">Collected</span></div><div><b>'+streak()+(streak()===1?' day':' days')+'</b><span class="p m">Streak</span></div></div>'+
+  '<div class="two"><div><b data-n="'+tot+'" data-f="m">'+money(tot)+'</b><span class="p m">Collected</span></div><div><b>'+streak()+(streak()===1?' day':' days')+'</b><span class="p m">Streak</span></div></div>'+
   '</div><div><div class="rw" style="margin-top:14px;border-bottom:1px solid var(--line)"><span>Lessons done</span><b>'+L.filter(function(l){return ldone(l.n)}).length+' of '+L.length+'</b></div>'+
   '<section style="margin-top:20px"><h2 class="h h2">This week</h2>'+[['Business',a.b],['Body',a.o],['Being',a.g]].map(function(x){return '<div style="padding:11px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+x[0]+'</span><b style="font-weight:800">'+x[1]+'</b></div><div class="thin"><i style="width:'+x[1]+'%"></i></div></div>'}).join('')+'</section>'+
   '<section style="margin-top:20px"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Wins</h2><span class="p m">'+(S.wins||[]).length+' so far</span></div>'+((S.wins||[]).slice(-8).reverse().map(function(x){var d=parse(x.k);var ix=S.wins.indexOf(x);return '<div class="rw" style="align-items:center"><span><b>'+esc(x.t)+'</b></span><span class="p m" style="flex:0 0 auto;display:flex;gap:12px;align-items:center">'+(user?(x.s?'<span>Shared</span>':'<button class="p" data-wshare="'+ix+'" style="min-height:36px;color:var(--yellow);text-decoration:underline;text-underline-offset:4px">Share</button>'):'')+'<span>'+DAYS[idx(d)]+' '+d.getDate()+'</span></span></div>'}).join('')||'<p class="note">Close a day, finish a session or hit your cash target and it lands here.</p>')+'</section>'+
@@ -345,15 +378,18 @@ var V={
   return out}
 };
 
+var lastView=null;
+function countUp(){ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return; [].forEach.call(document.querySelectorAll('#v.enter [data-n]'),function(e){var to=+e.dataset.n,m=e.dataset.f==='m',t0=Date.now(); if(!(to>0)) return; (function tick(){var p=Math.min(1,(Date.now()-t0)/900),v=Math.round(to*(1-Math.pow(1-p,3))); e.textContent=m?money(v):v; if(p<1&&e.isConnected) requestAnimationFrame(tick)})(); }); }
 function go(v){ if(v==='room') roomFetch(); view=v; if(v!=='progress') armed=false; render(); scrollTo(0,0)}
 function render(){
   if(view==='login'){} else if(!S.start) view='onboard'; else if(!W()&&view!=='plan'){startPlan()}
-  var el=document.getElementById('v'); el.className=(view==='done'?'done':'')+(['today','train','trs','agents','calls','programme','progress','food','room'].indexOf(view)>-1?' wide':''); el.innerHTML=V[view]();
+  var el=document.getElementById('v'),fresh=view!==lastView; lastView=view; el.className=(fresh?'enter ':'')+(view==='done'?'done':'')+(['today','train','trs','agents','calls','programme','progress','food','room'].indexOf(view)>-1?' wide':''); el.innerHTML=V[view]();
   document.getElementById('app').style.background=view==='done'?'var(--yellow)':'';
   strip(); var nav=document.getElementById('nav'); nav.hidden=['today','week','programme','progress','more','room'].indexOf(view)<0;
   document.getElementById('app').classList.toggle('bare',['login','onboard'].indexOf(view)>-1||(!user&&!S.start));
   var cur=PARENT[view]||view, wide=window.matchMedia&&matchMedia('(min-width:900px)').matches; if(!wide&&['train','agents','calls','room'].indexOf(cur)>-1) cur='more';
   [].forEach.call(nav.children,function(b){if(b.dataset.go===cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(fresh) countUp();
 }
 function startPlan(){var w=W(); draft=w?{train:w.plan.train.slice(),food:['planned','shop','prepped'].map(function(k,i){return w.food[k]?i:-1}).filter(function(i){return i>-1}),cash:w.plan.cash,move:Object.keys(MOVES).indexOf(w.plan.move),being:w.plan.beingDay}:{train:[],food:[],cash:null,move:null,being:null}; pi=0; view='plan';}
 function grab(){var a=document.getElementById('amt'); if(a){var v=Math.round(parseFloat(a.value)); draft.cash=v>=0?v:null;}}
@@ -585,12 +621,12 @@ V.room=function(){var st=ROOM.st,out=head('Locked In Dept.','The room')+'<h1 cla
   var wins=all.filter(function(p){return p.kind!=='ask'}), qs=all.filter(function(p){return p.kind==='ask'}).sort(function(a,b){return (!!a.done-!!b.done)||((b.room_respects||[]).length-(a.room_respects||[]).length)||(a.created_at<b.created_at?1:-1)}), open=qs.filter(function(q){return !q.done}).length;
   var ds=callDates(),td=parse(fmt(now())),nx=ds.filter(function(d){return d>=td})[0],MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
   var coh=ROOM.tab==='coh',mem=ROOM.mem||[],per=+CFG.COHORT_GOAL_PER_MEMBER||5000,goal=st?per*Math.max(1,st.members):0;
-  if(st) out+='<div style="margin-top:18px"><div class="p" style="display:flex;justify-content:space-between;gap:10px"><span>Collected between us</span><span class="m">Goal '+money(goal)+' by day 90</span></div><div style="font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:8px">'+money(st.cashTotal||0)+'</div><div class="bar"><i style="width:'+Math.min(100,Math.round((st.cashTotal||0)/goal*100))+'%"></i></div></div>';
+  if(st) out+='<div style="margin-top:18px"><div class="p" style="display:flex;justify-content:space-between;gap:10px"><span>Collected between us</span><span class="m">Goal '+money(goal)+' by day 90</span></div><div style="font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:8px" data-n="'+(st.cashTotal||0)+'" data-f="m">'+money(st.cashTotal||0)+'</div><div class="bar"><i style="width:'+Math.min(100,Math.round((st.cashTotal||0)/goal*100))+'%"></i></div></div>';
   out+='<div class="tog rt" style="margin-top:18px"><button data-rtab="win" aria-pressed="'+(!ask&&!coh)+'">Wins</button><button data-rtab="ask" aria-pressed="'+ask+'">Questions'+(open?' / '+open:'')+'</button><button data-rtab="coh" aria-pressed="'+coh+'">Cohort'+(mem.length?' / '+mem.length:'')+'</button></div>';
   var who='<button class="ls" data-go="rme" style="margin-top:20px;align-items:center;border-bottom:1px solid var(--line)"><span style="display:flex;gap:12px;align-items:center">'+av(ROOM.me)+'<span><b>'+(ROOM.me?esc(ROOM.me.name):'Set up your name and photo')+'</b><span class="p m" style="display:block;margin-top:4px">'+(ROOM.me&&ROOM.me.ig?'@'+esc(ROOM.me.ig):'How you show up in the room')+'</span></span></span><span class="p m">Edit →</span></button>';
   out+='<div class="cols"><div>';
   if(coh) out+='<p style="margin:18px 0 0;font-size:18px;line-height:1.45">'+(mem.length===1?'One member so far.':mem.length+' members.')+' Same ninety days, same ritual, same Tuesday. This is who you are doing it with.</p><p class="note">You show up here once you add your name. Your streak shows next to it.</p>'+who;
-  else if(!ask) out+=(st?'<div class="two"><div><b>'+st.closedYesterday+' of '+st.members+'</b><span class="p m">Closed yesterday</span></div><div><b>'+money(st.cashWeek)+'</b><span class="p m">Collected this week</span></div></div><div class="rw" style="margin-top:8px;border-bottom:1px solid var(--line)"><span>Sessions trained this week</span><b>'+st.sessionsWeek+'</b></div>':'')+
+  else if(!ask) out+=(st?'<div class="two"><div><b>'+st.closedYesterday+' of '+st.members+'</b><span class="p m">Closed yesterday</span></div><div><b data-n="'+st.cashWeek+'" data-f="m">'+money(st.cashWeek)+'</b><span class="p m">Collected this week</span></div></div><div class="rw" style="margin-top:8px;border-bottom:1px solid var(--line)"><span>Sessions trained this week</span><b>'+st.sessionsWeek+'</b></div>':'')+
    '<label style="margin-top:22px"><span class="p m">Share a win</span><input id="rtx" type="text" maxlength="280" placeholder="Sent the quote I was scared to send" value="'+esc(ROOM.draft)+'"></label><button class="bt y" data-rpost style="margin-top:12px"><span>Share with the room</span><span aria-hidden="true">→</span></button><p class="note">Everyone in the cohort sees what you share here.</p>'+who;
   else out+='<p style="margin:18px 0 0;font-size:18px;line-height:1.45">Ask it here and Josh answers it live on Tuesday'+(nx?', '+nx.getDate()+' '+MN[nx.getMonth()]:'')+'. If someone has already asked yours, tap Me too. The most wanted questions go first.</p>'+
    '<label style="margin-top:22px"><span class="p m">Your question</span><input id="rqx" type="text" maxlength="280" placeholder="How do I raise my price?" value="'+esc(ROOM.qdraft)+'"></label><button class="bt y" data-rask style="margin-top:12px"><span>Ask for Tuesday</span><span aria-hidden="true">→</span></button><p class="note">The cohort sees your question with your name. One clear question beats three vague ones.</p>'+who;
@@ -634,7 +670,7 @@ function rclick(d,b){
     sb.from('room_profiles').upsert(row).then(function(r){ if(r.error){er.textContent='Not saved. Try again.';return} ROOM.me=row; ROOM.pic=null; ROOM.form=null; var pe=ROOM.pending; ROOM.pending=null; if(first&&!pe) ROOM.tab='coh'; go('room'); if(first&&gl) sb.from('room_posts').insert({text:('I am in. In 90 days: '+gl).slice(0,280),kind:'note'}).then(function(){ if(pe) roomPost(pe.t,pe.k); else roomFetch(); },function(){}); else if(pe) roomPost(pe.t,pe.k); },function(){er.textContent='Not saved. Check your connection.'}); return true;}
   if('rsp' in d){var p=(ROOM.posts||[]).filter(function(x){return x.id===d.rsp})[0]; if(!p) return true; p.room_respects=p.room_respects||[]; var i=-1; p.room_respects.forEach(function(x,k){if(x.user_id===user.id)i=k});
     if(i>-1){p.room_respects.splice(i,1); sb.from('room_respects').delete().eq('post_id',p.id).eq('user_id',user.id).then(function(){},function(){});} else {p.room_respects.push({user_id:user.id}); sb.from('room_respects').insert({post_id:p.id}).then(function(){},function(){});}
-    var el=document.getElementById('rtx'),el2=document.getElementById('rqx'); if(el) ROOM.draft=el.value; if(el2) ROOM.qdraft=el2.value; render(); return true;}
+    var el=document.getElementById('rtx'),el2=document.getElementById('rqx'); if(el) ROOM.draft=el.value; if(el2) ROOM.qdraft=el2.value; render(); var rb=document.querySelector('[data-rsp="'+d.rsp+'"]'); if(rb) rb.classList.add('pop'); return true;}
   if('rdel' in d){ROOM.posts=(ROOM.posts||[]).filter(function(x){return x.id!==d.rdel}); sb.from('room_posts').delete().eq('id',d.rdel).then(function(){},function(){}); render(); return true;}
   return false; }
 
@@ -703,7 +739,7 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
   if('step' in d){var lpz=lp(lsel),l0=les(lsel); lpz.steps[+d.step]=!lpz.steps[+d.step]; if((l0.steps||[]).length&&(l0.steps||[]).every(function(x,i){return lpz.steps[i]})){var ws2=lpz.done; lpz.done=true; D().lessonDone=true; if(!ws2) lessonWin();} save(); return render();}
   if('ldone' in d){var ws=ldone(lsel); lp(lsel).done=true; D().lessonDone=true; if(!ws) lessonWin(); save(); return render();}
   if('skip' in d){var dy=D(); dy.skip=dy.skip||{}; dy.skip[d.skip]=true; save(); return render();}
-  if('rit' in d){var dr=D(),r=dr.ritual; r[d.rit]=!r[d.rit]; if(!dr.full&&RIT.every(function(x){return r[x[0]]})){dr.full=true; win('Four of four. Full ritual.','The floor held. On the days nothing else goes to plan, this still happens.')} save(); return render();}
+  if('rit' in d){var dr=D(),r=dr.ritual; r[d.rit]=!r[d.rit]; if(!dr.full&&RIT.every(function(x){return r[x[0]]})){dr.full=true; win('Four of four. Full ritual.','The floor held. On the days nothing else goes to plan, this still happens.')} save(); render(); var tl=document.querySelector('[data-rit="'+d.rit+'"]'); if(tl) tl.classList.add('pop'); return;}
   if('fin' in d){var before=score(),dd=D(); J[fmt(now())]={win:document.getElementById('j1').value.trim(),grat:document.getElementById('j2').value.trim(),ins:document.getElementById('j3').value.trim()}; saveJ(); var was=dd.closed; dd.closed=true; var sk=streak(); if(!was&&[3,7,14,21,30,45,60,75,90].indexOf(sk)>-1) win(sk+' days straight.',sk<7?'Not motivation. Evidence.':sk<30?'This is not a good week any more. This is who you are.':'Most people never see this number. You built it one day at a time.'); else if(!was&&sk===1&&Object.keys(S.days).filter(function(k){return S.days[k].closed}).length===1) win('First day closed.','Day one is the hardest one to start. It is done.'); save(); go('done');
     var to=score(),el=document.getElementById('big'),t0=Date.now(); if(matchMedia('(prefers-reduced-motion: reduce)').matches||to<=before) return;
     (function tick(){var p=Math.min(1,(Date.now()-t0)/1200),ez=1-Math.pow(1-p,3); el.textContent=Math.round(before+(to-before)*ez); if(p<1)requestAnimationFrame(tick)})(); return;}
