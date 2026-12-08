@@ -88,6 +88,7 @@ input:focus{outline:none;border-bottom-color:var(--yellow)}
 .stp i{flex:0 0 26px;height:26px;border:2px solid var(--paper);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:14px;margin-top:1px}
 .stp[aria-pressed=true]{color:var(--mute)}.stp[aria-pressed=true] i{background:var(--paper);color:var(--ink)}
 .mo{margin:26px 0 4px}
+.line{margin:16px 0 0;padding-left:12px;border-left:2px solid var(--yellow);font-size:16px;line-height:1.4;color:var(--paper)}
 .sec+.ls,.sec+.rw{margin-top:10px}
 .pre{margin:0;padding:8px 12px;background:#000;color:var(--mute);text-align:center;min-height:34px;display:flex;justify-content:center;align-items:center;gap:12px}
 .pre button{color:var(--paper);text-decoration:underline;text-underline-offset:3px;min-height:28px;letter-spacing:inherit;text-transform:inherit;font-size:inherit}
@@ -99,6 +100,9 @@ input:focus{outline:none;border-bottom-color:var(--yellow)}
 .ffg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ffr{display:flex;align-items:baseline;gap:4px;border-bottom:2px solid var(--ink)}
 .ff input[type=number]{color:var(--ink);border:0;font-size:24px;padding:6px 0;min-width:0;-moz-appearance:textfield}.ff input::placeholder{color:#A9A8A3}
 .ff input::-webkit-outer-spin-button,.ff input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#cheer{position:fixed;z-index:30;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(440px,calc(100% - 24px));margin:0;padding:16px 18px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);font-weight:800;font-size:20px;letter-spacing:-.03em;line-height:1;text-transform:uppercase;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#cheer span{display:block;margin-top:8px;font-size:14px;font-weight:500;letter-spacing:0;line-height:1.35;text-transform:none}
+@media (prefers-reduced-motion:no-preference){#cheer.in{animation:cheer .45s cubic-bezier(.2,.8,.2,1)}@keyframes cheer{from{transform:translate(-50%,-140%)}to{transform:translate(-50%,0)}}}
 .cmd{display:flex;margin-top:12px;border:1px solid var(--line);background:#000}.cmd code{flex:1 1 auto;min-width:0;overflow-x:auto;white-space:nowrap;padding:15px 14px;font-family:SF Mono,Menlo,Consolas,monospace;font-size:12px;color:var(--paper)}
 .cmd button{flex:0 0 auto;min-height:48px;padding:0 16px;background:var(--paper);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 nav{grid-template-columns:repeat(5,1fr)}nav .dk,nav .brand{display:none}
@@ -128,6 +132,7 @@ nav{grid-template-columns:repeat(5,1fr)}nav .dk,nav .brand{display:none}
 <body>
 <div id="app">
 <p class="p pre" id="strip">Locked In</p>
+<p id="cheer" role="status" hidden></p>
 <main id="v" aria-live="polite"></main>
 <nav id="nav" aria-label="Sections" hidden>
 <span class="brand">Locked In Dept.</span><button data-go="today">Today</button><button data-go="week">Week</button><button data-go="programme">90 days</button><button data-go="progress">Progress</button><button data-go="train" class="dk">Training</button><button data-go="agents" class="dk">Agents</button><button data-go="calls" class="dk">Calls</button><button data-go="more" class="mb">More</button>
@@ -190,7 +195,7 @@ function strip(){var el=document.getElementById('strip'); if(!el) return;
   else el.textContent=sb?'Members':'Preview. Saved on this device only.';}
 function setSync(t){syncMsg=t; strip();}
 // A small summary the coach view reads, so nothing has to be recalculated there.
-function summary(){ if(!S.start||!W()) return null; var w=W(); return {week:wkKey(now()),score:score(),streak:streak(),cashIn:w.cashIn,target:w.plan.cash,sessions:[sessions(),w.plan.train.length],move:w.plan.move,moveDays:moveDays(),closed:closedDays(),lessons:L.filter(function(l){return ldone(l.n)}).length,lastClosed:Object.keys(S.days).filter(function(k){return S.days[k].closed}).sort().pop()||null,areas:areas(),at:new Date().toISOString()}; }
+function summary(){ if(!S.start||!W()) return null; var w=W(); return {week:wkKey(now()),score:score(),streak:streak(),cashIn:w.cashIn,target:w.plan.cash,sessions:[sessions(),w.plan.train.length],move:w.plan.move,moveDays:moveDays(),closed:closedDays(),lessons:L.filter(function(l){return ldone(l.n)}).length,lastClosed:Object.keys(S.days).filter(function(k){return S.days[k].closed}).sort().pop()||null,areas:areas(),wins:(S.wins||[]).slice(-6).map(function(x){return x.k.slice(5)+' '+x.t}),at:new Date().toISOString()}; }
 function push(){ if(!user||!sb) return Promise.resolve(); setSync('Saving');
   return sb.from('member_state').select('state').eq('user_id',user.id).maybeSingle().then(function(r){
     var fresh=(r.data&&r.data.state)||{}, app=JSON.parse(JSON.stringify(S)); app.sum=summary();
@@ -232,6 +237,13 @@ function dayLbl(){var n=dayNo(); return n>0?'Day '+n:'Starts in '+(1-n)+(1-n===1
 function head(l,r){return '<div class="top p m"><span>'+l+'</span><span>'+r+'</span></div>'}
 function dateLbl(){var d=now();return DAYS[idx(d)]+' '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}
 
+var cheerT;
+function cheer(t,sub){var el=document.getElementById('cheer'); if(!el) return; el.innerHTML=esc(t)+(sub?'<span>'+esc(sub)+'</span>':''); el.hidden=false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); clearTimeout(cheerT); cheerT=setTimeout(function(){el.hidden=true},sub?5600:3600)}
+function win(t,sub){S.wins=S.wins||[]; S.wins.push({k:fmt(now()),t:t}); if(S.wins.length>80) S.wins=S.wins.slice(-80); cheer(t,sub)}
+function lessonWin(){var n=L.filter(function(l){return ldone(l.n)}).length; if(SPRINT.length&&SPRINT.every(ldone)&&!S.sprintDone){S.sprintDone=true; win('Cash sprint complete.','Fourteen days of action over thinking. Keep that.')} else if(n===1) win('First lesson done.','Knowing was never the problem. Doing is. You did.'); else cheer('Lesson done. '+n+' of '+L.length+'.')}
+function weekDone(){var w=W(); if(w&&w.plan.train.length&&sessions()===w.plan.train.length&&!w.allDone){w.allDone=true; win('Every session this week.','You did what you said you would. That is the whole method.')}}
+var LINES=['You control the effort. Not the result. Put everything into the first one.','The work you are avoiding is the work.','Discomfort is the price of the life you said you wanted.','Nobody is coming to do this for you. Good.','Do the small thing properly. It is the big thing in disguise.','You do not need to feel ready. You need to start.','A quote sent beats a quote perfected.','The day will be over either way. Decide what it was for.','Calm is a skill. Train it like one.','What you do when nobody is watching is the brand.','You cannot control the client. You can control the ask.','Comparison is a tax you choose to pay. Stop paying it.','Hard now, easy later. Easy now, hard later.','One promise kept to yourself is worth ten made to other people.','You have survived every bad week so far. This one is not special.','The obstacle in front of you is the next rep.','Rest is part of the work. Hiding is not rest.','Say the price. Then stop talking.','Less, done fully.','Be the person your plan assumed you would be.','Today is the only day you can train.'];
+function dayLine(){var y=fmt(add(now(),-1)),had=Object.keys(S.days).some(function(k){return k<y&&S.days[k].closed}); if(!D().closed&&had&&!peek(y).closed&&dayNo()>1) return 'Yesterday did not get closed. It is gone. This one is still yours.'; return LINES[(Math.max(1,dayNo())-1)%LINES.length]}
 function nextAction(){var w=W(),d=D(),i=idx(now()),planned=w.plan.train.length,sk=d.skip||{};
   if(w.plan.train.indexOf(i)>-1&&!d.trained&&!sk.train) return {k:'train',when:'Body',t:'Train.',y:(S.tr&&S.tr.plan?S.tr.plan.days[S.tr.n%S.tr.plan.days.length].name+'. ':'')+'Session '+(sessions()+1)+' of '+planned+' this week. You booked it on Sunday.',c:S.tr&&S.tr.plan?'Open session':'Done'};
   if(!d.moveDone&&!sk.move) return {k:'move',when:'Money move',t:MOVES[w.plan.move].act,y:'Your one move this week: '+MOVES[w.plan.move].name.toLowerCase()+'.',c:'Done'};
@@ -261,7 +273,7 @@ var V={
   '<div style="display:flex;gap:8px;margin-top:14px"><button class="bt o" data-pb style="flex:0 0 96px;justify-content:center"'+(pi?'':' disabled style="opacity:.3"')+'>Back</button><button class="bt y" data-pn><span>'+(pi===4?'Lock the week':'Next')+'</span><span aria-hidden="true">→</span></button></div>'},
  today:function(){var a=nextAction(),d=D(),r=d.ritual;
   var can=['train','move','being','lesson'].indexOf(a.k)>-1;
-  return head(dateLbl()+' / '+dayLbl(),'Score '+score()+' / Streak '+streak())+'<div class="cols"><div><div class="card"><div class="p" style="display:flex;justify-content:space-between"><span>Next</span><span>'+a.when+'</span></div><div class="h t">'+a.t+'</div><div style="font-size:14px;line-height:1.35">'+a.y+'</div><button class="bt k" data-act="'+a.k+'"><span>'+a.c+'</span><span aria-hidden="true">→</span></button>'+(can?'<button class="p" data-skip="'+a.k+'" style="min-height:44px;text-align:center;text-decoration:underline;text-underline-offset:4px">Not today</button>':'')+'</div></div><div>'+
+  return head(dateLbl()+' / '+dayLbl(),'Score '+score()+' / Streak '+streak())+'<div class="cols"><div><div class="card"><div class="p" style="display:flex;justify-content:space-between"><span>Next</span><span>'+a.when+'</span></div><div class="h t">'+a.t+'</div><div style="font-size:14px;line-height:1.35">'+a.y+'</div><button class="bt k" data-act="'+a.k+'"><span>'+a.c+'</span><span aria-hidden="true">→</span></button>'+(can?'<button class="p" data-skip="'+a.k+'" style="min-height:44px;text-align:center;text-decoration:underline;text-underline-offset:4px">Not today</button>':'')+'</div><p class="line">'+dayLine()+'</p></div><div>'+
   '<div class="sec"><h2 class="h h2">The ritual</h2><button class="p m" data-go="ritual" style="min-height:44px;text-decoration:underline;text-underline-offset:4px">How it works</button></div><div class="tiles">'+RIT.map(function(x){return '<button class="tile" data-rit="'+x[0]+'" aria-pressed="'+!!r[x[0]]+'"><span class="p">'+(r[x[0]]?'Done':'Tap when done')+'</span><b>'+x[1]+'</b></button>'}).join('')+'</div>'+'<button class="bt o" data-go="train" style="margin-top:16px"><span>'+(S.tr&&S.tr.plan?'Training plan':'Build your training plan')+'</span><span aria-hidden="true">→</span></button>'+
   (a.k==='close'||a.k==='none'?'':'<button class="bt o" data-go="close" style="margin-top:16px"><span>'+(d.closed?'Day closed. Edit your three lines':'Close the day')+'</span><span aria-hidden="true">→</span></button>')+(d.closed&&a.k==='none'?'<button class="bt o" data-go="close" style="margin-top:16px"><span>Edit your three lines</span><span aria-hidden="true">→</span></button>':'')+'</div></div>'},
  ritual:function(){var d=D().ritual,n=RIT.filter(function(x){return d[x[0]]}).length;
@@ -278,6 +290,7 @@ var V={
  done:function(){var d=D(),n=RIT.filter(function(x){return d.ritual[x[0]]}).length;
   return '<div class="top p"><span>'+dateLbl()+'</span><span>'+dayLbl()+(dayNo()>0?' of 90':'')+'</span></div><h1 class="h h1">Day<br>closed.</h1><div style="margin-top:22px"><div class="p">Locked In score</div><div class="big" id="big">'+score()+'</div></div>'+
   '<div style="margin-top:26px"><div class="rw" style="border-top-width:2px"><span>Streak</span><b>'+streak()+(streak()===1?' day':' days')+'</b></div><div class="rw"><span>Ritual</span><b>'+n+' of 4</b></div><div class="rw" style="border-bottom:1px solid"><span>Money move</span><b>'+(d.moveDone?'Done':'Not today')+'</b></div></div>'+
+  '<p style="margin:18px 0 0;font-size:16px;line-height:1.4;font-weight:800">'+(n===4&&d.moveDone?'A full day. Bank it and go again tomorrow.':n>=2?'Not perfect. Closed anyway. That counts for more than a perfect day you never finished.':'A thin day, and you still showed up to close it. That is the habit that saves the rest.')+'</p>'+
   '<div style="margin-top:auto;padding-top:20px"><button class="bt k" data-go="week"><span>See the week so far</span><span aria-hidden="true">→</span></button><button class="bt" data-go="today" style="justify-content:center;min-height:48px">Done</button></div>'},
  week:function(){var w=W(),ti=idx(now()),wd=weekDays(),a=areas();
   return head('This week','Score '+score())+'<h1 class="h h1">The week.</h1>'+
@@ -296,6 +309,7 @@ var V={
   '<div class="two"><div><b>'+money(tot)+'</b><span class="p m">Collected</span></div><div><b>'+streak()+(streak()===1?' day':' days')+'</b><span class="p m">Streak</span></div></div>'+
   '</div><div><div class="rw" style="margin-top:14px;border-bottom:1px solid var(--line)"><span>Lessons done</span><b>'+L.filter(function(l){return ldone(l.n)}).length+' of '+L.length+'</b></div>'+
   '<section style="margin-top:20px"><h2 class="h h2">This week</h2>'+[['Business',a.b],['Body',a.o],['Being',a.g]].map(function(x){return '<div style="padding:11px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+x[0]+'</span><b style="font-weight:800">'+x[1]+'</b></div><div class="thin"><i style="width:'+x[1]+'%"></i></div></div>'}).join('')+'</section>'+
+  '<section style="margin-top:20px"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Wins</h2><span class="p m">'+(S.wins||[]).length+' so far</span></div>'+((S.wins||[]).slice(-8).reverse().map(function(x){var d=parse(x.k);return '<div class="rw"><span><b>'+esc(x.t)+'</b></span><span class="p m" style="flex:0 0 auto">'+DAYS[idx(d)]+' '+d.getDate()+'</span></div>'}).join('')||'<p class="note">Close a day, finish a session or hit your cash target and it lands here.</p>')+'</section>'+
   '<section style="margin-top:20px"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Journal</h2><span class="p m">Only on this phone</span></div>'+(js.join('')||'<p class="note">Close a day and your three lines appear here.</p>')+'</section>'+
   (user?'<p class="note" style="margin-top:24px">Logged in as '+esc(user.email||'')+'. Your plan, scores and lessons save to your account. Your journal lines stay on this phone.</p><button class="bt o" data-logout style="margin-top:10px;justify-content:center">Log out</button>':'<button class="bt o" data-reset style="margin-top:24px;justify-content:center">'+(armed?'Tap again to wipe everything':'Reset the preview')+'</button>')+'</div></div>'}
 ,
@@ -442,10 +456,10 @@ function tfuel(a){var g=function(id){var e=document.getElementById(id);return e?
 function tunit(u){return {kg:'reps',bw:'reps',s:'seconds',rd:'rounds',min:'minutes'}[u]}
 function tlast(x,rows){return rows.map(function(r){return (x.u==='kg'&&r.w?r.w+' kg x ':'')+(r.r||'-')}).join(', ')}
 function topen(i){var t=T(),k=fmt(now()); if(!t.cur||t.cur.d!==i||t.cur.k!==k){var sets={}; t.plan.days[i].ex.forEach(function(x,j){var l=t.last[x.id]||[]; sets[j]=[]; for(var s=0;s<x.s;s++){var p=l[s]||l[l.length-1]||{}; sets[j].push({w:p.w||'',r:x.u==='kg'?(p.r||''):'',ok:false})}}); t.cur={d:i,k:k,sets:sets}; save();} go('trs'); }
-function tfinish(){var t=T(),c=t.cur,day=t.plan.days[c.d],done=0,vol=0;
+function tfinish(){var t=T(),c=t.cur,day=t.plan.days[c.d],done=0,vol=0,pbs=[];
   day.ex.forEach(function(x,j){var rows=(c.sets[j]||[]).filter(function(r){return r.ok||r.r||r.w}); if(!rows.length) return; done+=rows.length;
-    t.last[x.id]=rows.map(function(r){return {w:r.w||0,r:r.r||0}}); rows.forEach(function(r){ if(x.u==='kg'&&r.w){vol+=r.w*(r.r||0); if(!(t.best[x.id]>=r.w)) t.best[x.id]=r.w;} }); });
-  t.log[c.k]={d:day.name,n:done,v:Math.round(vol)}; t.n=c.d+1; delete t.cur; var dy=D(); dy.trained=true; dy.ritual.move=true; tmsg='Session logged. '+done+' sets'+(vol?', '+Math.round(vol).toLocaleString('en-GB')+' kg moved':'')+'.'; save(); go('train'); }
+    t.last[x.id]=rows.map(function(r){return {w:r.w||0,r:r.r||0}}); rows.forEach(function(r){ if(x.u==='kg'&&r.w){vol+=r.w*(r.r||0); if(!(t.best[x.id]>=r.w)){ if(t.best[x.id]) pbs.push(x.n+' '+r.w+' kg'); t.best[x.id]=r.w;} } }); });
+  t.log[c.k]={d:day.name,n:done,v:Math.round(vol)}; t.n=c.d+1; delete t.cur; var dy=D(); dy.trained=true; dy.ritual.move=true; var nlog=Object.keys(t.log).length; if(pbs.length) win('New best. '+pbs[pbs.length-1]+'.','Earned, not given.'); else if(nlog===1) win('First session logged.','You kept the promise you made to yourself.'); else if(nlog%10===0) win(nlog+' sessions logged.','Nobody saw most of these. They still count.'); weekDone(); tmsg='Session logged. '+done+' sets'+(vol?', '+Math.round(vol).toLocaleString('en-GB')+' kg moved':'')+'.'; save(); go('train'); }
 V.train=function(){var t=T(),p=t.plan,back='<div class="top p m"><button data-go="today" class="p m" style="padding:12px 0">← Today</button><span>Training</span></div>';
   if(!p) return back+'<h1 class="h h1">Your<br>plan.</h1><p style="margin:16px 0 0;font-size:18px;line-height:1.45">Seven questions. You get a four week plan built for your level, your kit and your time, with every set logged as you train.</p><p class="note">Josh was a personal trainer before he coached creatives. The plan is written the way he would write it: simple, progressive, built to fit a busy week.</p><button class="bt y" data-tstart style="margin-top:26px"><span>Build my plan</span><span aria-hidden="true">→</span></button><p class="note">Not medical advice. If you have an injury or a health condition, check with a GP or physio before you start.</p>';
   var i=t.n%p.days.length,day=p.days[i],wk=twk(),log=Object.keys(t.log).sort().reverse(),doneToday=!!t.log[fmt(now())];
@@ -595,8 +609,8 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
     if(pi<4){pi++;return render()} return lockPlan();}
   if('act' in d){var day=D(),w=W();
     if(d.act==='train'&&S.tr&&S.tr.plan){return topen(S.tr.n%S.tr.plan.days.length)}
-    else if(d.act==='train'){day.trained=true;day.ritual.move=true}
-    else if(d.act==='move'){day.moveDone=true}
+    else if(d.act==='train'){day.trained=true;day.ritual.move=true;weekDone()}
+    else if(d.act==='move'){day.moveDone=true; if(moveDays()===5&&!w.move5){w.move5=true; win('Money move five days this week.','Whether they say yes is not yours to control. The asking is. You asked.')} else cheer('Move made.','The outcome is not yours to control. The action was.')}
     else if(d.act==='being'){w.beingDone=true}
     else if(d.act==='close'){return go('close')}
     else if(d.act==='lesson'){lsel=nextLesson(); lback='today'; return go('lesson')}
@@ -604,15 +618,15 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
     save(); return render();}
   if('wk' in d){wsel=+d.wk; return go('wk');}
   if('lesson' in d){ if(view!=='lesson') lback=view; lsel=d.lesson; return go('lesson');}
-  if('step' in d){var lpz=lp(lsel),l0=les(lsel); lpz.steps[+d.step]=!lpz.steps[+d.step]; if((l0.steps||[]).length&&(l0.steps||[]).every(function(x,i){return lpz.steps[i]})){lpz.done=true; D().lessonDone=true;} save(); return render();}
-  if('ldone' in d){lp(lsel).done=true; D().lessonDone=true; save(); return render();}
+  if('step' in d){var lpz=lp(lsel),l0=les(lsel); lpz.steps[+d.step]=!lpz.steps[+d.step]; if((l0.steps||[]).length&&(l0.steps||[]).every(function(x,i){return lpz.steps[i]})){var ws2=lpz.done; lpz.done=true; D().lessonDone=true; if(!ws2) lessonWin();} save(); return render();}
+  if('ldone' in d){var ws=ldone(lsel); lp(lsel).done=true; D().lessonDone=true; if(!ws) lessonWin(); save(); return render();}
   if('skip' in d){var dy=D(); dy.skip=dy.skip||{}; dy.skip[d.skip]=true; save(); return render();}
-  if('rit' in d){var r=D().ritual; r[d.rit]=!r[d.rit]; save(); return render();}
-  if('fin' in d){var before=score(),dd=D(); J[fmt(now())]={win:document.getElementById('j1').value.trim(),grat:document.getElementById('j2').value.trim(),ins:document.getElementById('j3').value.trim()}; saveJ(); dd.closed=true; save(); go('done');
+  if('rit' in d){var dr=D(),r=dr.ritual; r[d.rit]=!r[d.rit]; if(!dr.full&&RIT.every(function(x){return r[x[0]]})){dr.full=true; win('Four of four. Full ritual.','The floor held. On the days nothing else goes to plan, this still happens.')} save(); return render();}
+  if('fin' in d){var before=score(),dd=D(); J[fmt(now())]={win:document.getElementById('j1').value.trim(),grat:document.getElementById('j2').value.trim(),ins:document.getElementById('j3').value.trim()}; saveJ(); var was=dd.closed; dd.closed=true; var sk=streak(); if(!was&&[3,7,14,21,30,45,60,75,90].indexOf(sk)>-1) win(sk+' days straight.',sk<7?'Not motivation. Evidence.':sk<30?'This is not a good week any more. This is who you are.':'Most people never see this number. You built it one day at a time.'); else if(!was&&sk===1&&Object.keys(S.days).filter(function(k){return S.days[k].closed}).length===1) win('First day closed.','Day one is the hardest one to start. It is done.'); save(); go('done');
     var to=score(),el=document.getElementById('big'),t0=Date.now(); if(matchMedia('(prefers-reduced-motion: reduce)').matches||to<=before) return;
     (function tick(){var p=Math.min(1,(Date.now()-t0)/1200),ez=1-Math.pow(1-p,3); el.textContent=Math.round(before+(to-before)*ez); if(p<1)requestAnimationFrame(tick)})(); return;}
   if('food' in d){var f=W().food; f[d.food]=!f[d.food]; save(); return render();}
-  if('cash' in d){var v=parseFloat(document.getElementById('cash').value); if(v>0){W().cashIn+=v; save(); render();} return;}
+  if('cash' in d){var v=parseFloat(document.getElementById('cash').value); if(v>0){var cw_=W(),b4=cw_.cashIn; cw_.cashIn+=v; if(cw_.plan.cash>0&&b4<cw_.plan.cash&&cw_.cashIn>=cw_.plan.cash) win('Target hit. '+money(cw_.cashIn)+' collected this week.','You asked. They paid. Remember this the next time you want to discount.'); else cheer(money(v)+' in. Logged.'); save(); render();} return;}
   if('being' in d){var ww=W(); ww.beingDone=!ww.beingDone; save(); return render();}
   if('replan' in d){startPlan(); return render();}
   if('reset' in d){ if(!armed){armed=true; return render();} try{localStorage.removeItem(KEY)}catch(x){} armed=false; load(); view='today'; return render(); }
