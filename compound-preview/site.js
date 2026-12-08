@@ -1,0 +1,64 @@
+/* Compound site script: hero light field, scroll reveal, cursor follower, apply form. */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Static: one tile of black and white noise, shared by the site-wide grain and every footage frame.
+  (function(){var c=document.createElement('canvas');c.width=c.height=220;var n=c.getContext('2d'),d=n.createImageData(220,220);
+    for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}
+    n.putImageData(d,0,0);document.documentElement.style.setProperty('--noise','url('+c.toDataURL()+')');})();
+
+  // Hero light field. Stands in for the showreel until footage is added: soft out-of-focus light and film grain.
+  var cv=document.querySelector('.hero canvas');
+  if(cv){
+    var g=cv.getContext('2d'),w=0,h=0,on=true,raf=0,noise=document.createElement('canvas'),S=0.5;
+    noise.width=noise.height=160;
+    (function(){var n=noise.getContext('2d'),d=n.createImageData(160,160);for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=38;}n.putImageData(d,0,0);})();
+    var L=[[.22,.34,.42,.11,.07,.9],[.74,.28,.36,.09,.05,1.7],[.55,.72,.5,.07,.09,3.1],[.9,.8,.3,.06,.04,4.4]];
+    function size(){var r=cv.getBoundingClientRect();w=cv.width=Math.max(2,r.width*S|0);h=cv.height=Math.max(2,r.height*S|0);}
+    function draw(t){
+      g.globalCompositeOperation='source-over';g.fillStyle='#0d0d0d';g.fillRect(0,0,w,h);
+      g.globalCompositeOperation='lighter';
+      for(var i=0;i<L.length;i++){var l=L[i],x=(l[0]+Math.sin(t*l[4]+l[5])*.16)*w,y=(l[1]+Math.cos(t*l[4]*1.3+l[5])*.12)*h,r=l[2]*Math.max(w,h);
+        var gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,'+(l[3]+.03*Math.sin(t*.4+i))+')');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);}
+      // anamorphic streak
+      var sy=(.42+Math.sin(t*.11)*.08)*h,sg=g.createLinearGradient(0,sy-h*.03,0,sy+h*.03);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.07)');sg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=sg;g.fillRect(0,sy-h*.03,w,h*.06);
+      g.globalCompositeOperation='source-over';
+      var ox=(Math.random()*160)|0,oy=(Math.random()*160)|0;g.fillStyle=g.createPattern(noise,'repeat');g.save();g.translate(-ox,-oy);g.fillRect(0,0,w+160,h+160);g.restore();
+      // floor for the headline
+      var fg=g.createLinearGradient(0,h*.45,0,h);fg.addColorStop(0,'rgba(10,10,10,0)');fg.addColorStop(1,'rgba(10,10,10,.85)');g.fillStyle=fg;g.fillRect(0,0,w,h);
+    }
+    function loop(now){if(!on){raf=0;return;}draw(now/1000);raf=requestAnimationFrame(loop);}
+    size();draw(0);
+    addEventListener('resize',function(){size();draw(performance.now()/1000);});
+    if(!reduce){
+      if('IntersectionObserver' in window){new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop);}).observe(cv);}
+      raf=requestAnimationFrame(loop);
+    }
+  }
+
+  // Scroll reveal, only for what starts below the fold.
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('[data-rv]').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight*.95){el.classList.add('rv');io.observe(el);}});
+  }
+
+  // Cursor follower over footage.
+  var cur=document.querySelector('.cur');
+  if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    addEventListener('pointermove',function(e){cur.style.setProperty('--cx',e.clientX+'px');cur.style.setProperty('--cy',e.clientY+'px');
+      var t=e.target.closest&&e.target.closest('[data-cur]');cur.classList.toggle('on',!!t);if(t)cur.textContent=t.getAttribute('data-cur');},{passive:true});
+    document.addEventListener('pointerleave',function(){cur.classList.remove('on');});
+  }
+
+  // Apply form. Posts to the site's own endpoint when one is set; otherwise says plainly that it is not connected.
+  var f=document.getElementById('apply-form');
+  if(f){f.addEventListener('submit',function(e){e.preventDefault();
+    var msg=document.getElementById('apply-msg'),ep=f.getAttribute('data-endpoint');msg.hidden=false;
+    if(!ep){msg.textContent='This form is not connected yet, so nothing was sent. Email info@madebycompound.com for now.';return;}
+    var data={};new FormData(f).forEach(function(v,k){data[k]=v;});msg.textContent='Sending.';
+    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){
+      msg.textContent=r.ok?'Application received. You will hear back by email.':'That did not send. Email info@madebycompound.com and we will pick it up there.';
+      if(r.ok)f.reset();
+    }).catch(function(){msg.textContent='That did not send. Check your connection and try again, or email info@madebycompound.com.';});
+  });}
+})();
