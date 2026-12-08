@@ -1,6 +1,6 @@
 // Locked In app service worker. Keeps the app opening when there's no signal, and is where reminders will arrive.
 // Network first: members always get the latest version when online; the saved copy is only used offline.
-const CACHE = 'lid-app-v1';
+const CACHE = 'lid-app-v2';
 const SHELL = ['/app/', '/portal/config.js', '/portal/data.js', '/fonts/archivo-500.woff2', '/fonts/archivo-800.woff2',
   '/img/favicon-192.png?v=3', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting())); });

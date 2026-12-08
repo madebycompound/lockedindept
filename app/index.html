@@ -107,6 +107,7 @@ input:focus{outline:none;border-bottom-color:var(--yellow)}
 (function(){
 var KEY='lid-app-v1', DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 var MOVES={payfull:{name:'Pay in full offer',act:'Make one pay in full offer.'},upsell:{name:'Upsell a client',act:'Make one upgrade offer.'},referral:{name:'Ask for referrals',act:'Ask one client for a referral.'},old:{name:'Old leads',act:'Message three old leads.'}};
+var lstep=false,lemail='';
 var RIT=[['mind','Feed the mind'],['calm','Calm the body'],['move','Move the body'],['fuel','Fuel the body']];
 var RITG={
  mind:{why:'What goes in decides how you think. Ten minutes of something that makes you sharper, before the feed gets you.',ok:['Ten pages of a book','A podcast on a walk','Time with someone who lifts you'],no:'Scrolling does not count, even if it is about business.'},
@@ -207,8 +208,12 @@ function nextAction(){var w=W(),d=D(),i=idx(now()),planned=w.plan.train.length,s
   return {k:'none',when:'Done',t:'Day closed.',y:'Nothing left today. See you tomorrow.',c:'See the week'};}
 
 var V={
- login:function(){return head('Locked In Dept.','Members')+'<h1 class="h h1">Log in.</h1><p class="note" style="font-size:16px;color:var(--paper);margin-top:18px">Enter the email you joined with. We send a link, you tap it, and you are in. No password.</p>'+
-  '<label style="margin-top:26px"><span class="p m">Email</span><input id="em" type="text" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="you@example.com"></label><p class="note" id="lmsg" role="status" style="min-height:20px;color:var(--yellow)"></p><button class="bt y" data-login><span>Email me a login link</span><span aria-hidden="true">→</span></button>'+
+ login:function(){
+  if(lstep) return head('Locked In Dept.','Members')+'<h1 class="h h1">Enter<br>the code.</h1><p class="note" style="font-size:16px;color:var(--paper);margin-top:18px">We sent a code to '+esc(lemail)+'. Type it here and you are in. It can take a minute to arrive.</p>'+
+  '<label style="margin-top:26px"><span class="p m">Code from the email</span><input id="cd" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="123456"></label><p class="note" id="lmsg" role="status" style="min-height:20px;color:var(--yellow)"></p><button class="bt y" data-code><span>Log in</span><span aria-hidden="true">→</span></button>'+
+  '<button class="p m" data-relogin style="min-height:48px;margin-top:8px;text-decoration:underline;text-underline-offset:4px">Use a different email or send again</button>';
+  return head('Locked In Dept.','Members')+'<h1 class="h h1">Log in.</h1><p class="note" style="font-size:16px;color:var(--paper);margin-top:18px">Enter the email you joined with. We email you a code, you type it here, and you are in. No password.</p>'+
+  '<label style="margin-top:26px"><span class="p m">Email</span><input id="em" type="text" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="you@example.com"></label><p class="note" id="lmsg" role="status" style="min-height:20px;color:var(--yellow)"></p><button class="bt y" data-login><span>Email me a code</span><span aria-hidden="true">→</span></button>'+
   '<div style="margin-top:auto;padding-top:28px"><button class="bt o" data-preview><span>Try it without an account</span><span aria-hidden="true">→</span></button><p class="note">Nothing is saved to an account. It stays on this phone.</p></div>'},
  onboard:function(){return head('Locked In Dept.','The app')+'<h1 class="h h1">Locked in.<br>Not locked<br>away.</h1><p class="note" style="font-size:16px;color:var(--paper);margin-top:18px">Plan the week on Sunday. Sixty seconds a day. One score: what you did against what you planned.</p>'+
   '<div style="margin-top:auto"><p class="p m" style="margin:0 0 10px">One question first. Are you in a relationship?</p><div style="display:flex;gap:8px"><button class="bt y" data-ob="1" style="justify-content:center">Yes</button><button class="bt o" data-ob="0" style="justify-content:center">No</button></div><p class="note">It decides whether the plan asks about date night or time for you.</p></div>'},
@@ -305,7 +310,17 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
     if(!/^\S+@\S+\.\S+$/.test(em)){lm.textContent='Type the email you joined with.';return}
     lm.textContent='Sending.'; b.disabled=true;
     sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:false}}).then(function(r){ b.disabled=false;
-      lm.textContent=r.error?'That did not work. Use the email you joined with, or message Josh.':'Check your email. Open the link on this phone and you are in.'; }).catch(function(){b.disabled=false; lm.textContent='No connection. Try again in a moment.';});
+      if(r.error){lm.textContent='That did not work. Use the email you joined with, or message Josh.';return}
+      lemail=em; lstep=true; render(); var c=document.getElementById('cd'); if(c) c.focus(); }).catch(function(){b.disabled=false; lm.textContent='No connection. Try again in a moment.';});
+    return;}
+  if('relogin' in d){lstep=false; return render();}
+  if('code' in d){var cd=(document.getElementById('cd').value||'').replace(/\D/g,''), lm2=document.getElementById('lmsg');
+    if(cd.length<6){lm2.textContent='Type the code from the email.';return}
+    lm2.textContent='Checking.'; b.disabled=true;
+    sb.auth.verifyOtp({email:lemail,token:cd,type:'email'}).then(function(r){ b.disabled=false;
+      if(r.error||!r.data||!r.data.session){lm2.textContent='That code did not work. Check it, or send a new one.';return}
+      user=r.data.session.user; lstep=false; view='today';
+      return Promise.resolve(pull()).catch(function(){}).then(function(){render()}); }).catch(function(){b.disabled=false; lm2.textContent='No connection. Try again in a moment.';});
     return;}
   if('logout' in d){var done=function(){user=null; try{localStorage.removeItem(KEY)}catch(x){} S=blank(); view='login'; render();}; return sb?sb.auth.signOut().then(done,done):done();}
   if('ob' in d){S.partner=d.ob==='1';S.start=(user&&fmt(now())<PS)?PS:fmt(now());save();startPlan();return render();}
