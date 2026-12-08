@@ -58,7 +58,7 @@ module.exports = async (req, res) => {
   try {
     if (email) await send({ to: email, subject: "You're in. Here's what happens next.", kicker: "Locked In Dept. / The 90 days", title: "You're in.",
       body: `${first}, welcome to the founding cohort.\n\nYour portal login is in a separate email. Open it and start the 14-day cash sprint today: six short lessons built to bring money in before the programme starts.\n\nThe programme opens on 1 January. The first weekly group call is Tuesday 5 January, and you'll get the link before then.${plan === "oneone" ? "\n\nYou're 1:1, so I'll message you within a day to book our first call." : ""}${plan === "split" ? "\n\nYou're on 3 monthly payments of £247. Billing stops on its own after the third." : ""}\n\nJosh`,
-      cta: "Open the portal", url: "https://lockedindept.com/portal/" });
+      cta: "Open the app", url: "https://lockedindept.com/app" });
     await send({ to: NOTIFY, subject: `SALE: ${name || email} (${PLANS[plan]})`, kicker: "90 days / Sale", title: "New member.",
       body: `Name: ${name}\nEmail: ${email}\nPlan: ${PLANS[plan]}\n\nPortal invite sent: ${done.invite ? "yes" : "NO, invite by hand"}\n${plan === "split" ? "Ends after 3 payments: " + (done.cancel_at ? "yes" : "NO, set the cancel date in Stripe") + "\n" : ""}${plan === "oneone" ? "\nMessage them to book the first 1:1 call." : ""}` });
     done.mail = true;

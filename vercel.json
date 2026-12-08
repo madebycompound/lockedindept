@@ -44,5 +44,57 @@
     "api/*.js": {
       "maxDuration": 60
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/portal",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/portal/home",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/portal/library",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/portal/lesson",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/portal/check-in",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/portal/calls",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/portal/agents",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/portal/core-four",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/portal/profile",
+      "destination": "/app",
+      "permanent": false
+    },
+    {
+      "source": "/portal/assistant",
+      "destination": "/app",
+      "permanent": false
+    }
+  ]
 }

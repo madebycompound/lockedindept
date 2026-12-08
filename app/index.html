@@ -98,6 +98,24 @@ input:focus{outline:none;border-bottom-color:var(--yellow)}
 .ffg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ffr{display:flex;align-items:baseline;gap:4px;border-bottom:2px solid var(--ink)}
 .ff input[type=number]{color:var(--ink);border:0;font-size:24px;padding:6px 0;min-width:0;-moz-appearance:textfield}.ff input::placeholder{color:#A9A8A3}
 .ff input::-webkit-outer-spin-button,.ff input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cmd{display:flex;margin-top:12px;border:1px solid var(--line);background:#000}.cmd code{flex:1 1 auto;min-width:0;overflow-x:auto;white-space:nowrap;padding:15px 14px;font-family:SF Mono,Menlo,Consolas,monospace;font-size:12px;color:var(--paper)}
+.cmd button{flex:0 0 auto;min-height:48px;padding:0 16px;background:var(--paper);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+nav{grid-template-columns:repeat(5,1fr)}nav .dk,nav .brand{display:none}
+@media (min-width:900px){
+ #app{max-width:none;display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+ #strip{grid-column:1/-1}
+ main{grid-column:2;grid-row:2;width:100%;max-width:680px;margin:0 auto;padding:24px 40px 56px}
+ nav,#app:not(.bare) nav[hidden]{display:flex!important;flex-direction:column;gap:2px;grid-column:1;grid-row:2;position:sticky;top:0;bottom:auto;align-self:start;height:100vh;padding:28px 20px;border-top:0;border-right:1px solid var(--line)}
+ nav .brand{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 28px;padding:0 12px}
+ nav .dk{display:block}nav .mb{display:none}
+ nav button{text-align:left;padding:14px 12px;font-size:12px;border-top:0;border-left:2px solid transparent;margin:0}
+ nav button:hover{color:var(--paper)}
+ nav button[aria-current=page]{border-left-color:var(--yellow);border-top-color:transparent;background:var(--card)}
+ #app.bare nav{display:none!important}
+ #app.bare main{grid-column:1/-1;max-width:480px}
+ .bk{visibility:hidden}
+ .h1{font-size:64px}
+}
 @media (prefers-reduced-motion:no-preference){.card,.pc{animation:in .35s cubic-bezier(.2,.7,.2,1)}@keyframes in{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}}
 </style></head>
 <body>
@@ -105,7 +123,7 @@ input:focus{outline:none;border-bottom-color:var(--yellow)}
 <p class="p pre" id="strip">Locked In</p>
 <main id="v" aria-live="polite"></main>
 <nav id="nav" aria-label="Sections" hidden>
-<button data-go="today">Today</button><button data-go="week">Week</button><button data-go="programme">90 days</button><button data-go="progress">Progress</button>
+<span class="brand">Locked In Dept.</span><button data-go="today">Today</button><button data-go="week">Week</button><button data-go="programme">90 days</button><button data-go="progress">Progress</button><button data-go="train" class="dk">Training</button><button data-go="agents" class="dk">Agents</button><button data-go="calls" class="dk">Calls</button><button data-go="more" class="mb">More</button>
 </nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -126,7 +144,7 @@ var RITG={
 var AGL={S2:'offer-creator','02':'proposal-builder','03':'proposal-builder','04':'proposal-builder','05':'offer-creator','06':'offer-creator','07':'content-scheduler','08':'edit-assistant','10':'trainer','11':'trainer','13':'offer-creator','14':'inbox-agent','15':'outreach-agent'};
 function agent(slug){var A=(window.LID_DATA&&LID_DATA.agents)||[];for(var i=0;i<A.length;i++)if(A[i].slug===slug)return A[i]}
 function agBox(slug,line){var g=agent(slug); if(!g) return ''; var ready=!!g.download;
- return '<div style="margin-top:14px;padding:14px;border:1px solid var(--line)"><div class="p" style="display:flex;justify-content:space-between"><span>Agent / '+esc(g.name)+'</span><span style="color:'+(ready?'var(--yellow)':'var(--mute)')+'">'+(ready?'Ready':'Being built')+'</span></div><p style="margin:10px 0 0;font-size:15px;line-height:1.4">'+esc(line||g.desc)+'</p>'+(ready?'<a class="bt o" href="/portal/agents" style="margin-top:12px;text-decoration:none;color:inherit"><span>Get the '+esc(g.name)+'</span><span aria-hidden="true">→</span></a>':'')+'</div>'}
+ return '<div style="margin-top:14px;padding:14px;border:1px solid var(--line)"><div class="p" style="display:flex;justify-content:space-between"><span>Agent / '+esc(g.name)+'</span><span style="color:'+(ready?'var(--yellow)':'var(--mute)')+'">'+(ready?'Ready':'Being built')+'</span></div><p style="margin:10px 0 0;font-size:15px;line-height:1.4">'+esc(line||g.desc)+'</p>'+(ready?'<button class="bt o" data-go="'+(slug==='trainer'?'train':'agents')+'" style="margin-top:12px"><span>'+(slug==='trainer'?'Build your plan':'Get the '+esc(g.name))+'</span><span aria-hidden="true">→</span></button>':'')+'</div>'}
 var S, view='today', pi=0, draft=null, armed=false, wsel=1, lsel=null, lback='programme';
 var L=(window.LID_DATA&&window.LID_DATA.lessons)||[], MOD={sprint:'Cash sprint',money:'Money',expertise:'Expertise',capacity:'Capacity',leverage:'Leverage'};
 var SPRINT=L.filter(function(l){return l.module==='sprint'}).map(function(l){return l.n});
@@ -161,8 +179,8 @@ function saveJ(){try{localStorage.setItem(JKEY,JSON.stringify(J))}catch(e){}}
 function pv(){try{return localStorage.getItem(PVKEY)==='1'}catch(e){return false}}
 function strip(){var el=document.getElementById('strip'); if(!el) return;
   if(user) el.textContent=syncMsg||'Saved to your account';
-  else if(sb&&view!=='login') el.innerHTML='<span>Preview. Saved on this phone only.</span><button data-showlogin>Log in</button>';
-  else el.textContent=sb?'Members':'Preview. Saved on this phone only.';}
+  else if(sb&&view!=='login') el.innerHTML='<span>Preview. Saved on this device only.</span><button data-showlogin>Log in</button>';
+  else el.textContent=sb?'Members':'Preview. Saved on this device only.';}
 function setSync(t){syncMsg=t; strip();}
 // A small summary the coach view reads, so nothing has to be recalculated there.
 function summary(){ if(!S.start||!W()) return null; var w=W(); return {week:wkKey(now()),score:score(),streak:streak(),cashIn:w.cashIn,target:w.plan.cash,sessions:[sessions(),w.plan.train.length],move:w.plan.move,moveDays:moveDays(),closed:closedDays(),lessons:L.filter(function(l){return ldone(l.n)}).length,lastClosed:Object.keys(S.days).filter(function(k){return S.days[k].closed}).sort().pop()||null,areas:areas(),at:new Date().toISOString()}; }
@@ -279,7 +297,7 @@ var V={
   out+='<section class="mo"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Cash sprint</h2><span class="p m">'+SPRINT.filter(ldone).length+' of '+SPRINT.length+' done</span></div><p class="note" style="margin:0 0 10px">Yours the day you join. Go at your own pace.</p>'+SPRINT.map(lrow).join('')+'</section>';
   WEEKS.forEach(function(w,i){ if(w.mo) out+='<h2 class="h h2 mo">'+w.mo+'</h2>'; var dn=w.l.filter(ldone).length;
    out+='<button class="ls'+(i+1===cw()?' cur':'')+'" data-wk="'+(i+1)+'"><span><span class="p m" style="display:block;margin-bottom:4px">'+('0'+(i+1)).slice(-2)+' / '+w.d+(i+1===cw()?' / This week':'')+'</span><b>'+w.t+'</b></span><span class="p m">'+(w.l.length?dn+' of '+w.l.length:'Live')+'</span></button>'; });
-  var A=(window.LID_DATA&&LID_DATA.agents)||[]; if(A.length){out+='<section class="mo"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Your team</h2><span class="p m">'+A.filter(function(g){return g.download}).length+' of '+A.length+' ready</span></div><p class="note" style="margin:0 0 10px">Agents that do the job with you. Each one shows up in the lesson it belongs to.</p>'+A.map(function(g){return '<a class="ls" href="/portal/agents" style="text-decoration:none;color:inherit"><span><b>'+esc(g.name)+'</b><span class="note" style="display:block;margin-top:4px">'+esc(g.desc.split('. ')[0].replace(/\.$/,''))+'.</span></span><span class="p" style="color:'+(g.download?'var(--yellow)':'var(--mute)')+'">'+(g.download?'Ready':'Being built')+'</span></a>'}).join('')+'</section>';}
+  var A=(window.LID_DATA&&LID_DATA.agents)||[]; if(A.length){out+='<section class="mo"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Your team</h2><span class="p m">'+A.filter(function(g){return g.download}).length+' of '+A.length+' ready</span></div><p class="note" style="margin:0 0 10px">Agents that do the job with you. Each one shows up in the lesson it belongs to.</p>'+A.map(function(g){return '<button class="ls" data-go="agents"><span><b>'+esc(g.name)+'</b><span class="note" style="display:block;margin-top:4px">'+esc(g.desc.split('. ')[0].replace(/\.$/,''))+'.</span></span><span class="p" style="color:'+(g.download?'var(--yellow)':'var(--mute)')+'">'+(g.download?'Ready':'Being built')+'</span></button>'}).join('')+'</section>';}
   return out},
  wk:function(){var w=WEEKS[wsel-1];
   return '<div class="top p m"><button data-go="programme" class="p m" style="padding:12px 0">← The 90 days</button><span>Week '+wsel+' of 13</span></div><p class="p" style="margin:14px 0 0;color:var(--yellow)">Live / '+w.d+'</p><h1 class="h" style="font-size:clamp(36px,11vw,48px);margin-top:10px">'+w.t+'.</h1>'+
@@ -302,8 +320,10 @@ function render(){
   if(view==='login'){} else if(!S.start) view='onboard'; else if(!W()&&view!=='plan'){startPlan()}
   var el=document.getElementById('v'); el.className=view==='done'?'done':''; el.innerHTML=V[view]();
   document.getElementById('app').style.background=view==='done'?'var(--yellow)':'';
-  strip(); var nav=document.getElementById('nav'); nav.hidden=['today','week','programme','progress'].indexOf(view)<0;
-  [].forEach.call(nav.children,function(b){if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  strip(); var nav=document.getElementById('nav'); nav.hidden=['today','week','programme','progress','more'].indexOf(view)<0;
+  document.getElementById('app').classList.toggle('bare',['login','onboard'].indexOf(view)>-1||(!user&&!S.start));
+  var cur=PARENT[view]||view, wide=window.matchMedia&&matchMedia('(min-width:900px)').matches; if(!wide&&['train','agents','calls'].indexOf(cur)>-1) cur='more';
+  [].forEach.call(nav.children,function(b){if(b.dataset.go===cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 function startPlan(){var w=W(); draft=w?{train:w.plan.train.slice(),food:['planned','shop','prepped'].map(function(k,i){return w.food[k]?i:-1}).filter(function(i){return i>-1}),cash:w.plan.cash,move:Object.keys(MOVES).indexOf(w.plan.move),being:w.plan.beingDay}:{train:[],food:[],cash:null,move:null,being:null}; pi=0; view='plan';}
 function grab(){var a=document.getElementById('amt'); if(a){var v=Math.round(parseFloat(a.value)); draft.cash=v>=0?v:null;}}
@@ -446,6 +466,30 @@ V.trs=function(){var t=T(),p=t.plan,c=t.cur; if(!p||!c) return V.train(); var da
       out+='<div class="sr"><span class="p m">Set '+(s+1)+'</span>'+(x.u==='kg'?'<label class="sf"><input type="number" inputmode="decimal" step="0.5" min="0" data-ts="'+j+'.'+s+'.w" value="'+(r.w||'')+'" placeholder="0" aria-label="Weight in kilos"><span class="p m">kg</span></label>':'<span></span>')+'<label class="sf"><input type="number" inputmode="numeric" step="1" min="0" data-ts="'+j+'.'+s+'.r" value="'+(r.r||'')+'" placeholder="'+x.hi+'" aria-label="'+tunit(x.u)+'"><span class="p m">'+{kg:'reps',bw:'reps',s:'secs',rd:'rds',min:'min'}[x.u]+'</span></label><button class="sk" data-tok="'+j+'.'+s+'" aria-pressed="'+!!r.ok+'" aria-label="Set '+(s+1)+' done">✓</button></div>';} 
     out+='</section>'; });
   return out+'<button class="bt y" data-tfin style="margin-top:26px"><span>Finish session</span><span aria-hidden="true">→</span></button><p class="note">Numbers save as you type. Finish to log the session and tick Move the body.</p>'; };
+/* ---- One product: More, Agents and Calls live in the app. ---- */
+var CFG=window.LID_CONFIG||{}, PARENT={trs:'train',trq:'train',ritual:'today',close:'today',done:'today',wk:'programme',lesson:'programme',plan:'week'};
+function callDates(){var a=[],d=new Date(2027,0,5);for(var i=0;i<13;i++){a.push(new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*i))}return a}
+function mrow(go,t,sub){return '<button class="ls" data-go="'+go+'"><span><b>'+t+'</b><span class="p m" style="display:block;margin-top:4px">'+sub+'</span></span><span class="p m">→</span></button>'}
+V.more=function(){var t=S.tr&&S.tr.plan;
+  return head('Locked In Dept.','More')+'<h1 class="h h1">More.</h1><div style="margin-top:18px">'+mrow('train','Training plan',t?'Your plan and every set you have logged':'Seven questions, four week plan')+mrow('agents','Agents','Your AI team, with install commands')+mrow('calls','Calls','Thirteen live Tuesdays')+mrow('ritual','The ritual','What counts and how it scores')+'</div>'+
+  (user?'<p class="note" style="margin-top:24px">Logged in as '+esc(user.email||'')+'.</p><button class="bt o" data-logout style="margin-top:10px;justify-content:center">Log out</button>':'')+'<p class="note" style="margin-top:18px">Stuck? Email '+esc(CFG.SUPPORT_EMAIL||'hello@lockedindept.com')+'.</p>'};
+V.agents=function(){var A=(window.LID_DATA&&LID_DATA.agents)||[];
+  var out='<div class="top p m"><button data-go="more" class="p m bk" style="padding:12px 0">← More</button><span>'+A.filter(function(a){return a.download}).length+' ready</span></div><h1 class="h h1">Your<br>team.</h1><p style="margin:16px 0 0;font-size:18px;line-height:1.45">Agents that do the work you do at midnight. Each one installs into Claude Code on your computer with one command.</p>';
+  A.forEach(function(a){var ready=!!a.download,cmd='claude plugin marketplace add madebycompound/lockedindept && claude plugin install '+a.slug+'@lockedin-dept';
+    out+='<section class="mo" style="border-top:2px solid var(--paper);padding-top:14px"><div class="p" style="display:flex;justify-content:space-between"><span class="m">'+esc(a.code)+'</span><span style="color:'+(ready?'var(--yellow)':'var(--mute)')+'">'+(ready?'Ready':'Being built')+'</span></div><h2 class="h" style="font-size:26px;margin-top:8px">'+esc(a.name)+'</h2><p style="margin:10px 0 0;font-size:16px;line-height:1.45">'+esc(a.desc)+'</p><p class="note">Works with: '+esc(a.needs)+'</p>'+
+     (a.slug==='trainer'?'<button class="bt y" data-go="train" style="margin-top:12px"><span>Build it here in the app</span><span aria-hidden="true">→</span></button>':'')+
+     (ready?'<div class="cmd"><code>'+esc('claude plugin install '+a.slug+'@lockedin-dept')+'</code><button data-copy="'+esc(cmd)+'">Copy</button></div>'+(a.guide?'<a class="p m" href="'+esc(a.guide)+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;color:var(--mute);text-underline-offset:4px">Setup guide</a>':''):'')+'</section>'; });
+  return out+'<p class="note" style="margin-top:26px">Paste the command into the terminal on your computer, then start a new Claude Code session. Not listed? Email '+esc(CFG.SUPPORT_EMAIL||'hello@lockedindept.com')+' with the job eating your week.</p>'};
+V.calls=function(){var ds=callDates(),today=parse(fmt(now())),ni=-1; ds.forEach(function(d,i){if(ni<0&&d>=today)ni=i});
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'],nx=ni>-1?ds[ni]:null,w=nx?WEEKS[ni]:null;
+  var out='<div class="top p m"><button data-go="more" class="p m bk" style="padding:12px 0">← More</button><span>Live on Tuesdays</span></div><h1 class="h h1">Calls.</h1>';
+  out+='<div class="card" style="min-height:0"><div class="p" style="display:flex;justify-content:space-between"><span>'+(nx?'Next call':'Calls')+'</span><span>'+(nx?'Call '+(ni+1)+' of 13':'Done')+'</span></div><div class="h t" style="font-size:clamp(30px,9.5vw,40px);line-height:.95">'+(nx?'Tue '+nx.getDate()+' '+MN[nx.getMonth()]+'.':'All thirteen done.')+'</div>'+(w?'<div style="font-size:14px;line-height:1.4">'+esc(w.t)+'. '+esc(w.c)+'</div>':'')+
+   (CFG.GROUP_CALL_LINK?'<a class="bt k" href="'+esc(CFG.GROUP_CALL_LINK)+'" target="_blank" rel="noopener" style="text-decoration:none"><span>Join the call</span><span aria-hidden="true">→</span></a>':'<div class="p">The join link and time land here before the first call.</div>')+'</div>';
+  if(CFG.CAL_LINK) out+='<a class="bt o" href="'+esc(CFG.CAL_LINK)+'" target="_blank" rel="noopener" style="margin-top:16px;text-decoration:none;color:inherit"><span>Book a 1:1 with Josh</span><span aria-hidden="true">→</span></a>';
+  out+='<div class="sec"><h2 class="h h2">All thirteen</h2><span class="p m">Recorded if you miss one</span></div>'+ds.map(function(d,i){return '<button class="ls'+(i===ni?' cur':'')+'" data-wk="'+(i+1)+'"><span><span class="p m" style="display:block;margin-bottom:4px">'+('0'+(i+1)).slice(-2)+' / Tue '+d.getDate()+' '+MN[d.getMonth()].slice(0,3)+(i===ni?' / Next':'')+'</span><b>'+esc(WEEKS[i].t)+'</b></span><span class="p m">'+(d<today?'Done':'→')+'</span></button>'}).join('');
+  return out+'<p class="note">Come with one thing you want to leave with. Vague calls get vague answers.</p>'};
+function oclick(d,b){ if('copy' in d){var done=function(){b.textContent='Copied'; setTimeout(function(){b.textContent='Copy'},1500)}; try{navigator.clipboard.writeText(d.copy).then(done,function(){b.textContent='Select and copy'})}catch(x){b.textContent='Select and copy'} return true;} return false; }
+
 document.getElementById('app').addEventListener('input',function(e){var d=e.target.dataset; if(!d||!('ts' in d)) return; var a=d.ts.split('.'),c=T().cur; if(!c) return; var v=parseFloat(e.target.value); c.sets[a[0]][a[1]][a[2]]=v>=0?v:''; save(); });
 function tclick(d,b){
   if('tstart' in d){var a=T().ans; tdraft=a?{level:a.level,exp:a.exp,kit:a.kit,time:a.time,goal:a.goal,inj:(a.inj||[]).slice(),sex:null,job:null}:{level:null,exp:null,kit:null,time:null,goal:null,inj:[],sex:null,job:null}; tq=0; go('trq'); return true;}
@@ -465,6 +509,7 @@ function tclick(d,b){
 
 document.getElementById('app').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; var d=b.dataset;
   if(tclick(d,b)) return;
+  if(oclick(d,b)) return;
   if('go' in d) return go(d.go);
   if('showlogin' in d){view='login'; return render();}
   if('preview' in d){try{localStorage.setItem(PVKEY,'1')}catch(x){} view='today'; return render();}

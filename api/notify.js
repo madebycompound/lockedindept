@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
   if (!to || !note) return res.status(400).json({ error: "to and note required" });
   try {
     await send({ to, subject: "Josh replied to your check-in", kicker: "Club Locked In / From Josh", title: "From Josh.",
-      body: note, cta: "Open the portal", url: "https://lockedindept.com/portal/home" });
+      body: note, cta: "Open the app", url: "https://lockedindept.com/app" });
     return res.status(200).json({ ok: true });
   } catch (e) { return res.status(502).json({ error: e.message }); }
 };

@@ -28,7 +28,7 @@ module.exports = async (req, res) => {
         body: second
           ? `${first}, your check-in for this week is still empty. Josh reads them Monday morning and replies to every one. Ten minutes: the numbers, three lines of honesty, three goals.`
           : `${first}, Sunday is check-in day. Log the numbers (earned, hours, quotes sent, the biggest price you said out loud), then wins, insights, honesty and three goals for next week. Josh replies Monday.`,
-        cta: "Do the check-in", url: SITE + "/portal/check-in#week" });
+        cta: "Do the check-in", url: SITE + "/app" });
       sent.push(m.email);
     } catch (e) { console.error(m.email, e.message); }
   }
