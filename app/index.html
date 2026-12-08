@@ -89,7 +89,7 @@ input:focus{outline:none;border-bottom-color:var(--yellow)}
 .stp[aria-pressed=true]{color:var(--mute)}.stp[aria-pressed=true] i{background:var(--paper);color:var(--ink)}
 .mo{margin:26px 0 4px}
 .line{margin:16px 0 0;padding-left:12px;border-left:2px solid var(--yellow);font-size:16px;line-height:1.4;color:var(--paper)}
-.sec+.ls,.sec+.rw{margin-top:10px}
+.sec+.ls,.sec+.rw,.sec+.post{margin-top:10px}
 .pre{margin:0;padding:8px 12px;background:#000;color:var(--mute);text-align:center;min-height:34px;display:flex;justify-content:center;align-items:center;gap:12px}
 .pre button{color:var(--paper);text-decoration:underline;text-underline-offset:3px;min-height:28px;letter-spacing:inherit;text-transform:inherit;font-size:inherit}
 .sr{display:grid;grid-template-columns:44px 1fr 1fr 52px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -578,10 +578,10 @@ function roomPost(text,kind){ text=(text||'').trim().slice(0,280); if(!text||!us
 function av(p){p=p||{}; return p.pic?'<img class="av" src="'+esc(p.pic)+'" alt="">':'<span class="av" aria-hidden="true">'+esc((p.name||'?').charAt(0).toUpperCase())+'</span>'}
 V.room=function(){var st=ROOM.st,out=head('Locked In Dept.','The room')+'<h1 class="h h1">The<br>room.</h1>';
   if(!user) return out+'<p style="margin:16px 0 0;font-size:18px;line-height:1.45">Where the cohort shares wins. It opens when you are logged in.</p><button class="bt o" data-showlogin style="margin-top:20px"><span>Log in</span><span aria-hidden="true">→</span></button>';
-  out+='<div class="cols"><div>'+(st?'<div class="two" style="margin-top:0"><div><b>'+st.closedYesterday+' of '+st.members+'</b><span class="p m">Closed yesterday</span></div><div><b>'+money(st.cashWeek)+'</b><span class="p m">Collected this week</span></div></div><div class="rw" style="margin-top:8px;border-bottom:1px solid var(--line)"><span>Sessions trained this week</span><b>'+st.sessionsWeek+'</b></div>':'')+
+  out+='<div class="cols"><div>'+(st?'<div class="two"><div><b>'+st.closedYesterday+' of '+st.members+'</b><span class="p m">Closed yesterday</span></div><div><b>'+money(st.cashWeek)+'</b><span class="p m">Collected this week</span></div></div><div class="rw" style="margin-top:8px;border-bottom:1px solid var(--line)"><span>Sessions trained this week</span><b>'+st.sessionsWeek+'</b></div>':'')+
    '<label style="margin-top:22px"><span class="p m">Share a win</span><input id="rtx" type="text" maxlength="280" placeholder="Sent the quote I was scared to send" value="'+esc(ROOM.draft)+'"></label><button class="bt y" data-rpost style="margin-top:12px"><span>Share with the room</span><span aria-hidden="true">→</span></button>'+
    '<p class="note">Everyone in the cohort sees what you share here. Wins only for now. Bring questions to Tuesday.</p>'+
-   '<button class="ls" data-go="rme" style="margin-top:14px"><span style="display:flex;gap:12px;align-items:center">'+av(ROOM.me)+'<span><b>'+(ROOM.me?esc(ROOM.me.name):'Set up your name and photo')+'</b><span class="p m" style="display:block;margin-top:4px">'+(ROOM.me&&ROOM.me.ig?'@'+esc(ROOM.me.ig):'How you show up in the room')+'</span></span></span><span class="p m">Edit →</span></button></div><div>';
+   '<button class="ls" data-go="rme" style="margin-top:20px;align-items:center;border-bottom:1px solid var(--line)"><span style="display:flex;gap:12px;align-items:center">'+av(ROOM.me)+'<span><b>'+(ROOM.me?esc(ROOM.me.name):'Set up your name and photo')+'</b><span class="p m" style="display:block;margin-top:4px">'+(ROOM.me&&ROOM.me.ig?'@'+esc(ROOM.me.ig):'How you show up in the room')+'</span></span></span><span class="p m">Edit →</span></button></div><div>';
   if(ROOM.msg) out+='<p class="note" style="color:var(--yellow)">'+esc(ROOM.msg)+'</p>';
   if(!ROOM.loaded) out+='<p class="note">Loading the room.</p>';
   else if(!ROOM.posts.length) out+='<div class="sec"><h2 class="h h2">Wins</h2><span class="p m">Latest first</span></div><p class="note">Nobody has shared yet. Be the first.</p>';
