@@ -5,6 +5,7 @@ ARR='<svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="no
 head=s[:s.index('<body>')]
 DESC='Locked In Dept. Creatives are the new athletes. Ninety days on your business, body and being. Locked in, not locked away.'
 head=re.sub(r'(<meta name="description" content=")[^"]*','\\1'+DESC,head); head=re.sub(r'(<meta property="og:description" content=")[^"]*','\\1'+DESC,head)
+head=head.replace('<title>Locked In Dept.</title>','<title>Locked In Dept. / Creatives are the new athletes</title>').replace('<meta property="og:title" content="Locked In Dept.">','<meta property="og:title" content="Locked In Dept. / Creatives are the new athletes">')
 head=head.replace('</head>','''<style>
 /* Brand homepage additions */
 .std{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:baseline;padding:18px 0;border-top:1px solid var(--ink)}
