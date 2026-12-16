@@ -136,6 +136,10 @@ img{max-width:100%}
 .mem>div{flex:1 1 240px;min-width:0;padding:24px 24px 28px 0;border-bottom:1px solid var(--ink)}
 .mem h3{font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;line-height:1;margin:0 0 10px}
 .mem p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.hero.hx{padding-block:clamp(40px,6vw,88px) 0}.hero.hx .lines{font-size:clamp(34px,9.4vw,140px)}
+.hxf{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,16px)}
+.hxf .fig{aspect-ratio:4/5}.hxf .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:640px){.hxf .fig{aspect-ratio:3/4}.hxf .cap{left:8px;bottom:8px;font-size:9px}.bar nav a.dk{display:none}.bar nav{gap:20px}}
 @media (max-width:640px){.std{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 12px}.std .dont{grid-column:2}.std .dont::before{content:"We don't: ";font-size:11px;letter-spacing:.04em;text-transform:uppercase}.std.hd{display:none}.mem>div{padding-right:0}}
 </style>
 </head>
@@ -149,19 +153,21 @@ img{max-width:100%}
 <span>Independent culture / 001</span>
 <span>Est. 2026</span>
 <span>Global</span>
-<nav aria-label="Main"><a href="#belief">The belief</a><a href="#standard">The standard</a><a href="/pricing-kit">Free kit</a><a href="/90-days">The 90 days</a></nav>
+<nav aria-label="Main"><a class="dk" href="#belief">The belief</a><a class="dk" href="#standard">The standard</a><a href="/pricing-kit">Free kit</a><a href="/90-days">The 90 days</a></nav>
 </div>
 </header>
 
-<section class="hero gut" id="top" data-particles-stage>
-<h1 class="big"><span class="mask"><span class="up" style="animation-delay:.05s">Locked In</span></span><span class="mask"><span class="up" style="animation-delay:.15s">Dept.© Est.26</span></span></h1>
-<div class="mid" style="justify-content:center;position:relative;z-index:1">
-<div class="fig o in" data-particles="4" data-particles-origin="50%,32%" style="animation-delay:.5s"><img src="/img/red-exit.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%" fetchpriority="high" decoding="async"></div>
+<section class="hero hx gut" id="top" data-particles-stage>
+<p class="lbl in" style="animation-delay:.05s;margin-bottom:22px">Locked In Dept.© / Est. 2026</p>
+<h1 class="big lines" style="margin-top:0"><span class="mask"><span class="up" style="animation-delay:.15s">Locked in.</span></span><span class="mask"><span class="up" style="animation-delay:.25s">Not locked away.</span></span></h1>
+<p class="lead in" style="animation-delay:.5s;margin:26px auto 0;text-align:center;max-width:40ch;font-size:clamp(17px,1.6vw,21px)">Creatives are the new athletes. This is where they train: business, body and being, ninety days at a time.</p>
+<p class="in" style="animation-delay:.65s;margin-top:30px"><a class="btn" href="/90-days" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow)">See the 90 days <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></p>
+<p class="lbl in" style="animation-delay:.8s;margin-top:18px">Founding cohort 001 / Starts 1 January</p>
+<div class="hxf in" style="animation-delay:.9s">
+<div class="fig o"><img src="/img/orange-motion.webp" alt="" fetchpriority="high" decoding="async"><span class="cap lbl">Fig. 01 / Move</span></div>
+<div class="fig"><img src="/img/red-exit.webp" alt="" decoding="async"><span class="cap lbl">Fig. 02 / Focus</span></div>
+<div class="fig r"><img src="/img/red-blur.webp" alt="" decoding="async"><span class="cap lbl">Fig. 03 / Become</span></div>
 </div>
-<p class="big lines"><span class="mask"><span class="up" style="animation-delay:.9s">Locked in.</span></span><span class="mask"><span class="up" style="animation-delay:1s">Not locked away.</span></span></p>
-<p class="lead in" style="animation-delay:1.2s;margin:28px auto 0;text-align:center;max-width:44ch;font-size:clamp(17px,1.6vw,21px)">Creatives are the new athletes. This is where they train: business, body and being, ninety days at a time.</p>
-<p class="in" style="animation-delay:1.4s;margin-top:40px"><a class="btn" href="/90-days" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow)">See the 90 days <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></p>
-<p class="lbl in" style="animation-delay:1.6s;margin-top:20px">Founding cohort 001 / Starts 1 January</p>
 </section>
 
 <div class="door gut lbl">
