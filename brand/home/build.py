@@ -65,7 +65,7 @@ body=f'''<body>
 <div class="side lbl"><span>01 / The belief</span><span>What we stand for</span></div>
 <div class="main">
 <h2 class="big h2 rv" style="margin-bottom:20px">Creatives are the new athletes.</h2>
-<p class="lead rv" style="margin-bottom:40px">The best ones train, eat, rest and focus like their work depends on it. Because it does. Your body, your focus and your nerve decide what you can make and what you can charge.</p>
+<p class="lead rv" style="margin-bottom:40px">The best ones train, eat, rest and focus like their work depends on it. Because it does. Your body, your focus and your self-belief decide what you can make and what you can charge.</p>
 <div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">01</span><span style="flex:1 1 260px;min-width:0"><b style="font-weight:700">Creative work is a performance discipline.</b> <span style="color:var(--mute)">Treat it like one.</span></span></div>
 <div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">02</span><span style="flex:1 1 260px;min-width:0"><b style="font-weight:700">Most people never find their real level.</b> <span style="color:var(--mute)">Tired, distracted and playing small.</span></span></div>
 <div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">03</span><span style="flex:1 1 260px;min-width:0"><b style="font-weight:700">Money is the first proof, not the point.</b> <span style="color:var(--mute)">The point is finding out what you are capable of.</span></span></div>
