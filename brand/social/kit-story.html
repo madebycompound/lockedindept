@@ -1,0 +1,95 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:'Archivo';font-weight:500;src:url(/fonts/archivo-500.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:700;src:url(/fonts/archivo-700.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;src:url(/fonts/archivo-800.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0B0B;color:#ECEBE7;font-family:Archivo,Helvetica,Arial,sans-serif}
+.s{position:absolute;inset:0;padding:150px 72px 260px;display:flex;flex-direction:column;opacity:0}
+.lbl{font-size:26px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.mute{color:#9D9C97}
+.top{display:flex;justify-content:space-between}
+.h{font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86}
+.mask{display:block;overflow:hidden;padding-bottom:.05em}.mask>span{display:block}
+#grain{position:absolute;inset:-200px;background:url(/img/grain.png);opacity:.09;mix-blend-mode:screen;pointer-events:none;z-index:9}
+/* calc */
+.card{margin-block:auto;border:2px solid #2E2E2C;display:flex;flex-direction:column}
+.q{padding:44px 40px 0}.q .lbl{color:#9D9C97}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.chips span{font-size:34px;line-height:1;padding:24px 24px;border:2px solid #3A3A38;color:#9D9C97}
+.chips span.on{background:#ECEBE7;color:#0B0B0B;border-color:#ECEBE7;font-weight:700}
+.sl{padding:44px 40px 0}.row{display:flex;justify-content:space-between;font-size:40px}.row b{font-weight:800}
+.bar{height:6px;background:#2E2E2C;margin-top:16px}.bar i{display:block;height:100%;background:#ECEBE7}
+.out{margin-top:56px;border-top:2px solid #2E2E2C;padding:44px 40px 48px}
+.price{font-size:210px;font-weight:800;letter-spacing:-.06em;line-height:.85;color:#E8FF2A;font-variant-numeric:tabular-nums;margin-top:14px}
+.gap{font-size:38px;line-height:1.25;margin-top:22px}.gap b{font-weight:800}
+.yb{background:#E8FF2A;color:#0B0B0B;font-weight:800;font-size:40px;letter-spacing:.02em;text-transform:uppercase;padding:44px 40px;display:flex;justify-content:space-between;align-items:center}
+.li{display:flex;gap:28px;align-items:baseline;padding:30px 0;border-top:2px solid #2E2E2C;font-size:40px}.li b{font-weight:800}.li .lbl{flex:0 0 60px;color:#9D9C97}
+</style>
+<div class="s" id="s1">
+ <div class="top lbl"><span>Locked In Dept.</span><span class="mute">Free / Kit 01</span></div>
+ <div style="margin-top:auto">
+  <p class="lbl mute" id="s1k" style="margin-bottom:36px">For creatives who quote and hope</p>
+  <h1 class="h" style="font-size:176px"><span class="mask"><span id="h1a">Stop</span></span><span class="mask"><span id="h1b">guessing</span></span><span class="mask"><span id="h1c">your price.</span></span></h1>
+ </div>
+</div>
+<div class="s" id="s2">
+ <div class="top lbl"><span>The calculator</span><span class="mute" id="exn">Client 1 of 3</span></div>
+ <div class="card">
+  <div class="q"><p class="lbl">Who are they?</p><div class="chips" id="who"><span>Small local business</span><span>Growing brand</span><span>Established brand</span></div></div>
+  <div class="q"><p class="lbl">What are they buying?</p><div class="chips" id="brief"><span>Content to post</span><span>Results they can see</span><span>Growth, you own it</span></div></div>
+  <div class="sl"><div class="row"><span>Days a month</span><b id="days">6 days</b></div><div class="bar"><i id="daysb"></i></div></div>
+  <div class="sl"><div class="row"><span>Your day rate</span><b id="rate">£500</b></div><div class="bar"><i id="rateb"></i></div></div>
+  <div class="sl"><div class="row"><span>You charge them now</span><b id="now">£1,500</b></div><div class="bar"><i id="nowb"></i></div></div>
+  <div class="out"><p class="lbl mute">Your price, a month</p><p class="price" id="price">£0</p><p class="gap" id="gap"></p></div>
+ </div>
+</div>
+<div class="s" id="s3">
+ <div class="top lbl"><span>Locked In Dept.</span><span class="mute">Free / Kit 01</span></div>
+ <div style="margin-top:auto">
+  <p class="lbl mute" style="margin-bottom:30px">The Retainer Pricing Kit</p>
+  <h2 class="h" style="font-size:150px;margin-bottom:54px"><span class="mask"><span id="e1">Know your</span></span><span class="mask"><span id="e2">number.</span></span></h2>
+  <div id="list">
+   <div class="li"><span class="lbl">01</span><span><b>The formula.</b> Four questions that set any retainer price.</span></div>
+   <div class="li"><span class="lbl">02</span><span><b>The calculator.</b> Your floor, your price, three options.</span></div>
+   <div class="li" style="border-bottom:2px solid #2E2E2C"><span class="lbl">03</span><span><b>Five days of email.</b> One short lesson a day.</span></div>
+  </div>
+  <div class="yb" id="cta" style="margin-top:54px"><span>Free. Link in bio.</span><span>→</span></div>
+  <p class="lbl mute" style="margin-top:28px" id="url">lockedindept.com/pricing-kit</p>
+ </div>
+</div>
+<div id="grain"></div>
+<script>
+const $=id=>document.getElementById(id), gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const round=n=>n<2000?Math.round(n/50)*50:Math.round(n/100)*100;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=p=>1-Math.pow(1-cl(p),3), lerp=(a,b,p)=>a+(b-a)*p;
+const EX=[{who:0,brief:0,days:4,rate:400,costs:100,now:1200},{who:1,brief:1,days:6,rate:500,costs:150,now:1500},{who:2,brief:1,days:8,rate:600,costs:300,now:5000}];
+const WHO=[1,1.4,2],BR=[1,1.25,1.5]; EX.forEach(e=>{e.price=round((e.days*e.rate+e.costs)*WHO[e.who]*BR[e.brief]);e.gap=Math.max(0,e.price-e.now)});
+const T1=2.6,SEG=2.5,T2=T1+SEG*3+0.3,END=T2+3.6; window.DUR=END;
+function up(el,t,t0){const p=ease((t-t0)/0.6);el.style.transform='translateY('+(1-p)*105+'%)'}
+window.seek=function(t){
+  $('grain').style.transform='translate('+((Math.floor(t*12)*37)%160)+'px,'+((Math.floor(t*12)*61)%160)+'px)';
+  // scene 1
+  $('s1').style.opacity=t<T1-0.3?1:cl(1-(t-(T1-0.3))/0.3);
+  up($('h1a'),t,0.1);up($('h1b'),t,0.22);up($('h1c'),t,0.34);$('s1k').style.opacity=ease((t-0.7)/0.5);
+  // scene 2
+  $('s2').style.opacity=t<T1?0:t<T2-0.3?cl((t-T1)/0.3):cl(1-(t-(T2-0.3))/0.3);
+  const u=cl(t-T1,0,SEG*3-0.001), k=Math.floor(u/SEG), lt=u-k*SEG, e=EX[k], pr=k?EX[k-1]:{who:-1,brief:-1,days:0,rate:200,now:0,price:0,gap:0};
+  const p=ease(lt/0.7);
+  [...$('who').children].forEach((s,j)=>s.classList.toggle('on',j===(lt>0.12?e.who:pr.who)));
+  [...$('brief').children].forEach((s,j)=>s.classList.toggle('on',j===(lt>0.3?e.brief:pr.brief)));
+  const d=lerp(pr.days,e.days,p),r=lerp(pr.rate,e.rate,p),n=lerp(pr.now,e.now,p);
+  $('days').textContent=Math.round(d)+' days';$('daysb').style.width=d/20*100+'%';
+  $('rate').textContent=gbp(Math.round(r/50)*50);$('rateb').style.width=(r-200)/1300*100+'%';
+  $('now').textContent=gbp(Math.round(n/100)*100);$('nowb').style.width=n/15000*100+'%';
+  const pp=ease((lt-0.4)/0.7); $('price').textContent=gbp(pp>=1?e.price:round(lerp(pr.price,e.price,pp)));
+  const g=pp>=1?e.gap:round(lerp(pr.gap,e.gap,pp)); $('gap').innerHTML='<b>'+gbp(g)+' a month</b> left on the table. '+gbp(g*12)+' a year.';
+  $('gap').style.opacity=ease((lt-0.9)/0.4)*1||(k?1:0); if(k&&lt<0.9)$('gap').style.opacity=1;
+  $('exn').textContent='Client '+(k+1)+' of 3';
+  // scene 3
+  $('s3').style.opacity=t<T2?0:cl((t-T2)/0.3);
+  up($('e1'),t,T2+0.1);up($('e2'),t,T2+0.22);
+  [...$('list').children].forEach((li,j)=>{const q=ease((t-(T2+0.6+j*0.18))/0.5);li.style.opacity=q;li.style.transform='translateY('+(1-q)*24+'px)'});
+  const c=ease((t-(T2+1.3))/0.5);$('cta').style.opacity=c;$('cta').style.transform='translateY('+(1-c)*24+'px)';$('url').style.opacity=ease((t-(T2+1.6))/0.5);
+};
+const q=new URLSearchParams(location.search).get('t'); document.fonts.ready.then(()=>{seek(q?+q:0);document.body.dataset.ready=1});
+</script>
