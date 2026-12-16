@@ -20,6 +20,7 @@ head=head.replace('</head>','''<style>
 .mem p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
 .hero.hx{padding-block:clamp(40px,6vw,88px) 0}.hero.hx .lines{font-size:clamp(34px,9.4vw,140px)}
 .hxf{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,16px)}
+.brk{position:relative;overflow:hidden;background:var(--ink);margin:44px 0;aspect-ratio:16/9}.brk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.brk:after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(0,0,0,.55))}.brk .cap{z-index:1;position:absolute;left:16px;bottom:14px;color:var(--paper);opacity:.9;text-shadow:0 1px 10px rgba(0,0,0,.55)}@media (max-width:640px){.brk{aspect-ratio:4/5;margin:36px 0}.brk.w{aspect-ratio:16/10}}
 .hxf .fig{aspect-ratio:4/5}.hxf .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:640px){.hxf .fig{aspect-ratio:3/4}.hxf .cap{left:8px;bottom:8px;font-size:9px}.bar nav a.dk{display:none}.bar nav{gap:20px}}
 @media (max-width:640px){.std{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 12px}.std .dont{grid-column:2}.std .dont::before{content:"We don't: ";font-size:11px;letter-spacing:.04em;text-transform:uppercase}.std.hd{display:none}.mem>div{padding-right:0}}
@@ -69,7 +70,8 @@ body=f'''<body>
 <div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">02</span><span style="flex:1 1 260px;min-width:0"><b style="font-weight:700">Most people never find their real level.</b> <span style="color:var(--mute)">Tired, distracted and playing small.</span></span></div>
 <div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">03</span><span style="flex:1 1 260px;min-width:0"><b style="font-weight:700">Money is the first proof, not the point.</b> <span style="color:var(--mute)">The point is finding out what you are capable of.</span></span></div>
 <div class="row rv" style="align-items:baseline;gap:16px 24px;border-bottom:1px solid var(--ink)"><span class="lbl" style="flex:0 0 40px">04</span><span style="flex:1 1 260px;min-width:0"><b style="font-weight:700">Ninety days of doing what you said you would changes who you are.</b></span></div>
-<p class="lbl rv" style="margin-top:44px;margin-bottom:6px">What we are against</p>
+<figure class="brk rv"><img src="/img/blue-chair.webp" alt="" loading="lazy" decoding="async"><figcaption class="cap lbl">Fig. 04 / Recover</figcaption></figure>
+<p class="lbl rv" style="margin-top:0;margin-bottom:6px">What we are against</p>
 <div class="row shift rv"><span class="lbl" style="flex:0 0 40px">01</span><span class="b4">The starving artist</span><span class="af">Broke and exhausted is not the price of being creative</span></div>
 <div class="row shift rv"><span class="lbl" style="flex:0 0 40px">02</span><span class="b4">Hustle that wrecks you</span><span class="af">Money made while your body runs into the ground does not count</span></div>
 <div class="row shift rv" style="border-bottom:1px solid var(--ink)"><span class="lbl" style="flex:0 0 40px">03</span><span class="b4">Talent without discipline</span><span class="af">Nobody is coming to discover you. Good.</span></div>
@@ -85,6 +87,7 @@ body=f'''<body>
 <div class="main">
 <h2 class="big h2 rv" style="margin-bottom:20px">The standard.</h2>
 <p class="lead rv" style="margin-bottom:36px">Culture is what you do when nobody is checking. This is what members hold themselves to.</p>
+<figure class="brk rv" style="margin-top:0"><img src="/img/josh-pearson-2.webp" alt="Josh Pearson working at a table" loading="lazy" decoding="async" style="object-position:50% 62%"><figcaption class="cap lbl">Fig. 05 / When nobody is checking</figcaption></figure>
 <div class="std hd rv" style="border-top:0;padding-top:0"><span class="lbl n"></span><span class="lbl do" style="font-size:11px;letter-spacing:.04em;font-weight:500">We</span><span class="lbl dont">We don't</span></div>
 <div class="std rv"><span class="lbl n">01</span><span class="do">Do what we said we would</span><span class="dont">Explain why we didn't</span></div>
 <div class="std rv"><span class="lbl n">02</span><span class="do">Train like the work depends on it</span><span class="dont">Treat health as something for later</span></div>
@@ -137,6 +140,7 @@ body=f'''<body>
 <div class="side lbl"><span>06 / Proof</span><span>Case 001 and the founder's own rates</span></div>
 <div class="main">
 <div class="meta lbl rv" style="margin-bottom:20px"><span>Case 001</span><span>Josh Gore / Filmmaker</span></div>
+<figure class="brk w rv" style="margin:0 0 28px"><img src="/img/case-001-poster.webp" alt="Josh Gore, mid-interview" loading="lazy" decoding="async" style="object-position:70% center"><figcaption class="cap lbl">Case 001 / Josh Gore</figcaption></figure>
 <div class="rv" style="display:flex;flex-wrap:wrap;gap:24px 32px;margin-bottom:20px">
 <div style="flex:1 1 140px"><p class="big" style="font-size:clamp(28px,3vw,44px);letter-spacing:-.04em">£5K<br>→ £40K</p><p class="lbl" style="margin-top:8px">A month, now running a team</p></div>
 <div style="flex:1 1 140px"><p class="big" style="font-size:clamp(28px,3vw,44px);letter-spacing:-.04em">£500<br>→ £5K</p><p class="lbl" style="margin-top:8px">Shoots to monthly retainers</p></div>
