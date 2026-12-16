@@ -1,9 +1,8 @@
 import re
 R='/home/claude/lockedindept-repo/'
-s=open(R+'index.html',encoding='utf-8').read()
+s=open(R+'home-previous/index.html',encoding='utf-8').read().replace('\n<meta name="robots" content="noindex,nofollow">','')  # head, footer and scripts come from the saved previous homepage
 ARR='<svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg>'
 head=s[:s.index('<body>')]
-head=head.replace('<link rel="canonical" href="https://lockedindept.com/">','<link rel="canonical" href="https://lockedindept.com/">\n<meta name="robots" content="noindex,nofollow">')
 DESC='Locked In Dept. Creatives are the new athletes. Ninety days on your business, body and being. Locked in, not locked away.'
 head=re.sub(r'(<meta name="description" content=")[^"]*','\\1'+DESC,head); head=re.sub(r'(<meta property="og:description" content=")[^"]*','\\1'+DESC,head)
 head=head.replace('</head>','''<style>
@@ -186,6 +185,5 @@ body=f'''<body>
 </section>
 '''
 import os
-os.makedirs(R+'home-next',exist_ok=True)
-open(R+'home-next/index.html','w',encoding='utf-8').write(head+body+tail)
+open(R+'index.html','w',encoding='utf-8').write(head+body+tail)
 print('written',len(head+body+tail))

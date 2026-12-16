@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Locked In Dept. Locked in, not locked away. Charge like the expert, build the business around your genius, and keep your health and your people while you do it.">
+<meta name="description" content="Locked In Dept. Creatives are the new athletes. Ninety days on your business, body and being. Locked in, not locked away.">
 <link rel="canonical" href="https://lockedindept.com/">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=3">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Locked In Dept.">
 <meta property="og:title" content="Locked In Dept.">
-<meta property="og:description" content="Locked In Dept. Locked in, not locked away. Charge like the expert, build the business around your genius, and keep your health and your people while you do it.">
+<meta property="og:description" content="Locked In Dept. Creatives are the new athletes. Ninety days on your business, body and being. Locked in, not locked away.">
 <meta property="og:url" content="https://lockedindept.com/">
 <meta property="og:image" content="https://lockedindept.com/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -122,6 +122,25 @@ nav{display:flex;flex-wrap:wrap;gap:24px}nav a{text-decoration:none;min-height:4
 @media (max-width:640px){.cellR{border-right:0;border-bottom:1px solid var(--ink)}.hero .mid{flex-direction:column;align-items:stretch;gap:24px}.hero .mid>*{flex:0 0 auto}.hero .mid .fig{width:min(100%,340px)}.hero .mid p{flex:0 0 auto;max-width:none;text-align:left!important;margin:0!important}}
 img{max-width:100%}
 </style>
+<style>
+/* Brand homepage additions */
+.std{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:baseline;padding:18px 0;border-top:1px solid var(--ink)}
+.std .n{flex:0 0 40px}.std .do{flex:1 1 280px;min-width:0;font-size:clamp(19px,1.9vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.std .dont{flex:1 1 280px;min-width:0;color:var(--mute);font-size:16px}
+.vis{position:relative;overflow:hidden;background:var(--ink);color:var(--paper)}
+.vis canvas{position:absolute;inset:0;width:100%;height:100%}
+.vis .in2{position:relative;z-index:1;padding-block:clamp(72px,11vw,160px)}
+.appimg{display:block;width:100%;height:auto}
+.mem{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink)}
+.mem>div{flex:1 1 240px;min-width:0;padding:24px 24px 28px 0;border-bottom:1px solid var(--ink)}
+.mem h3{font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;line-height:1;margin:0 0 10px}
+.mem p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.hero.hx{padding-block:clamp(40px,6vw,88px) 0}.hero.hx .lines{font-size:clamp(34px,9.4vw,140px)}
+.hxf{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,16px)}
+.hxf .fig{aspect-ratio:4/5}.hxf .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:640px){.hxf .fig{aspect-ratio:3/4}.hxf .cap{left:8px;bottom:8px;font-size:9px}.bar nav a.dk{display:none}.bar nav{gap:20px}}
+@media (max-width:640px){.std{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 12px}.std .dont{grid-column:2}.std .dont::before{content:"We don't: ";font-size:11px;letter-spacing:.04em;text-transform:uppercase}.std.hd{display:none}.mem>div{padding-right:0}}
+</style>
 </head>
 <body>
 
@@ -133,118 +152,145 @@ img{max-width:100%}
 <span>Independent culture / 001</span>
 <span>Est. 2026</span>
 <span>Global</span>
-<nav aria-label="Main"><a href="/pricing-kit">Free kit</a><a href="/score">Core Four</a><a href="/90-days">The 90 days</a><a href="/90-days#join">Join</a></nav>
+<nav aria-label="Main"><a class="dk" href="#belief">The belief</a><a class="dk" href="#standard">The standard</a><a href="/pricing-kit">Free kit</a><a href="/90-days">The 90 days</a></nav>
 </div>
 </header>
 
-<section class="hero gut" id="top" data-particles-stage>
-<h1 class="big"><span class="mask"><span class="up" style="animation-delay:.05s">Locked In</span></span><span class="mask"><span class="up" style="animation-delay:.15s">Dept.© Est.26</span></span></h1>
-<div class="mid" style="justify-content:center;position:relative;z-index:1">
-<div class="fig o in" data-particles="4" data-particles-origin="50%,32%" style="animation-delay:.5s"><img src="/img/red-exit.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%" fetchpriority="high" decoding="async"></div>
+<section class="hero hx gut" id="top" data-particles-stage>
+<p class="lbl in" style="animation-delay:.05s;margin-bottom:22px">Locked In Dept.© / Est. 2026</p>
+<h1 class="big lines" style="margin-top:0"><span class="mask"><span class="up" style="animation-delay:.15s">Locked in.</span></span><span class="mask"><span class="up" style="animation-delay:.25s">Not locked away.</span></span></h1>
+<p class="lead in" style="animation-delay:.5s;margin:26px auto 0;text-align:center;max-width:40ch;font-size:clamp(17px,1.6vw,21px)">Creatives are the new athletes. This is where they train: business, body and being, ninety days at a time.</p>
+<p class="in" style="animation-delay:.65s;margin-top:30px"><a class="btn" href="/90-days" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow)">See the 90 days <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></p>
+<p class="lbl in" style="animation-delay:.8s;margin-top:18px">Founding cohort 001 / Starts 1 January</p>
+<div class="hxf in" style="animation-delay:.9s">
+<div class="fig o"><img src="/img/orange-motion.webp" alt="" fetchpriority="high" decoding="async"><span class="cap lbl">Fig. 01 / Move</span></div>
+<div class="fig"><img src="/img/red-exit.webp" alt="" decoding="async"><span class="cap lbl">Fig. 02 / Focus</span></div>
+<div class="fig r"><img src="/img/red-blur.webp" alt="" decoding="async"><span class="cap lbl">Fig. 03 / Become</span></div>
 </div>
-<p class="big lines"><span class="mask"><span class="up" style="animation-delay:.9s">Locked in.</span></span><span class="mask"><span class="up" style="animation-delay:1s">Not locked away.</span></span></p>
-<p class="lead in" style="animation-delay:1.2s;margin:28px auto 0;text-align:center;max-width:46ch;font-size:clamp(17px,1.6vw,21px)">Charge like the expert, build the business around your genius, and keep your health and your people while you do it.</p>
-<p class="in" style="animation-delay:1.4s;margin-top:40px"><a class="btn" href="/90-days" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow)">Join the founding cohort <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></p>
-<p class="lbl in" style="animation-delay:1.6s;margin-top:20px">Founding cohort / £697 / Starts 1 January</p>
 </section>
 
 <div class="door gut lbl">
-<span>Now enrolling / Founding cohort / £697</span>
+<span>Now enrolling / Founding cohort 001</span>
 <span>Doors close 31 December</span>
 <a class="arrow" href="/pricing-kit">Not ready? Get the free pricing kit <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 <a class="arrow" href="/90-days">Get locked in <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 </div>
 
-<section class="rule split" aria-label="Who's behind it">
-<div class="cell cellR" style="flex:1 1 520px;gap:32px">
-<div class="meta lbl"><span>01 / Who's behind it</span><span>Josh Pearson, founder</span></div>
-<p class="quote rv" style="font-size:clamp(22px,2.4vw,34px);line-height:1.2">There are only so many late nights. If you're solo and cheap, you hit the wall before you hit the money. The way out is fewer hours per project, more money for each, and the energy and belief to back yourself. Locked in, without losing your health or the people you love. That's what the Dept. builds.</p>
-<div class="rl" style="height:1px;background:var(--ink)"></div>
-<div class="meta lbl"><span>Case 001</span><span>Josh Gore / Filmmaker</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:24px 32px">
-<div style="flex:1 1 140px"><p class="big rv" style="font-size:clamp(28px,3vw,44px);letter-spacing:-.04em">£5K<br>→ £40K</p><p class="lbl" style="margin-top:8px">A month, now running a team</p></div>
-<div style="flex:1 1 140px"><p class="big rv" style="font-size:clamp(28px,3vw,44px);letter-spacing:-.04em">£500<br>→ £5K</p><p class="lbl" style="margin-top:8px">Shoots to monthly retainers</p></div>
-<div style="flex:1 1 140px"><p class="big rv" style="font-size:clamp(28px,3vw,44px);letter-spacing:-.04em">100</p><p class="lbl" style="margin-top:8px">Ideal clients in one room</p></div>
+<section class="rule sec gut" id="belief" aria-label="The belief">
+<div class="side lbl"><span>01 / The belief</span><span>What we stand for</span></div>
+<div class="main">
+<h2 class="big h2 rv" style="margin-bottom:20px">Creatives are the new athletes.</h2>
+<p class="lead rv" style="margin-bottom:40px">The best ones train, eat, rest and focus like their work depends on it. Because it does. Your body, your focus and your nerve decide what you can make and what you can charge.</p>
+<div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">01</span><span style="flex:1 1 260px;min-width:0"><b style="font-weight:700">Creative work is a performance discipline.</b> <span style="color:var(--mute)">Treat it like one.</span></span></div>
+<div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">02</span><span style="flex:1 1 260px;min-width:0"><b style="font-weight:700">Most people never find their real level.</b> <span style="color:var(--mute)">Tired, distracted and playing small.</span></span></div>
+<div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">03</span><span style="flex:1 1 260px;min-width:0"><b style="font-weight:700">Money is the first proof, not the point.</b> <span style="color:var(--mute)">The point is finding out what you are capable of.</span></span></div>
+<div class="row rv" style="align-items:baseline;gap:16px 24px;border-bottom:1px solid var(--ink)"><span class="lbl" style="flex:0 0 40px">04</span><span style="flex:1 1 260px;min-width:0"><b style="font-weight:700">Ninety days of doing what you said you would changes who you are.</b></span></div>
+<p class="lbl rv" style="margin-top:44px;margin-bottom:6px">What we are against</p>
+<div class="row shift rv"><span class="lbl" style="flex:0 0 40px">01</span><span class="b4">The starving artist</span><span class="af">Broke and exhausted is not the price of being creative</span></div>
+<div class="row shift rv"><span class="lbl" style="flex:0 0 40px">02</span><span class="b4">Hustle that wrecks you</span><span class="af">Money made while your body runs into the ground does not count</span></div>
+<div class="row shift rv" style="border-bottom:1px solid var(--ink)"><span class="lbl" style="flex:0 0 40px">03</span><span class="b4">Talent without discipline</span><span class="af">Nobody is coming to discover you. Good.</span></div>
 </div>
-<a class="link rv" href="/90-days#case" style="text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;gap:8px">Read Case 001 <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
-</div>
-<div class="fig wp" style="flex:1 1 420px;min-height:520px;background:var(--ink)"><img src="/img/josh-pearson.webp" alt="Josh Pearson, founder of Locked In Dept." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%" loading="lazy" decoding="async"><span class="cap lbl" style="top:14px;bottom:auto">Josh Pearson / Founder</span></div>
 </section>
 
 <section class="band" aria-hidden="true">
 <p class="crop rs">Dept.</p>
 </section>
 
-<section class="rule sec gut" id="ladder" aria-label="The ladder">
-<div class="side lbl"><span>02 / The ladder</span><span>My own rates, same service</span></div>
+<section class="rule sec gut" id="standard" aria-label="The standard">
+<div class="side lbl"><span>02 / The standard</span><span>How we operate</span></div>
 <div class="main">
-<h2 class="big h2 rv" style="margin-bottom:20px">I've sold the same service three times.</h2>
-<p class="lead rv" style="margin-bottom:40px">What moved was who it was for, how far it reached and what they trusted the work to deliver.</p>
+<h2 class="big h2 rv" style="margin-bottom:20px">The standard.</h2>
+<p class="lead rv" style="margin-bottom:36px">Culture is what you do when nobody is checking. This is what members hold themselves to.</p>
+<div class="std hd rv" style="border-top:0;padding-top:0"><span class="lbl n"></span><span class="lbl do" style="font-size:11px;letter-spacing:.04em;font-weight:500">We</span><span class="lbl dont">We don't</span></div>
+<div class="std rv"><span class="lbl n">01</span><span class="do">Do what we said we would</span><span class="dont">Explain why we didn't</span></div>
+<div class="std rv"><span class="lbl n">02</span><span class="do">Train like the work depends on it</span><span class="dont">Treat health as something for later</span></div>
+<div class="std rv"><span class="lbl n">03</span><span class="do">Say the price and stop talking</span><span class="dont">Discount out of fear</span></div>
+<div class="std rv"><span class="lbl n">04</span><span class="do">Share wins and respect each other's</span><span class="dont">Compare, or perform for the room</span></div>
+<div class="std rv"><span class="lbl n">05</span><span class="do">Come back after a bad week</span><span class="dont">Disappear</span></div>
+<div class="std rv"><span class="lbl n">06</span><span class="do">Put family and health in the plan first</span><span class="dont">Lock ourselves away to succeed</span></div>
+<div class="std rv" style="border-bottom:1px solid var(--ink)"><span class="lbl n">07</span><span class="do">Judge ourselves on effort and action</span><span class="dont">Wait for the outcome to feel good</span></div>
+</div>
+</section>
+
+<section class="rule dark" id="ritual" aria-label="The ritual">
+<div class="strip gut meta lbl"><span>03 / The ritual</span><span>Four habits and a close. Every day.</span></div>
+<div class="split">
+<div class="core cellR"><span class="lbl">Habit</span><p class="ghost">01</p><div><h3>Feed the mind</h3><p style="font-size:15px;line-height:1.5">Ten minutes of something that makes you sharper, before the feed gets you.</p></div></div>
+<div class="core cellR"><span class="lbl">Habit</span><p class="ghost">02</p><div><h3>Calm the body</h3><p style="font-size:15px;line-height:1.5">Breath, a walk, stillness. Calm is a skill. Train it like one.</p></div></div>
+<div class="core cellR"><span class="lbl">Habit</span><p class="ghost">03</p><div><h3>Move the body</h3><p style="font-size:15px;line-height:1.5">Three, five or seven days a week. You choose the level and keep it.</p></div></div>
+<div class="core"><span class="lbl">Habit</span><p class="ghost">04</p><div><h3>Fuel the body</h3><p style="font-size:15px;line-height:1.5">Protein at every meal, mostly real food. You can't show up powerfully on empty.</p></div></div>
+</div>
+<picture><source media="(max-width:720px)" srcset="/img/app-duo.jpg"><img class="appimg" src="/img/app-trio.jpg" alt="The Locked In Dept. app: a training session being logged, today's next action and ritual, and a 90 day progress grid" loading="lazy" decoding="async" width="2000" height="1180"></picture>
+<div class="gut" style="display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;padding-block:40px 56px">
+<p class="big rv" style="flex:1 1 420px;min-width:0;font-size:clamp(30px,4vw,60px);line-height:.92;letter-spacing:-.045em;color:var(--paper)">Sixty seconds a day.<br>One next action.</p>
+<p class="rv" style="flex:1 1 320px;min-width:0;max-width:460px;font-size:17px;line-height:1.5;margin:0">Plan the week on Sunday. Each day the app puts one thing in front of you, you tick the ritual, and you close the day in three lines. On the days nothing else goes to plan, this still happens.</p>
+</div>
+</section>
+
+<section class="rule sec gut" id="dept" aria-label="The Dept.">
+<div class="side lbl"><span>04 / The Dept.</span><span>Who you do it with</span></div>
+<div class="main">
+<h2 class="big h2 rv" style="margin-bottom:20px">A department.<br>Not a course.</h2>
+<p class="lead rv" style="margin-bottom:36px">You get a number, a room, and people doing the same ninety days beside you.</p>
+<div class="mem rv">
+<div><span class="lbl">No. 001</span><h3 style="margin-top:14px">A number</h3><p>Every member has one, in the order they joined. Founding members keep theirs.</p></div>
+<div><span class="lbl">The room</span><h3 style="margin-top:14px">Shared wins</h3><p>Wins posted, respect given, one tap. You see who closed the day and what the cohort collected.</p></div>
+<div><span class="lbl">One total</span><h3 style="margin-top:14px">A shared goal</h3><p>Each member sets their own 90 day number in private. The room chases the sum.</p></div>
+<div style="padding-right:0"><span class="lbl">Live</span><h3 style="margin-top:14px">Thirteen Tuesdays</h3><p>One call a week with Josh. Ask a question in the room and the most wanted get answered first.</p></div>
+</div>
+</div>
+</section>
+
+<section class="rule vis" id="vision" aria-label="The vision">
+<canvas class="phys" data-phys="pull" aria-hidden="true"></canvas>
+<div class="gut in2">
+<p class="lbl" style="margin-bottom:28px;color:var(--paper)">05 / The vision</p>
+<p class="big rv" style="font-size:clamp(34px,5.6vw,92px);line-height:.92;letter-spacing:-.05em;max-width:16ch;color:var(--paper)">A world where creative people are the fittest, most focused and best paid people in the room.</p>
+</div>
+</section>
+
+<section class="rule sec gut" id="proof" aria-label="Proof">
+<div class="side lbl"><span>06 / Proof</span><span>Case 001 and the founder's own rates</span></div>
+<div class="main">
+<div class="meta lbl rv" style="margin-bottom:20px"><span>Case 001</span><span>Josh Gore / Filmmaker</span></div>
+<div class="rv" style="display:flex;flex-wrap:wrap;gap:24px 32px;margin-bottom:20px">
+<div style="flex:1 1 140px"><p class="big" style="font-size:clamp(28px,3vw,44px);letter-spacing:-.04em">£5K<br>→ £40K</p><p class="lbl" style="margin-top:8px">A month, now running a team</p></div>
+<div style="flex:1 1 140px"><p class="big" style="font-size:clamp(28px,3vw,44px);letter-spacing:-.04em">£500<br>→ £5K</p><p class="lbl" style="margin-top:8px">Shoots to monthly retainers</p></div>
+<div style="flex:1 1 140px"><p class="big" style="font-size:clamp(28px,3vw,44px);letter-spacing:-.04em">100</p><p class="lbl" style="margin-top:8px">Ideal clients in one room</p></div>
+</div>
+<a class="link rv" href="/90-days#case" style="text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;gap:8px;margin-bottom:36px">Read Case 001 <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+<div class="meta lbl rv" style="margin-bottom:6px"><span>The founder's rates</span><span>Same service, sold three times</span></div>
 <div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">01</span><span style="flex:1 1 220px;min-width:0"><b style="font-weight:700">A local business.</b> <span style="color:var(--mute)">One town. Content for the feed.</span></span><span class="big" style="flex:0 0 auto;font-size:clamp(26px,3vw,40px);letter-spacing:-.04em">£1K <span class="lbl" style="letter-spacing:.04em">/ month</span></span></div>
 <div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">02</span><span style="flex:1 1 220px;min-width:0"><b style="font-weight:700">A national brand.</b> <span style="color:var(--mute)">One country. Content that had to convert.</span></span><span class="big" style="flex:0 0 auto;font-size:clamp(26px,3vw,40px);letter-spacing:-.04em">£10K <span class="lbl" style="letter-spacing:.04em">/ month</span></span></div>
-<div class="row rv" style="align-items:baseline;gap:16px 24px"><span class="lbl" style="flex:0 0 40px">03</span><span style="flex:1 1 220px;min-width:0"><b style="font-weight:700">A global online expert.</b> <span style="color:var(--mute)">Worldwide. A growth partner, not a supplier.</span></span><span class="big" style="flex:0 0 auto;font-size:clamp(26px,3vw,40px);letter-spacing:-.04em">£15K+ <span class="lbl" style="letter-spacing:.04em">/ month</span></span></div>
-<p class="lbl rv" style="margin-top:28px">Plus a run of growth partnerships at £5K to £10K a month. Same cameras, same craft. The Dept. teaches the move from row one to row three.</p>
+<div class="row rv" style="align-items:baseline;gap:16px 24px;border-bottom:1px solid var(--ink)"><span class="lbl" style="flex:0 0 40px">03</span><span style="flex:1 1 220px;min-width:0"><b style="font-weight:700">A global online expert.</b> <span style="color:var(--mute)">Worldwide. A growth partner, not a supplier.</span></span><span class="big" style="flex:0 0 auto;font-size:clamp(26px,3vw,40px);letter-spacing:-.04em">£15K+ <span class="lbl" style="letter-spacing:.04em">/ month</span></span></div>
 </div>
 </section>
 
-<section class="rule sec gut" id="shift" aria-label="The shift">
-<div class="side lbl"><span>03 / The shift</span><span>Before / After</span></div>
-<div class="main">
-<h2 class="big h2 rv" style="margin-bottom:48px">Same talent.<br>Different business.</h2>
-<div class="row shift rv"><span class="lbl" style="flex:0 0 40px">01</span><span class="b4">Quoting what you think they'll pay</span><span class="af">Pricing what the work is worth</span></div>
-<div class="row shift rv"><span class="lbl" style="flex:0 0 40px">02</span><span class="b4">Posting the work, hiding yourself</span><span class="af">Known for your point of view</span></div>
-<div class="row shift rv"><span class="lbl" style="flex:0 0 40px">03</span><span class="b4">Saying yes to whoever asks</span><span class="af">Choosing who you work with</span></div>
-<div class="row shift rv"><span class="lbl" style="flex:0 0 40px">04</span><span class="b4">Trading every hour for the money</span><span class="af">Fewer hours per project, more for each one</span></div>
-<div class="row shift rv"><span class="lbl" style="flex:0 0 40px">05</span><span class="b4">Admin at midnight</span><span class="af">Agents on it while you sleep</span></div>
-<div class="row shift rv" style="border-bottom:1px solid var(--ink)"><span class="lbl" style="flex:0 0 40px">06</span><span class="b4">Running on empty, a ghost at home</span><span class="af">Training, rested, and there for your people</span></div>
+<section class="rule split" aria-label="Who's behind it">
+<div class="cell cellR" style="flex:1 1 520px;gap:32px;justify-content:space-between">
+<div class="meta lbl"><span>07 / Who's behind it</span><span>Josh Pearson, founder</span></div>
+<p class="quote rv" style="font-size:clamp(22px,2.4vw,34px);line-height:1.2">This was never only about helping creatives make more money. It is about unlocking levels in life you didn't think were possible. Expansion, growth, and challenging what's possible. I hold myself to the same standard I ask of members, and I built the Dept. for people who want to find out how far that goes.</p>
+<p class="lbl">Filmmaker and brand strategist. A decade in creative production. Former personal trainer.</p>
 </div>
+<div class="fig wp" style="flex:1 1 420px;min-height:520px;background:var(--ink)"><img src="/img/josh-pearson.webp" alt="Josh Pearson, founder of Locked In Dept." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%" loading="lazy" decoding="async"><span class="cap lbl" style="top:14px;bottom:auto">Josh Pearson / Founder</span></div>
 </section>
 
-<section class="rule dark" id="method" aria-label="The idea">
-<div class="strip gut meta lbl"><span>04 / The idea</span><span>Expand your capacity. Everything follows.</span></div>
-<div class="split">
-<div class="core cellR"><span class="lbl">Pillar</span><p class="ghost">01</p><div><h3>Money</h3><p style="font-size:15px;line-height:1.5">Direction and numbers. What you need to earn for the life you want, what you charge, and the cash coming in this month.</p></div></div>
-<div class="core cellR"><span class="lbl">Pillar</span><p class="ghost">02</p><div><h3>Expertise</h3><p style="font-size:15px;line-height:1.5">Who you serve, the message, the offer, the brand. Lead your corner of the industry so clients come to you.</p></div></div>
-<div class="core cellR"><span class="lbl">Pillar</span><p class="ghost">03</p><div><h3>Capacity</h3><p style="font-size:15px;line-height:1.5">Body and being. Feed the mind, calm the body, move it, fuel it. You can't show up powerfully burnt out.</p></div></div>
-<div class="core"><span class="lbl">Leverage</span><p class="ghost">04</p><div><h3>Agents</h3><p style="font-size:15px;line-height:1.5">AI agents for the inbox, offers, outreach and even your training plan, so growth stops costing you hours.</p></div></div>
-</div>
-</section>
-
-<section class="rule split" aria-label="Before">
-<div class="fig b wp" style="flex:999 1 640px;min-height:480px"><img src="/img/blue-chair.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%" loading="lazy" decoding="async"><span class="cap lbl">Fig. 02 / Before</span></div>
-<div class="cell" style="flex:1 1 280px;border-left:1px solid var(--ink);justify-content:space-between;gap:40px;padding-top:32px;padding-bottom:32px">
-<span class="lbl">Fig. 02 / Before</span>
-<p class="big rv" style="font-size:clamp(30px,3vw,44px);line-height:.95;letter-spacing:-.04em">Out of hours.<br>Not out of talent.</p>
-<span class="lbl">Admin at midnight is not a strategy</span>
-</div>
-</section>
-
-<section class="rule sec gut" id="agents" aria-label="Agent library">
-<div class="side lbl"><span>05 / Agent library</span><span>Install into your own Claude setup</span></div>
-<div class="main">
-<h2 class="big h2 rv" style="margin-bottom:20px">Charge more.<br>Let the agents<br>carry the rest.</h2>
-
-<div class="row rv" style="border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)"><span style="flex:1 1 260px;font-size:20px;font-weight:700">Offer creator, brand kit, inbox agent.</span><span style="flex:1 1 260px;font-size:15px;line-height:1.45">Ready today and installed into your own Claude in one line. Edit, content, proposals, outreach and onboarding land before January.</span><a class="link" href="/90-days#agents" style="flex:0 0 auto;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;gap:8px">See the library <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></div>
-</div>
-</section>
-
-<section class="rule" id="enrol" aria-label="Now enrolling">
-<div class="strip gut meta lbl"><span>06 / Now enrolling</span><span>Founding cohort / Starts 1 January</span></div>
+<section class="rule" id="enrol" aria-label="Ways in">
+<div class="strip gut meta lbl"><span>08 / The way in</span><span>Founding cohort 001 / Starts 1 January</span></div>
 <div class="split">
 <div class="cell cellR" style="flex:1 1 520px;justify-content:space-between;gap:64px;padding-bottom:48px">
 <h2 class="big rv" style="font-size:clamp(40px,6.4vw,100px);line-height:.88;letter-spacing:-.05em">Get locked in<br>for 90 days.</h2>
 <p class="lbl">£697 or 3 × £247 / Price goes up to £1,497 after 31 December</p>
 </div>
 <div class="cell" style="flex:1 1 420px;justify-content:space-between;gap:40px;padding-bottom:48px">
-<p class="lead rv">Ninety days on money, expertise and capacity, with a daily ritual to get you back to full power. Join today and the 14-day cash sprint opens straight away, so you can bring money in before the programme starts on 1 January. Weekly group calls, the app, the agents, and a guarantee: make back the £697, or your next cohort is free.</p>
-<a class="btn" href="/90-days" style="justify-content:space-between;min-height:60px;padding:0 24px">Get locked in <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+<p class="lead rv">The 90 Days is how you join. Money, expertise and capacity, the daily ritual, thirteen live Tuesdays, the app, and AI agents that carry the admin. The 14-day cash sprint opens the day you join. Make back the £697 in 90 days, or your next cohort is free.</p>
+<a class="btn" href="/90-days" style="justify-content:space-between;min-height:60px;padding:0 24px">See the 90 days <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 </div>
 </div>
 </section>
 
-
 <section class="rule" aria-label="Free pricing kit" style="background:var(--ink);color:var(--paper)">
-<div class="gut lbl" style="display:flex;justify-content:space-between;gap:16px;padding-block:20px;border-bottom:1px solid #333"><span>Free / Kit 01</span><span>The Retainer Pricing Kit</span></div>
+<div class="gut lbl" style="display:flex;justify-content:space-between;gap:16px;padding-block:20px;border-bottom:1px solid #333"><span>Not ready / Start free</span><span>The Retainer Pricing Kit</span></div>
 <div class="gut" style="display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-end;padding-block:56px">
 <h2 class="big" style="flex:1 1 520px;min-width:0;margin:0;font-size:clamp(40px,6vw,96px);line-height:.88;letter-spacing:-.05em;color:var(--paper)">Same camera.<br>Same skill.<br>£1k or £10k.</h2>
 <div style="flex:1 1 320px;min-width:0;max-width:460px;display:flex;flex-direction:column;gap:24px">

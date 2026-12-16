@@ -95,6 +95,11 @@
       "source": "/portal/assistant",
       "destination": "/app",
       "permanent": false
+    },
+    {
+      "source": "/home-next",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
