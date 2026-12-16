@@ -1,0 +1,40 @@
+/* ---- Core Four score: day one and day ninety. Same 21 statements as lockedindept.com/score. ---- */
+var C4=[
+ ['health','Health','Body, energy, sleep',['I train at least three times a week.','I sleep seven or more hours most nights.','I wake up with energy for the work that matters.','I eat to fuel myself, not just whatever is quick.','My body feels like an asset, not something I\'m neglecting.'],'Three training sessions in the diary before Sunday, each one booked like a client call.'],
+ ['self','Self','Belief, clarity, identity',['I can say clearly who I help and why they should pay me more.','I state my price on a call without flinching.','I have a written vision for where I\'ll be in 12 months.','I show up online as the expert instead of hiding behind the work.','I protect daily habits that keep my head clear.'],'Write the one sentence that says who you help and what it costs, then say it out loud to one real person.'],
+ ['wealth','Wealth','Income, clients, freedom',['My income this year is noticeably higher than last year\'s.','I know what I need to earn each month for the life I want, and I\'m hitting it.','Most of my income comes from monthly or repeat clients.','I know my numbers: what comes in, what goes out, what I keep.','I could take two weeks off without the business falling over.','I turn down work that isn\'t worth my time.'],'Take your last three quotes, add 40%, and send the next one at that number.'],
+ ['relationships','Relationships','Family, friends, circle',['The people closest to me get my best, not what\'s left over.','When I\'m with family or friends I\'m actually there, not thinking about clients.','I\'m surrounded by people who push me to think bigger.','I have someone I can be fully honest with about the business.','My work supports the life I want with the people I love.'],'One evening with the phone in another room, and one honest conversation about where the business is.']
+];
+var C4Q=[]; C4.forEach(function(a,ai){a[3].forEach(function(q){C4Q.push([ai,q])})});
+var C4OPEN=85, c4i=0, c4d=null, c4slot='d1';
+function c4calc(ans){var o={}; C4.forEach(function(a,ai){var n=0,sum=0; C4Q.forEach(function(q,k){if(q[0]===ai){n++;sum+=ans[k]||0}}); o[a[0]]=Math.round(((sum-n)/(4*n))*100)/10}); return o}
+function c4low(s){var ord=['self','health','wealth','relationships'],best=null; ord.forEach(function(k){if(best===null||s[k]<s[best]) best=k}); return best}
+function c4area(k){for(var i=0;i<C4.length;i++) if(C4[i][0]===k) return C4[i]}
+function c4next(){var c=S.c4||{}; if(!c.d1) return 'd1'; if(!c.d90&&dayNo()>=C4OPEN) return 'd90'; return null}
+function c4card(){var c=S.c4||{},nx=c4next();
+  if(!c.d1) return '<section style="margin-top:20px"><h2 class="h h2">Core Four</h2><p class="note">Score health, self, wealth and relationships now, and again on day ninety. Two minutes.</p><button class="bt y" data-c4start style="margin-top:12px"><span>Score my Core Four</span><span aria-hidden="true">→</span></button></section>';
+  var s=c.d1.s,e=c.d90&&c.d90.s;
+  return '<section style="margin-top:20px"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Core Four</h2><button class="p m" data-go="c4" style="min-height:36px;text-decoration:underline;text-underline-offset:4px">Open</button></div>'+C4.map(function(a){var v=e?e[a[0]]:s[a[0]];return '<div style="padding:11px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+a[1]+'</span><b style="font-weight:800">'+(e?s[a[0]]+' → '+v:v+' / 10')+'</b></div><div class="thin"><i style="width:'+v*10+'%"></i></div></div>'}).join('')+(nx==='d90'?'<button class="bt y" data-c4start style="margin-top:12px"><span>Take the day ninety score</span><span aria-hidden="true">→</span></button>':'')+'</section>'}
+V.c4=function(){var c=S.c4||{},nx=c4next(),top='<div class="top p m"><button data-go="progress" class="p m bk" style="padding:12px 0">← Progress</button><span>Core Four</span></div>';
+  if(!c.d1) return top+'<h1 class="h h1">Where<br>are you<br>now?</h1><p style="margin:16px 0 0;font-size:18px;line-height:1.45">Twenty one honest statements across health, self, wealth and relationships. You score each one 1 to 5. It takes about two minutes.</p><p class="note">You score again on day ninety. The gap between the two is the proof.</p><button class="bt y" data-c4start style="margin-top:18px"><span>Start</span><span aria-hidden="true">→</span></button>';
+  var s=c.d1.s,e=c.d90&&c.d90.s,low=c4low(e||s),la=c4area(low),tot=function(x){return Math.round((x.health+x.self+x.wealth+x.relationships)/4*10)/10};
+  var out=top+'<h1 class="h h1">'+(e?tot(s)+'<br>→ '+tot(e)+'.':tot(s)+'<br>out of 10.')+'</h1><p class="p m" style="margin-top:10px">'+(e?'Day one to day ninety':'Day one score / '+esc(c.d1.k))+'</p><div style="margin-top:18px">';
+  C4.forEach(function(a){var v=s[a[0]],w=e?e[a[0]]:null,d=e?Math.round((w-v)*10)/10:0;
+    out+='<div style="padding:14px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span><b style="font-weight:800;font-size:17px">'+a[1]+'</b><span class="p m" style="display:block;margin-top:4px">'+a[2]+'</span></span><b style="font-weight:800;font-size:22px;letter-spacing:-.03em;white-space:nowrap">'+(e?v+' → '+w:v)+'</b></div><div class="thin" style="margin-top:10px"><i style="width:'+(e?w:v)*10+'%"></i></div>'+(e?'<p class="p m" style="margin-top:8px">'+(d>0?'Up '+d:d<0?'Down '+(-d):'Level')+'</p>':'')+'</div>'});
+  out+='</div><div class="pc" style="flex:0 0 auto;margin-top:18px"><div class="p">'+(e?'Lowest now':'Your biggest gap')+' / '+la[1]+'</div><p style="margin:0;font-size:17px;line-height:1.4"><b style="font-weight:800">This week:</b> '+la[4]+'</p></div>';
+  if(nx==='d90') out+='<button class="bt y" data-c4start style="margin-top:14px"><span>Take the day ninety score</span><span aria-hidden="true">→</span></button>';
+  else if(!e) out+='<p class="note" style="margin-top:14px">The day ninety score opens on day '+C4OPEN+'. Day one stays as it is so the comparison is honest.</p>';
+  return out};
+V.c4q=function(){var q=C4Q[c4i],a=C4[q[0]],sel=c4d[c4i]||0,n=C4Q.length;
+  return '<div class="top p m"><span>Core Four / '+(c4slot==='d90'?'Day ninety':'Day one')+'</span><span>'+(c4i+1)+' of '+n+'</span></div><div class="dots" style="grid-template-columns:repeat('+n+',1fr);gap:3px">'+C4Q.map(function(x,k){return '<i'+(k<=c4i?' class="on"':'')+'></i>'}).join('')+'</div>'+
+   '<div class="pc"><div class="p">'+a[1]+' / '+a[2]+'</div><h1 class="h q">'+esc(q[1])+'</h1><p style="margin:0;font-size:15px;line-height:1.4;color:#4A4A46">1 is not true at all. 5 is completely true.</p><p class="err" id="c4err"></p><div class="chips" style="display:grid;grid-template-columns:repeat(5,1fr)">'+[1,2,3,4,5].map(function(v){return '<button class="chip" data-c4a="'+v+'" aria-pressed="'+(sel===v)+'" style="padding:0">'+v+'</button>'}).join('')+'</div></div>'+
+   '<div style="display:flex;gap:8px;margin-top:14px"><button class="bt o" data-c4b style="flex:0 0 96px;justify-content:center">'+(c4i?'Back':'Close')+'</button><button class="bt y" data-c4n style="flex:1"><span>'+(c4i<n-1?'Next':'See my score')+'</span><span aria-hidden="true">→</span></button></div>'};
+function c4done(){var s=c4calc(c4d); S.c4=S.c4||{}; S.c4[c4slot]={k:fmt(now()),s:s,a:c4d.slice()}; var first=c4slot==='d1'; c4d=null;
+  if(first) win('Core Four scored.','You know where you stand. Now move the lowest one.'); else win('Day ninety scored.','Look at the gap. You did that.');
+  save(); go('c4')}
+function cclick(d){
+  if('c4start' in d){var nx=c4next(); if(!nx){go('c4');return true} c4slot=nx; c4d=[]; c4i=0; go('c4q'); return true}
+  if('c4a' in d){c4d[c4i]=+d.c4a; if(c4i<C4Q.length-1){c4i++; render()} else c4done(); return true}
+  if('c4b' in d){ if(c4i>0){c4i--;render()} else go('c4'); return true}
+  if('c4n' in d){ if(!c4d[c4i]){document.getElementById('c4err').textContent='Pick a number to carry on.';return true} if(c4i<C4Q.length-1){c4i++;render()} else c4done(); return true}
+  return false}

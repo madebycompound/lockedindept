@@ -173,7 +173,7 @@ body=f'''<body>
 </div>
 <div class="cell" style="flex:1 1 420px;justify-content:space-between;gap:40px;padding-bottom:48px">
 <p class="lead rv">The 90 Days is how you join. Money, expertise and capacity, the daily ritual, thirteen live Tuesdays, the app, and AI agents that carry the admin. The 14-day cash sprint opens the day you join. Make back the £697 in 90 days, or your next cohort is free.</p>
-<p class="rv" style="margin-top:16px;font-size:17px;line-height:1.45"><b style="font-weight:700">Want Josh 1:1?</b> £2,000 for three months: everything in the group plus fortnightly calls and direct access. <a href="/90-days#oneone" style="font-weight:700">See 1:1</a></p>
+<p class="rv" style="margin-top:16px;font-size:17px;line-height:1.45"><b style="font-weight:700">Want Josh 1:1?</b> £2,000 for three months: everything in the group plus fortnightly calls and direct access. 3 places. <a href="/90-days#oneone" style="font-weight:700">See 1:1</a></p>
 <a class="btn" href="/90-days" style="justify-content:space-between;min-height:60px;padding:0 24px">See the 90 days {ARR}</a>
 </div>
 </div>
