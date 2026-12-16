@@ -3,13 +3,22 @@
 const SITE = "https://lockedindept.com";
 const CLOSE = Date.UTC(2026, 11, 31, 23, 59, 59); // founding price ends 31 Dec 2026
 const open = () => Date.now() <= CLOSE;
+// A short 90 Days block under every kit email (day 0 to day 4; day 5 is the pitch itself). Dropped once doors close, and for anyone who has applied.
+const PS = [
+  "The kit gives you the number. The 90 Days is where you learn to say it and get paid it. £697 until 31 December, then £1,497.",
+  "Closing that gap is what The 90 Days is built for: the offer, the price and the pitch, with a daily ritual so you don't pay for it with your health. £697 until 31 December, then £1,497.",
+  "Rebuilding your offer around a result is the first of three things we fix in The 90 Days: the offer, the price and the pitch. Live every Tuesday from 5 January.",
+  "Knowing the pitch and saying it on a real call are different things. In The 90 Days you do it with a cohort around you and me on a live call every Tuesday.",
+  "Do the work and if you haven't made back the £697 by day 90, the next cohort is free. Doors close 31 December."
+];
+const withPs = (m, i) => open() ? Object.assign(m, { ps: PS[i], psUrl: SITE + "/90-days" }) : m;
 module.exports = {
-  kit: (first) => ({
+  kit: (first) => withPs({
     subject: "Your Retainer Pricing Kit",
     kicker: "Kit 01 / Retainer pricing", title: "Here's the kit.",
     body: `${first}, here it is: the formula, the ladder and the calculator.\n\nThere's a PDF version too, with a worksheet you can print and fill in for your next client: https://lockedindept.com/pricing-kit/retainer-pricing-kit.pdf\n\nStart with the calculator. Put in a client you're working with right now, or one you want, and see what the number should be. Most people find they've been quoting somewhere near their floor.\n\nTomorrow morning: lesson one. Why your price has almost nothing to do with your skill.\n\nJosh`,
     cta: "Open the kit", url: SITE + "/pricing-kit/kit"
-  }),
+  }, 0),
   lessons: [
     null,
     (first, c) => ({
@@ -65,5 +74,6 @@ module.exports = {
     body: `${first}, your application is in. The next step is a 30-minute call with me.\n\nIf you've already booked, ignore this. If not, grab a time here and we'll go from there.\n\nJosh`,
     cta: "Book your call", url: SITE + "/book"
   }),
-  isOpen: open
+  isOpen: open,
+  withPs
 };

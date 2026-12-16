@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
     let tag = null, mail = null;
     const cm = (L.note || "").match(/Calc: now=(\d+) price=(\d+) floor=(\d+) gap=(\d+)/), hm = (L.note || "").match(/hours=(\d+) hnow=(\d+) hprice=(\d+)/);
     const calc = cm ? Object.assign({ now: +cm[1], price: +cm[2], floor: +cm[3], gap: +cm[4] }, hm ? { hours: +hm[1], hnow: +hm[2], hprice: +hm[3] } : {}) : null;
-    if (forceDay) { if (course.lessons[forceDay]) { tag = "d" + forceDay; mail = course.lessons[forceDay](firstOf(L), calc); } }
+    if (forceDay) { if (course.lessons[forceDay]) { tag = "d" + forceDay; mail = course.lessons[forceDay](firstOf(L), calc); if (forceDay < 5) mail = course.withPs(mail, forceDay); } }
     else if (q.closing) { const c = course.closing[(+q.closing || 1) - 1]; if (c) { tag = "c" + q.closing; mail = c(firstOf(L)); } }
     else if (!q.nudge) {
       // lessons: today's, or the earliest one missed (only for leads already tracked by SENT markers)
@@ -51,7 +51,7 @@ module.exports = async (req, res) => {
       let n = null;
       if (tracked) { for (let i = 1; i <= Math.min(elapsed, 5); i++) if (!has(L, "d" + i)) { n = i; break; } }
       else if (elapsed >= 1 && elapsed <= 5) n = elapsed;
-      if (n && !(gone && n === 5)) { tag = "d" + n; mail = course.lessons[n](firstOf(L), calc); }
+      if (n && !(gone && n === 5)) { tag = "d" + n; mail = course.lessons[n](firstOf(L), calc); if (n < 5 && !gone) mail = course.withPs(mail, n); }
       // closing emails: only for people who finished the course and haven't applied
       else if (!gone && elapsed > 5 && course.isOpen()) {
         if (ymd >= "2026-12-26" && ymd <= "2026-12-28" && !has(L, "c1")) { tag = "c1"; mail = course.closing[0](firstOf(L)); }
