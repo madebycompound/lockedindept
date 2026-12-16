@@ -189,7 +189,7 @@ img{max-width:100%}
 .got{list-style:none;margin:0;padding:0}
 .got li{padding-block:14px;border-top:1px solid var(--ink);font-size:17px;line-height:1.45}
 .got b{font-weight:800}
-.oneone{margin-top:40px;padding-top:24px;border-top:1px solid var(--ink)}
+.oo{margin-top:56px;background:var(--ink);color:var(--paper);padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:32px 56px;scroll-margin-top:80px}.oo-l{flex:1 1 300px;min-width:0}.oo-r{flex:1.3 1 340px;min-width:0}.oo-p{font-size:clamp(72px,9vw,140px);line-height:.82;font-weight:800;letter-spacing:-.06em;margin:18px 0 0;color:var(--yellow)}.oo-got li{border-top-color:rgba(236,235,231,.3)}.oo-got li:last-child{border-bottom:1px solid rgba(236,235,231,.3)}
 .lnk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
 .faq2{border-top:1px solid var(--ink);padding-block:clamp(64px,8vw,112px)}
 </style>
@@ -473,6 +473,7 @@ img{max-width:100%}
 <div style="display:flex;flex-direction:column;gap:10px;max-width:480px;margin-top:32px">
 <a class="btn buy" data-plan="full" href="#join" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow);justify-content:space-between;min-height:60px"><span>Join for £697</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 <a class="btn buy" data-plan="split" href="#join" style="justify-content:space-between"><span>3 payments of £247</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+<a class="btn" href="#oneone" style="background:transparent;color:var(--ink);justify-content:space-between"><span>Or work 1:1 with Josh / £2,000</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 </div>
 <p class="rv" style="margin-top:32px;font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;max-width:480px" id="guarantee">Make back the £697 in 90 days, or your seat in the next cohort is free.</p>
 <p style="font-size:14px;line-height:1.5;max-width:480px;margin-top:10px;color:var(--mute)">That's a £1,497 seat. You do the work: the cash sprint, 10 weekly calls, 20 offers sent, numbers logged. <a href="/terms#guarantee">Full terms</a>.</p>
@@ -487,12 +488,24 @@ img{max-width:100%}
 <li class="rv"><b>The agents</b>, installed into your own Claude: offer creator, trainer, inbox, proposals, outreach and more.</li>
 <li class="rv"><b>The room.</b> A cohort doing the same work, at the same time.</li>
 </ul>
-<div class="oneone rv">
-<p class="lbl">Want Josh in your corner?</p>
-<p style="font-size:17px;line-height:1.45;margin:8px 0 14px"><b>1:1 for £2,000.</b> Three months. Everything in the group, plus fortnightly calls with Josh and direct access between them. A handful of places.</p>
-<a class="lnk buy" data-plan="oneone" href="#join">Go 1:1 <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
-<span class="lbl" style="color:var(--mute);margin-left:18px">Questions? <a href="https://ig.me/m/jdpearson" target="_blank" rel="noopener">DM @jdpearson</a></span>
+<p class="lbl" style="color:var(--mute);margin-top:24px">Questions? <a href="https://ig.me/m/jdpearson" target="_blank" rel="noopener">DM @jdpearson</a></p>
 </div>
+</div>
+
+<div id="oneone" class="oo rv">
+<div class="oo-l">
+<p class="lbl" style="color:var(--yellow)">The other way in / 1:1 with Josh</p>
+<p class="oo-p">£2,000</p>
+<p class="lbl" style="margin-top:14px">Three months. A handful of places.</p>
+</div>
+<div class="oo-r">
+<p style="font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 18px">Want Josh in your corner?</p>
+<ul class="got oo-got">
+<li><b>Everything in the group.</b> The calls, the app, the agents, the room.</li>
+<li><b>Fortnightly 1:1 calls with Josh</b> on your business, your offer and your numbers.</li>
+<li><b>Direct access between calls.</b> Ask when it matters, not a week later.</li>
+</ul>
+<a class="btn buy" data-plan="oneone" href="#join" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow);justify-content:space-between;min-height:60px;width:100%;max-width:480px;margin-top:24px"><span>Go 1:1 for £2,000</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 </div>
 </div>
 
