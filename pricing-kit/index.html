@@ -21,6 +21,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/page.css">
+<style>
+.cd{background:#0B0B0B;color:#ECEBE7;max-width:720px}
+.cd-top{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #2E2E2C}
+.cd-grid{display:flex;flex-wrap:wrap}
+.cd-in{flex:1 1 300px;min-width:0;padding:18px;display:flex;flex-direction:column;gap:10px}
+.cd-out{flex:1 1 220px;min-width:0;padding:18px;border-left:1px solid #2E2E2C}
+.cd-q{margin:6px 0 0;color:#9D9C97}
+.cd-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cd-chips span{font-size:12px;line-height:1;padding:9px 10px;border:1px solid #3A3A38;color:#9D9C97;transition:background-color .35s,color .35s,border-color .35s}
+.cd-chips span.on{background:#ECEBE7;color:#0B0B0B;border-color:#ECEBE7;font-weight:700}
+.cd-sl{margin-top:6px}.cd-row{display:flex;justify-content:space-between;gap:12px;font-size:14px}.cd-row b{font-weight:800}
+.cd-bar{height:3px;background:#2E2E2C;margin-top:8px}.cd-bar i{display:block;height:100%;width:30%;background:#ECEBE7;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.cd-price{margin:8px 0 0;font-size:clamp(44px,7vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:#E8FF2A;font-variant-numeric:tabular-nums}
+.cd-gap{margin:8px 0 0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.cd-s{margin:8px 0 0;font-size:13px;line-height:1.4;color:#9D9C97}
+.cd-foot{padding:12px 18px;border-top:1px solid #2E2E2C;color:#9D9C97;margin:0}
+@media (max-width:640px){.cd-out{border-left:0;border-top:1px solid #2E2E2C}}
+</style>
 <style>.mobcta{display:none}@media (max-width:860px){.mobcta{display:inline-flex}}.bar{align-items:center}@media (max-width:640px){.bar a,.foot a{min-height:44px;display:inline-flex;align-items:center}}</style>
 </head>
 <body>
@@ -33,6 +51,29 @@
 <h1 class="big" style="font-size:clamp(48px,8vw,128px)">Stop<br>guessing<br>your price.</h1>
 <p class="lead" style="margin-top:28px">I've sold social retainers for £1,000 a month and for £10,000 a month, and full service at about £15,000. The difference was never the camera. It was who I sold to and how I sold it. But per hour, my £1,000 retainers pay me more than my £10,000 one did. This isn't about everyone charging £10k. It's time in, money out. Free.</p>
 <a class="btn y mobcta" href="#get" style="margin-top:24px;width:100%"><span>Get the kit</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+</div>
+<div class="cd" id="cdemo" aria-label="A preview of the retainer calculator, running through three example clients">
+<div class="cd-top lbl"><span>The calculator</span><span id="cd-n">Example 1 of 3</span></div>
+<div class="cd-grid">
+<div class="cd-in" aria-hidden="true">
+<p class="lbl cd-q">Who are they?</p>
+<div class="cd-chips" data-k="who"><span>Small local business</span><span>Growing brand</span><span>Established brand</span></div>
+<p class="lbl cd-q">What are they buying?</p>
+<div class="cd-chips" data-k="brief"><span>Content to post</span><span>Results they can see</span><span>Growth, you own it</span></div>
+<div class="cd-sl"><div class="cd-row"><span>Days a month</span><b id="cd-days">6 days</b></div><div class="cd-bar"><i id="cd-days-b"></i></div></div>
+<div class="cd-sl"><div class="cd-row"><span>Your day rate</span><b id="cd-rate">£500</b></div><div class="cd-bar"><i id="cd-rate-b"></i></div></div>
+<div class="cd-sl"><div class="cd-row"><span>You charge them now</span><b id="cd-now">£1,500</b></div><div class="cd-bar"><i id="cd-now-b"></i></div></div>
+</div>
+<div class="cd-out" aria-hidden="true">
+<p class="lbl">Your price</p>
+<p class="cd-price" id="cd-price">£5,500</p>
+<p class="cd-s">A month.</p>
+<p class="lbl" style="margin-top:18px">The gap</p>
+<p class="cd-gap" id="cd-gap">£4,000</p>
+<p class="cd-s" id="cd-gap-s">A month left on the table. £48,000 a year.</p>
+</div>
+</div>
+<p class="lbl cd-foot">Example numbers. Yours take about a minute.</p>
 </div>
 <ul class="list" style="max-width:620px">
 <li><span class="lbl">01</span><span><strong>The formula.</strong> Four questions that set any retainer price: who, the brief, the cost to make, what you want to earn.</span></li>
@@ -83,5 +124,28 @@ f.addEventListener('submit',function(ev){
 })();
 </script>
 <script src="/grain.js" defer></script>
+<script>
+/* Calculator preview: the same formula as the real calculator in the kit, run on three example clients. */
+(function(){
+var el=document.getElementById('cdemo'); if(!el) return;
+var $=function(id){return document.getElementById(id)}, gbp=function(n){return '£'+Math.round(n).toLocaleString('en-GB')};
+var round=function(n){return n<2000?Math.round(n/50)*50:Math.round(n/100)*100};
+var EX=[{who:0,brief:0,days:4,rate:400,costs:100,now:1200},{who:1,brief:1,days:6,rate:500,costs:150,now:1500},{who:2,brief:2,days:6,rate:650,costs:400,now:4000}];
+var WHO=[1,1.4,2],BRIEF=[1,1.25,1.5],cur={price:0,gap:0},i=1,timer=0,on=false;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tween(node,from,to){ if(reduce){node.textContent=gbp(to);return} var t0=performance.now(); (function f(t){var p=Math.min(1,(t-t0)/700),v=from+(to-from)*(1-Math.pow(1-p,3)); node.textContent=gbp(round(v)); if(p<1) requestAnimationFrame(f); else node.textContent=gbp(to)})(t0); }
+function show(n){var e=EX[n],floor=e.days*e.rate+e.costs,price=round(floor*WHO[e.who]*BRIEF[e.brief]),gap=Math.max(0,price-e.now);
+  [].forEach.call(el.querySelectorAll('.cd-chips'),function(c){var k=e[c.dataset.k];[].forEach.call(c.children,function(s,j){s.classList.toggle('on',j===k)})});
+  $('cd-days').textContent=e.days+' days'; $('cd-days-b').style.width=(e.days/20*100)+'%';
+  $('cd-rate').textContent=gbp(e.rate); $('cd-rate-b').style.width=((e.rate-200)/1300*100)+'%';
+  $('cd-now').textContent=gbp(e.now); $('cd-now-b').style.width=(e.now/15000*100)+'%';
+  tween($('cd-price'),cur.price,price); tween($('cd-gap'),cur.gap,gap); cur={price:price,gap:gap};
+  $('cd-gap-s').textContent='A month left on the table. '+gbp(gap*12)+' a year.';
+  $('cd-n').textContent='Example '+(n+1)+' of 3'; }
+show(i);
+if(reduce||!('IntersectionObserver' in window)) return;
+new IntersectionObserver(function(es){es.forEach(function(x){on=x.isIntersecting; clearInterval(timer); if(on) timer=setInterval(function(){i=(i+1)%EX.length; show(i)},3400)})},{threshold:.3}).observe(el);
+})();
+</script>
 </body>
 </html>
