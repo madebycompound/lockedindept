@@ -60,6 +60,9 @@ h1,h2,h3{font-weight:700;text-wrap:balance}
 .sub{position:relative;padding-top:calc(env(safe-area-inset-top,0px) + clamp(120px,16vw,220px));padding-bottom:clamp(40px,6vw,80px)}
 
 /* client marquee */
+.clients{border-bottom:1px solid var(--line);padding-block:26px;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase}
+.clients .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px clamp(28px,5vw,72px)}
+@media (max-width:760px){.clients{font-size:.74rem;letter-spacing:.06em;padding-block:20px}.clients .wrap{gap:10px 16px;justify-content:space-between}.clients .dim{flex-basis:100%}}
 .marquee{overflow:hidden;border-bottom:1px solid var(--line);padding-block:26px}
 .marquee .track{display:flex;gap:56px;width:max-content;animation:slide 38s linear infinite;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .marquee:hover .track{animation-play-state:paused}
