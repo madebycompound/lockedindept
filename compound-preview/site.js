@@ -98,6 +98,7 @@
   window.addEventListener('scroll',function(){if(busy)return;busy=true;requestAnimationFrame(function(){
     var y=window.scrollY;
     if(y<80||y<last-6)n.classList.remove('hide');else if(y>last+6)n.classList.add('hide');
+    n.classList.toggle('solid',y>=80);
     last=y;busy=false;});},{passive:true});
   n.addEventListener('focusin',function(){n.classList.remove('hide');});
 })();

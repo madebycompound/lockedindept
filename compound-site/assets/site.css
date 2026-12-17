@@ -227,3 +227,5 @@ a:hover .frame::after,.frame:hover::after{opacity:.6}
 @media (prefers-reduced-motion:reduce){.lidjs .lidphones .ph{transition:none}}
 @media (min-width:761px){.index a .label{margin-left:auto;text-align:right}}
 @media (max-width:760px){.index a .label{flex-basis:100%}}
+@media (max-width:760px){.stack .r45{aspect-ratio:16/10}}
+.nav.solid{mix-blend-mode:normal;background:rgba(11,11,11,.94);border-bottom:1px solid var(--line)}
