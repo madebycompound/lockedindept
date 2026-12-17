@@ -1,0 +1,46 @@
+{
+  "trailingSlash": true,
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/the-formula-behind-campaigns-that-sell/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/video-production-manchester-how-to-choose-a-studio-and-what-most-brands-get-wrong/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio/",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio/:slug(gymshark|kingsbridge|twelve-oclock-club|the-one-percent|mason-townsend)/",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/journal/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/contact/",
+      "destination": "/book-a-call/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
+}

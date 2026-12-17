@@ -28,12 +28,13 @@
 </header>
 <section class="wrap" style="padding-bottom:clamp(72px,10vw,140px)">
 <form class="form" id="apply-form" data-endpoint="" novalidate>
+<input name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <label for="ap-name"><span class="label dim">Your name</span><input id="ap-name" name="name" autocomplete="name" required></label>
 <label for="ap-email"><span class="label dim">Email</span><input id="ap-email" name="email" type="email" autocomplete="email" required></label>
 <label for="ap-site"><span class="label dim">Business and website</span><input id="ap-site" name="business"></label>
 <label for="ap-rev"><span class="label dim">Annual revenue</span><select id="ap-rev" name="revenue"><option>Under £100K</option><option>£100K to £250K</option><option>£250K to £1M</option><option>Over £1M</option></select></label>
 <label for="ap-goal"><span class="label dim">What do you have coming up, and when?</span><textarea id="ap-goal" name="goal"></textarea></label>
-<button class="pill" type="submit">Send application</button>
+<button class="pill" type="submit">Send</button>
 <p class="msg" id="apply-msg" role="status" hidden></p>
 </form>
 </section></main>

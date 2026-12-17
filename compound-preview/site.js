@@ -57,7 +57,7 @@
     if(!ep){msg.textContent='This form is not connected yet, so nothing was sent. Email info@madebycompound.com for now.';return;}
     var data={};new FormData(f).forEach(function(v,k){data[k]=v;});msg.textContent='Sending.';
     fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){
-      msg.textContent=r.ok?'Application received. You will hear back by email.':'That did not send. Email info@madebycompound.com and we will pick it up there.';
+      msg.textContent=r.ok?'Sent. Josh will reply by email.':'That did not send. Email info@madebycompound.com and we will pick it up there.';
       if(r.ok)f.reset();
     }).catch(function(){msg.textContent='That did not send. Check your connection and try again, or email info@madebycompound.com.';});
   });}
