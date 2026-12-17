@@ -168,3 +168,7 @@ a:hover .frame::after,.frame:hover::after{opacity:.6}
 @media (min-width:900px){.stick{position:sticky;top:110px}}
 
 .frame.media[data-vimeo]{background-color:#141414}
+
+/* local stills behind every film */
+.frame.media[data-vimeo],.hero-v{background-image:var(--p);background-size:cover;background-position:var(--x,50%) var(--y,50%)}
+@media (max-width:760px){.frame.media[data-vimeo],.hero-v{background-image:var(--ps)}}

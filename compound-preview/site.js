@@ -67,13 +67,10 @@
 (function(){
   var boxes=[].slice.call(document.querySelectorAll('[data-vimeo]'));if(!boxes.length)return;
   document.documentElement.classList.add('vjs');
-  var O='https://player.vimeo.com',small=window.innerWidth<=760,posters={};
+  var O='https://player.vimeo.com',small=window.innerWidth<=760;
   function fr(b){return b.querySelector('iframe')}
   function post(f,m,v){try{f.contentWindow.postMessage(JSON.stringify({method:m,value:v}),O)}catch(e){}}
   function listen(b){var f=fr(b);if(f&&f.getAttribute('src')&&!b.classList.contains('on'))post(f,'addEventListener','timeupdate');else if(f&&f.getAttribute('src')&&b.hasAttribute('data-trim'))post(f,'addEventListener','timeupdate')}
-  function poster(b){var id=b.getAttribute('data-vimeo');if(!window.fetch)return;
-    if(!posters[id])posters[id]=fetch('https://vimeo.com/api/oembed.json?url='+encodeURIComponent('https://vimeo.com/'+id)+'&width='+(small?640:1280)).then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.thumbnail_url}).catch(function(){return null});
-    posters[id].then(function(u){if(u)b.style.backgroundImage='url("'+u+'")'});}
   function start(b){var f=fr(b);if(!f)return;var s=f.getAttribute('data-src');if(!s)return;
     if(small&&s.indexOf('background=1')>-1)s+='&quality=540p';
     f.addEventListener('load',function(){if(b.classList.contains('play'))b.classList.add('on');listen(b);setTimeout(function(){listen(b)},1200)});
@@ -88,7 +85,6 @@
         var t=parseFloat(b.getAttribute('data-trim'))||0;
         if(t&&d.data.duration>t*2&&d.data.duration-d.data.seconds<=t)post(f,'setCurrentTime',0);
       }}});
-  boxes.forEach(poster);
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start(e.target);io.unobserve(e.target);}})},{rootMargin:(small?'150px':'500px')+' 0px'});boxes.forEach(function(b){io.observe(b)});}
   else boxes.forEach(start);
 })();
