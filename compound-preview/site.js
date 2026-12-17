@@ -77,3 +77,20 @@
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start(e.target);io.unobserve(e.target);}})},{rootMargin:'500px 0px'});boxes.forEach(function(b){io.observe(b)});}
   else boxes.forEach(start);
 })();
+
+/* Looping films that end on a logo card: jump back to the start a few seconds before the end. */
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('[data-trim]'));if(!boxes.length)return;
+  var O='https://player.vimeo.com';
+  function fr(b){return b.querySelector('iframe')}
+  function post(f,m,v){try{f.contentWindow.postMessage(JSON.stringify({method:m,value:v}),O)}catch(e){}}
+  function listen(b){var f=fr(b);if(f&&f.getAttribute('src'))post(f,'addEventListener','timeupdate')}
+  window.addEventListener('message',function(e){
+    if(e.origin!==O)return;var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(!d)return;
+    for(var i=0;i<boxes.length;i++){var f=fr(boxes[i]);if(!f||f.contentWindow!==e.source)continue;
+      if(d.event==='ready')listen(boxes[i]);
+      if(d.event==='timeupdate'&&d.data&&d.data.duration){var t=parseFloat(boxes[i].getAttribute('data-trim'))||0;if(d.data.duration>t*2&&d.data.duration-d.data.seconds<=t)post(f,'setCurrentTime',0);}
+    }});
+  boxes.forEach(function(b){var f=fr(b);if(f)f.addEventListener('load',function(){listen(b);setTimeout(function(){listen(b)},1500)});});
+  var n=0,iv=setInterval(function(){boxes.forEach(listen);if(++n>8)clearInterval(iv)},1500);
+})();
