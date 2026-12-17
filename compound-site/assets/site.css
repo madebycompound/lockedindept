@@ -209,3 +209,19 @@ a:hover .frame::after,.frame:hover::after{opacity:.6}
 .lidhero>img:first-child{display:block;width:100%;height:100%;object-fit:cover}
 .lidhero .wm{position:absolute;z-index:42;left:clamp(8px,3vw,40px);bottom:clamp(8px,3vw,40px);width:min(52%,560px);height:auto}
 @media (max-width:760px){.lidhero{aspect-ratio:4/5}.lidhero .wm{width:72%}}
+.lidmark{position:relative;overflow:hidden}
+.lidmark canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:41}
+.lidmark img,.lidmark p{position:relative;z-index:42}
+.lidspec span{display:block;transition:opacity .4s linear}
+.lidphones{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,34px);padding-block:clamp(8px,2vw,24px)}
+.lidphones .ph{position:relative;z-index:41;flex:1 1 0;min-width:0;max-width:270px;border-radius:clamp(16px,2.8vw,36px);padding:clamp(4px,.7vw,9px);background:#050505;box-shadow:0 0 0 1.5px #3a3a38,0 30px 70px rgba(0,0,0,.55)}
+.lidphones .ph.b{flex:1.14 1 0;max-width:308px}
+.lidphones .ph img{display:block;width:100%;height:auto;border-radius:clamp(12px,2.1vw,27px);z-index:auto}
+.lidjs .lidphones .ph{opacity:0;transform:translateY(56px);transition:opacity .6s ease-out,transform 1s cubic-bezier(.16,.8,.24,1)}
+.lidjs .lidphones .ph:nth-child(2){transition-delay:.14s}
+.lidjs .lidphones .ph:nth-child(3){transition-delay:.28s}
+.lidjs .lidphones.in .ph{opacity:1;transform:none}
+.lidloops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);margin-top:clamp(28px,4vw,48px)}
+.lidloops figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.lidloops canvas{display:block;width:100%;aspect-ratio:16/10;background:#0B0B0B;border:1px solid var(--line);position:relative;z-index:41}
+@media (prefers-reduced-motion:reduce){.lidjs .lidphones .ph{transition:none}}
