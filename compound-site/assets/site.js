@@ -70,7 +70,9 @@
   var O='https://player.vimeo.com',small=window.innerWidth<=760;
   function fr(b){return b.querySelector('iframe')}
   function post(f,m,v){try{f.contentWindow.postMessage(JSON.stringify({method:m,value:v}),O)}catch(e){}}
-  function listen(b){var f=fr(b);if(f&&f.getAttribute('src')&&!b.classList.contains('on'))post(f,'addEventListener','timeupdate');else if(f&&f.getAttribute('src')&&b.hasAttribute('data-trim'))post(f,'addEventListener','timeupdate')}
+  // Vimeo reports playback as 'timeupdate' or 'playProgress' depending on the player, so ask for both.
+  function sub(f){post(f,'addEventListener','timeupdate');post(f,'addEventListener','playProgress')}
+  function listen(b){var f=fr(b);if(f&&f.getAttribute('src')&&(!b.classList.contains('on')||b.hasAttribute('data-trim')))sub(f)}
   function start(b){var f=fr(b);if(!f)return;var s=f.getAttribute('data-src');if(!s)return;
     if(small&&s.indexOf('background=1')>-1)s+='&quality=540p';
     f.addEventListener('load',function(){if(b.classList.contains('play'))b.classList.add('on');listen(b);setTimeout(function(){listen(b)},1200)});
@@ -80,7 +82,7 @@
     if(e.origin!==O)return;var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(!d)return;
     for(var i=0;i<boxes.length;i++){var b=boxes[i],f=fr(b);if(!f||f.contentWindow!==e.source)continue;
       if(d.event==='ready')listen(b);
-      if(d.event==='timeupdate'&&d.data){
+      if((d.event==='timeupdate'||d.event==='playProgress')&&d.data){
         if(d.data.seconds>0.15)b.classList.add('on');
         var t=parseFloat(b.getAttribute('data-trim'))||0;
         if(t&&d.data.duration>t*2&&d.data.duration-d.data.seconds<=t)post(f,'setCurrentTime',0);
