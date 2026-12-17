@@ -88,3 +88,14 @@
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start(e.target);io.unobserve(e.target);}})},{rootMargin:(small?'150px':'500px')+' 0px'});boxes.forEach(function(b){io.observe(b)});}
   else boxes.forEach(start);
 })();
+
+/* Nav: slides away when scrolling down so it never sits over the text, and returns on any scroll up or at the top. */
+(function(){
+  var n=document.querySelector('.nav');if(!n)return;
+  var last=window.scrollY,busy=false;
+  window.addEventListener('scroll',function(){if(busy)return;busy=true;requestAnimationFrame(function(){
+    var y=window.scrollY;
+    if(y<80||y<last-6)n.classList.remove('hide');else if(y>last+6)n.classList.add('hide');
+    last=y;busy=false;});},{passive:true});
+  n.addEventListener('focusin',function(){n.classList.remove('hide');});
+})();

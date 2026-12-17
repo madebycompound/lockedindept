@@ -38,6 +38,9 @@ h1,h2,h3{font-weight:700;text-wrap:balance}
 
 /* nav: fixed, inverts over whatever is behind it */
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;mix-blend-mode:difference;color:#fff}
+.nav{transition:transform .35s ease}
+.nav.hide{transform:translateY(-110%)}
+@media (prefers-reduced-motion:reduce){.nav{transition:none}}
 .nav .mark{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;padding:12px 0}
 .nav ul{display:flex;gap:clamp(14px,2.4vw,34px);align-items:center;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase}
 .nav ul a{display:block;padding:14px 0}
