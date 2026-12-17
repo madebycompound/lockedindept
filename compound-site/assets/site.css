@@ -105,6 +105,14 @@ a:hover .frame::after,.frame:hover::after{opacity:.6}
 .form label{display:flex;flex-direction:column;gap:10px}
 .form input,.form select,.form textarea{font:inherit;color:var(--paper);background:transparent;border:0;border-bottom:1px solid var(--dim);padding:12px 0;border-radius:0;font-size:1.35rem}
 .form select option{color:#000}
+.form fieldset{border:0;padding:0;margin:0;min-width:0}
+.form legend{padding:0;margin-bottom:14px}
+.form .opts{display:flex;flex-wrap:wrap;gap:10px}
+.form .opts label{display:block;cursor:pointer}
+.form .opts input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.form .opts span{display:block;border:1px solid var(--dim);border-radius:999px;padding:11px 22px;font-size:1.05rem;transition:background .15s,color .15s}
+.form .opts input:checked+span{background:var(--paper);color:#0B0B0B;border-color:var(--paper)}
+.form .opts input:focus-visible+span{outline:2px solid var(--paper);outline-offset:3px}
 .form textarea{min-height:7rem;resize:vertical}
 .form button{align-self:flex-start;border:0;cursor:pointer;font-family:inherit}
 .form .msg{border:1px solid var(--line);padding:18px 20px}

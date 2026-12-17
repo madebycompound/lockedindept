@@ -21,11 +21,11 @@ module.exports = async (req, res) => {
 
   let b = req.body; if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = {}; } } b = b || {};
   if (clean(b.company_url, 200)) return res.status(200).json({ ok: true }); // bots fill the hidden field
-  const name = clean(b.name, 120), email = clean(b.email, 200), business = clean(b.business, 300), revenue = clean(b.revenue, 60), goal = clean(b.goal, 4000);
+  const name = clean(b.name, 120), email = clean(b.email, 200), phone = clean(b.phone, 40), role = clean(Array.isArray(b.role) ? b.role.join(", ") : b.role, 80), business = clean(b.business, 300), revenue = clean(b.revenue, 60), goal = clean(b.goal, 4000);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: "Name and a valid email are needed." });
   const key = process.env.RESEND_API_KEY; if (!key) return res.status(500).json({ error: "Email is not set up." });
 
-  const rows = [["Name", name], ["Email", email], ["Business", business], ["Revenue", revenue], ["Coming up", goal]];
+  const rows = [["Name", name], ["Email", email], ["Phone", phone], ["Role", role], ["Business", business], ["Revenue", revenue], ["Coming up", goal]];
   const html = `<table cellpadding="8" style="font:15px/1.5 Helvetica,Arial,sans-serif;border-collapse:collapse">${rows.map(r => `<tr><td style="vertical-align:top;color:#777;border-bottom:1px solid #eee">${r[0]}</td><td style="border-bottom:1px solid #eee;white-space:pre-wrap">${esc(r[1]) || "-"}</td></tr>`).join("")}</table>`;
   try {
     const r = await fetch("https://api.resend.com/emails", {
