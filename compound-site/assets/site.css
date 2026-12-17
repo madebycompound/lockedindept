@@ -226,3 +226,4 @@ a:hover .frame::after,.frame:hover::after{opacity:.6}
 .lidloops canvas{display:block;width:100%;aspect-ratio:16/10;background:#0B0B0B;border:1px solid var(--line);position:relative;z-index:41}
 @media (prefers-reduced-motion:reduce){.lidjs .lidphones .ph{transition:none}}
 @media (min-width:761px){.index a .label{margin-left:auto;text-align:right}}
+@media (max-width:760px){.index a .label{flex-basis:100%}}
