@@ -186,3 +186,26 @@ a:hover .frame::after,.frame:hover::after{opacity:.6}
 /* local stills behind every film */
 .frame.media[data-vimeo],.hero-v{background-image:var(--p);background-size:cover;background-position:var(--x,50%) var(--y,50%)}
 @media (max-width:760px){.frame.media[data-vimeo],.hero-v{background-image:var(--ps)}}
+
+/* Locked In Dept. project page */
+.lidh{background:#0B0B0B;border:1px solid var(--line);padding:clamp(16px,4vw,56px)}
+.lidh img{display:block;width:100%;height:auto}
+.walk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(28px,6vw,88px);align-items:start}
+.lidmark{background:#0B0B0B;border:1px solid var(--line);padding:clamp(28px,6vw,72px) clamp(20px,5vw,56px);display:flex;flex-direction:column;gap:clamp(20px,3vw,36px)}
+.lidmark img{display:block;width:100%;height:auto}
+.lidsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.lidsw div{aspect-ratio:1/1;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;min-width:0}
+.lidspec{font-family:"LID Archivo",Archivo,"Arial Black",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(2.8rem,8.4vw,7rem);margin:clamp(28px,4vw,48px) 0}
+.lidspec.sm{font-size:clamp(2.4rem,6.6vw,5.4rem);margin:0}
+.lidmarks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.lidmarks div{padding:clamp(20px,4vw,48px);display:flex;align-items:center}
+.lidmarks img{display:block;width:100%;height:auto}
+.lidgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.lidgrid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.built{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;columns:2;column-gap:clamp(28px,6vw,88px)}
+.built li{border-top:1px solid var(--ink);padding:16px 0;break-inside:avoid;font-size:1.15rem;font-weight:700}
+@media (max-width:760px){.walk{grid-template-columns:minmax(0,1fr)}.built{columns:1}}
+.lidhero{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#0B0B0B}
+.lidhero>img:first-child{display:block;width:100%;height:100%;object-fit:cover}
+.lidhero .wm{position:absolute;z-index:42;left:clamp(8px,3vw,40px);bottom:clamp(8px,3vw,40px);width:min(52%,560px);height:auto}
+@media (max-width:760px){.lidhero{aspect-ratio:4/5}.lidhero .wm{width:72%}}
