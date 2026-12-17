@@ -62,3 +62,18 @@
     }).catch(function(){msg.textContent='That did not send. Check your connection and try again, or email info@madebycompound.com.';});
   });}
 })();
+
+/* Video loading: show a still straight away, start each player only when it is near the screen, fade it in when ready. */
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('[data-vimeo]'));if(!boxes.length)return;
+  document.documentElement.classList.add('vjs');
+  var posters={};
+  function poster(b){var id=b.getAttribute('data-vimeo');if(!window.fetch)return;
+    if(!posters[id])posters[id]=fetch('https://vimeo.com/api/oembed.json?url='+encodeURIComponent('https://vimeo.com/'+id)+'&width=1280').then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.thumbnail_url}).catch(function(){return null});
+    posters[id].then(function(u){if(u)b.style.backgroundImage='url("'+u+'")'});}
+  function ready(b,f){var done=false,go=function(){if(done)return;done=true;setTimeout(function(){b.classList.add('on')},700)};f.addEventListener('load',go);setTimeout(go,6000);}
+  function start(b){var f=b.querySelector('iframe');if(!f)return;if(f.getAttribute('data-src')){ready(b,f);f.src=f.getAttribute('data-src');f.removeAttribute('data-src');}}
+  boxes.forEach(function(b){poster(b);var f=b.querySelector('iframe');if(f&&f.getAttribute('src'))ready(b,f);});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start(e.target);io.unobserve(e.target);}})},{rootMargin:'500px 0px'});boxes.forEach(function(b){io.observe(b)});}
+  else boxes.forEach(start);
+})();

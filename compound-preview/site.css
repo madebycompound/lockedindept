@@ -160,3 +160,9 @@ a:hover .frame::after,.frame:hover::after{opacity:.6}
 /* Mosaic tile */
 .frame.media.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:var(--line)}
 .frame.media.mosaic img{position:static;width:100%;height:100%;min-height:0;object-fit:cover}
+
+/* video: poster first, player fades in once it has loaded */
+.frame.media[data-vimeo],.hero-v{background-size:cover;background-position:var(--x,50%) var(--y,50%)}
+.vjs .frame.media iframe,.vjs .hero-v iframe{opacity:0;transition:opacity .7s ease}
+.vjs .frame.media.on iframe,.vjs .hero-v.on iframe{opacity:1}
+@media (min-width:900px){.stick{position:sticky;top:110px}}
