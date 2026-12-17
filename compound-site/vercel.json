@@ -23,12 +23,17 @@
       "permanent": false
     },
     {
-      "source": "/blog/:path*",
+      "source": "/blog/:path(.*)",
       "destination": "/",
       "permanent": false
     },
     {
-      "source": "/journal/:path*",
+      "source": "/blog",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/journal/:path(.*)",
       "destination": "/",
       "permanent": false
     },
