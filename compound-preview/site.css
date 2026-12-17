@@ -166,3 +166,5 @@ a:hover .frame::after,.frame:hover::after{opacity:.6}
 .vjs .frame.media iframe,.vjs .hero-v iframe{opacity:0;transition:opacity .7s ease}
 .vjs .frame.media.on iframe,.vjs .hero-v.on iframe{opacity:1}
 @media (min-width:900px){.stick{position:sticky;top:110px}}
+
+.frame.media[data-vimeo]{background-color:#141414}
