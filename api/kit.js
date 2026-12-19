@@ -16,21 +16,21 @@ module.exports = async (req, res) => {
   const id = crypto.randomUUID(), ws = b.list === "workshop"; // workshop signups share this endpoint
   const url = process.env.SUPABASE_URL || "https://pqsgymxddtrmzpcawzxi.supabase.co";
   const anon = process.env.SUPABASE_ANON_KEY || "sb_publishable_wBq1dszXPJ2CZzqkQIRXTA_hXE3b3zI";
-  let saved = false;
-  try {
-    const r = await fetch(url + "/rest/v1/leads", { method: "POST",
-      headers: { apikey: anon, authorization: "Bearer " + anon, "content-type": "application/json", prefer: "return=minimal" },
-      body: JSON.stringify({ id, email, handle: handle || null, note: `${ws ? "WORKSHOP / Make 2027 your most consistent year / 30 Dec" : "KIT / Retainer Pricing Kit"}\nName: ${name}\nSource: ${clean(b.source, 120) || "-"}` }) });
-    saved = r.ok;
-  } catch (e) {}
-  let mailed = false;
+  let mailed = false, mailNote = "Mail: not sent";
   try {
     const first = name.split(" ")[0];
     const unsub = `https://lockedindept.com/api/course?unsub=${id}&t=${token(id)}`;
     const [nowMail, later] = ws ? workshop.onSignup(first, Date.now()) : [course.kit(first), null];
     await send(Object.assign({ to: email }, nowMail, { unsub }));
-    mailed = true;
+    mailed = true; mailNote = "Mail: accepted";
     if (later) await send(Object.assign({ to: email }, later, { unsub })).catch(() => {}); // the 15-minute reminder, scheduled with the email service
+  } catch (e) { mailNote = "Mail: FAILED " + clean(e.message, 160); }
+  let saved = false;
+  try {
+    const r = await fetch(url + "/rest/v1/leads", { method: "POST",
+      headers: { apikey: anon, authorization: "Bearer " + anon, "content-type": "application/json", prefer: "return=minimal" },
+      body: JSON.stringify({ id, email, handle: handle || null, note: `${ws ? "WORKSHOP / Make 2027 your most consistent year / 30 Dec" : "KIT / Retainer Pricing Kit"}\nName: ${name}\nSource: ${clean(b.source, 120) || "-"}\n${mailNote}` }) });
+    saved = r.ok;
   } catch (e) {}
   if (!saved && !mailed) return res.status(502).json({ error: "Something went wrong. Try again in a minute." });
   return res.status(200).json({ ok: true, id: saved ? id : null, t: saved ? token(id) : null });
