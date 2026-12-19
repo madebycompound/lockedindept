@@ -4,7 +4,7 @@
 const SITE = "https://lockedindept.com";
 // Set these when Josh supplies them. Until LIVE_URL is set the reminder is held, and until REPLAY_URL is set the replay email is held,
 // so nobody is ever emailed a link that goes nowhere.
-const LIVE_URL = "";   // the room link (Zoom, Meet or similar). Also add a redirect from /workshop/live in vercel.json.
+const LIVE_URL = "https://meet.google.com/nry-vjia-odr"; // Google Meet room. The same link is on /workshop/live.
 const REPLAY_URL = ""; // where the recording can be watched
 const WHY = "you saved a seat for the 30 December workshop at lockedindept.com";
 const PITCH = "The 90 Days is where this plan gets done, with a daily plan in the app and a live call every Tuesday from 5 January. £697 until midnight on 31 December, then £1,497.";
@@ -20,8 +20,8 @@ module.exports = {
   reminder: first => ({
     subject: "Today at 11am: plan your first ninety days",
     kicker: "Workshop / Today", title: "Today. 11am.",
-    body: `${first}, we start at 11am UK time. About an hour.\n\nBring something to write on, and one honest number: what a good month looked like for you this year.\n\nWe'll find what is capping you, write the sentence that gets you chosen and not compared, and plan your first ninety days of 2027.\n\nSee you in there.\n\nJosh`,
-    cta: "Join the session", url: SITE + "/workshop/live", why: WHY
+    body: `${first}, we start at 11am UK time. About an hour.\n\nBring something to write on, and one honest number: what a good month looked like for you this year.\n\nWe'll find what is capping you, write the sentence that gets you chosen and not compared, and plan your first ninety days of 2027.\n\nIf the button gives you trouble, the link and a dial-in number are at lockedindept.com/workshop/live\n\nSee you in there.\n\nJosh`,
+    cta: "Join on Google Meet", url: LIVE_URL || SITE + "/workshop/live", why: WHY
   }),
   replay: first => ({
     subject: "The replay, and the last day at £697",

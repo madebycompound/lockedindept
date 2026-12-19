@@ -8,7 +8,8 @@ DTSTAMP:20261219T110000Z
 DTSTART:20261230T110000Z
 DTEND:20261230T120000Z
 SUMMARY:Make 2027 your most consistent year (Locked In Dept.)
-DESCRIPTION:Free live working session with Josh Pearson. Bring something to write on. The link is emailed on the morning and will be at https://lockedindept.com/workshop/live
+DESCRIPTION:Free live working session with Josh Pearson. Bring something to write on. Join on Google Meet: https://meet.google.com/nry-vjia-odr  Dial-in and details: https://lockedindept.com/workshop/live
+LOCATION:https://meet.google.com/nry-vjia-odr
 URL:https://lockedindept.com/workshop/live
 BEGIN:VALARM
 TRIGGER:-PT15M
