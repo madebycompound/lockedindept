@@ -1,7 +1,7 @@
 /* Compound client review. A client opens a private link (/review/?p=token), watches each cut, leaves notes pinned to the timecode, then approves or sends changes. No login: the token is the key, and every read and write goes through three database functions that check it. */
 (function(){
   var SB='https://pqsgymxddtrmzpcawzxi.supabase.co',KEY='sb_publishable_wBq1dszXPJ2CZzqkQIRXTA_hXE3b3zI';
-  var NOTIFY='https://lockedindept.com/api/compound-review-notify';
+  var NOTIFY='https://lockedindept.com/api/compound-review-notify',FILES='https://lockedindept.com/api/compound-files';
   var root=document.getElementById('rv'),token=new URLSearchParams(location.search).get('p')||'';
   var data=null,D=null,V=null,player=null,now=0,dur=0,active=null,armed=false,ui={};
   var STATUS={editing:'In the edit',review:'Ready for your review',changes:'Changes sent',approved:'Approved'};
@@ -65,18 +65,36 @@
     ui.tl.addEventListener('click',function(e){if(e.target.tagName==='BUTTON'||!player||!dur)return;var r=ui.tl.getBoundingClientRect();seek(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*dur);});
     pick(V);}
 
+  /* An uploaded film plays in the browser's own player; this gives it the same controls the Vimeo player has. */
+  function filePlayer(vid){var cb={};
+    function meta(){return new Promise(function(res){if(vid.readyState>=1)res();else vid.addEventListener('loadedmetadata',function(){res();},{once:true});});}
+    vid.addEventListener('timeupdate',function(){if(cb.timeupdate)cb.timeupdate({seconds:vid.currentTime,duration:vid.duration||0});});
+    return {getDuration:function(){return meta().then(function(){return vid.duration||0;});},getVideoWidth:function(){return meta().then(function(){return vid.videoWidth;});},getVideoHeight:function(){return meta().then(function(){return vid.videoHeight;});},
+      on:function(e,f){cb[e]=f;},setCurrentTime:function(s){vid.currentTime=s;return Promise.resolve(s);},pause:function(){vid.pause();return Promise.resolve();},
+      destroy:function(){try{vid.pause();vid.removeAttribute('src');vid.load();}catch(e){}return Promise.resolve();}};}
+  function wire(){
+    player.getDuration().then(function(s){dur=s||0;drawTimeline();}).catch(function(){});
+    Promise.all([player.getVideoWidth(),player.getVideoHeight()]).then(function(a){if(a[0]&&a[1]){ui.player.style.aspectRatio=a[0]+' / '+a[1];ui.player.style.maxWidth=a[1]>a[0]?'min(100%,calc(78svh * '+a[0]+' / '+a[1]+'))':'';}}).catch(function(){});
+    player.on('timeupdate',function(t){now=t.seconds||0;if(t.duration)dur=t.duration;tick();});}
+  function filesBox(href,label){return el('div',{style:'padding:24px;display:flex;flex-direction:column;gap:20px;align-items:center'},
+    el('p',{class:'label dim',text:'These files open in a new tab'}),el('a',{class:'pill',href:href,target:'_blank',rel:'noopener',text:label}));}
+
   function pick(v){V=v;now=0;dur=0;active=null;armed=false;
     clear(ui.vers);D.versions.forEach(function(x){ui.vers.appendChild(el('button',{type:'button',class:'rv-chip','aria-pressed':x.id===v.id?'true':'false',text:'V'+x.n,on:{click:function(){if(x.id!==V.id)pick(x);}}}));});
     if(player){try{player.destroy();}catch(e){}player=null;}
-    clear(ui.player);ui.player.style.aspectRatio='';
-    var src=vimeo(v.url);
-    if(src&&window.Vimeo){var f=el('iframe',{src:src,allow:'autoplay; fullscreen; picture-in-picture',allowfullscreen:true,title:D.title+' V'+v.n});ui.player.appendChild(f);
-      player=new Vimeo.Player(f);
-      player.getDuration().then(function(s){dur=s||0;drawTimeline();}).catch(function(){});
-      Promise.all([player.getVideoWidth(),player.getVideoHeight()]).then(function(a){if(a[0]&&a[1]){ui.player.style.aspectRatio=a[0]+' / '+a[1];if(a[1]>a[0])ui.player.style.maxWidth='min(100%,calc(78svh * '+a[0]+' / '+a[1]+'))';else ui.player.style.maxWidth='';}}).catch(function(){});
-      player.on('timeupdate',function(t){now=t.seconds||0;if(t.duration)dur=t.duration;tick();});
-    }else{ui.player.appendChild(el('div',{style:'padding:24px;display:flex;flex-direction:column;gap:20px;align-items:center'},
-      el('p',{class:'label dim',text:'These files open in a new tab'}),el('a',{class:'pill',href:v.url,target:'_blank',rel:'noopener',text:'Open the files'})));}
+    clear(ui.player);ui.player.style.aspectRatio='';ui.player.style.maxWidth='';
+    var src=v.file_key?null:vimeo(v.url);
+    if(v.file_key){ui.player.appendChild(el('p',{class:'label dim',text:'Loading the film.'}));
+      fetch(FILES,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'get',token:token,version:v.id})})
+        .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.error||'');return j;});}).then(function(j){
+          if(V!==v)return;v._dl=j.download;clear(ui.player);
+          if(/\.(mp4|m4v|mov|webm)$/i.test(v.file_name||v.file_key)){var vid=el('video',{src:j.play,controls:true,playsinline:true,preload:'metadata','aria-label':D.title+' V'+v.n});ui.player.appendChild(vid);player=filePlayer(vid);wire();}
+          else ui.player.appendChild(filesBox(j.download,'Download the files'));
+          drawTimeline();drawPanel();
+        }).catch(function(){if(V!==v)return;clear(ui.player);ui.player.appendChild(el('p',{class:'label dim',style:'padding:24px',text:'The film could not be loaded. Refresh the page, or email info@madebycompound.com.'}));});
+    }else if(src&&window.Vimeo){var f=el('iframe',{src:src,allow:'autoplay; fullscreen; picture-in-picture',allowfullscreen:true,title:D.title+' V'+v.n});ui.player.appendChild(f);
+      player=new Vimeo.Player(f);wire();
+    }else ui.player.appendChild(filesBox(v.url,'Open the files'));
     drawTimeline();drawPanel();}
 
   function seek(s){if(!player)return;player.setCurrentTime(s).catch(function(){});now=s;tick();}
@@ -109,7 +127,7 @@
       p.appendChild(el('div',{class:'rv-acts'},ui.approve,ui.send));
     }
     p.appendChild(ui.msg);
-    if(V.download_url)p.appendChild(el('p',null,el('a',{class:'link',href:V.download_url,target:'_blank',rel:'noopener',text:D.status==='approved'&&isLast?'Download the final files':'Download this cut'})));
+    if(V._dl||V.download_url)p.appendChild(el('p',null,el('a',{class:'link',href:V._dl||V.download_url,target:'_blank',rel:'noopener',text:D.status==='approved'&&isLast?'Download the final files':'Download this cut'})));
     ui.count=el('span',{class:'label dim'});
     p.appendChild(el('div',null,el('div',{class:'st-row',style:'margin-bottom:14px'},el('h2',{class:'label',text:'Notes'}),ui.count),ui.notes=el('div',{class:'rv-notes'})));
     drawNotes();

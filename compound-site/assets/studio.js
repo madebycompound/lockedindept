@@ -1,7 +1,8 @@
 /* Compound studio: Josh's side of the client review portal. Sign in by email link, then create projects, add deliverables and cuts, copy the client link, and resolve or reply to notes. The database only lets the studio email read or write here. */
 (function(){
   var SB='https://pqsgymxddtrmzpcawzxi.supabase.co',KEY='sb_publishable_wBq1dszXPJ2CZzqkQIRXTA_hXE3b3zI';
-  var root=document.getElementById('st'),who=document.getElementById('st-who');
+  var FILES='https://lockedindept.com/api/compound-files';
+  var root=document.getElementById('st'),who=document.getElementById('st-who'),busy=false;
   if(!window.supabase){root.textContent='The studio could not load. Refresh the page.';return;}
   var sb=window.supabase.createClient(SB,KEY),projects=[],booted=false;
   var STATUS={editing:'In the edit',review:'With the client',changes:'Changes requested',approved:'Approved'};
@@ -18,6 +19,26 @@
   function fail(e){alert((e&&e.message)||'That did not save. Try again.');}
   function check(r){if(r.error)throw r.error;return r.data;}
   function link(p){return location.origin+'/review/?p='+p.token;}
+
+  /* Uploads. The file goes from this browser straight to storage in 16 MB parts, three at a time; a part that drops is retried. */
+  function api(body){return sb.auth.getSession().then(function(r){var t=r.data&&r.data.session&&r.data.session.access_token;
+    return fetch(FILES,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+(t||'')},body:JSON.stringify(body)});})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||'Storage did not respond.');return j;});});}
+  function putPart(url,blob,onp,tries){return new Promise(function(res,rej){var x=new XMLHttpRequest();x.open('PUT',url);
+    x.upload.onprogress=function(e){onp(e.loaded);};x.onload=function(){if(x.status>=200&&x.status<300)res();else again();};x.onerror=again;x.send(blob);
+    function again(){onp(0);if(tries>0)setTimeout(function(){putPart(url,blob,onp,tries-1).then(res,rej);},1500*(6-tries));else rej(new Error('The upload dropped. Check your connection and send it again.'));}});}
+  function upload(file,onp){var info=null;
+    return api({action:'start',name:file.name,size:file.size,type:file.type}).then(function(j){info=j;var done=0,live={},next=0;
+      function report(){var n=done,k;for(k in live)n+=live[k];onp(Math.min(1,n/file.size));}
+      function worker(){if(next>=j.urls.length)return Promise.resolve();var i=next++,blob=file.slice(i*j.partSize,Math.min(file.size,(i+1)*j.partSize));
+        return putPart(j.urls[i],blob,function(n){live[i]=n;report();},5).then(function(){delete live[i];done+=blob.size;report();return worker();});}
+      return Promise.all([worker(),worker(),worker()]);
+    }).then(function(){return api({action:'complete',key:info.key,uploadId:info.uploadId,size:file.size});})
+      .then(function(){return info.key;},function(e){if(info)api({action:'abort',key:info.key,uploadId:info.uploadId}).catch(function(){});throw e;});}
+  function size(n){return n>=1073741824?(n/1073741824).toFixed(2)+' GB':Math.max(1,Math.round(n/1048576))+' MB';}
+  function keysOf(ds){var k=[];ds.forEach(function(d){d.cp_versions.forEach(function(v){if(v.file_key)k.push(v.file_key);});});return k;}
+  function wipe(keys){if(keys.length)api({action:'delete',keys:keys}).catch(function(){});}
+  addEventListener('beforeunload',function(e){if(busy){e.preventDefault();e.returnValue='';}});
 
   /* sign in */
   function showLogin(note){clear(root);who.textContent='Studio';
@@ -80,13 +101,13 @@
       field('Deliverable',title),field('Format',spec),el('button',{class:'pill',type:'submit',text:'Add deliverable'})));
     root.appendChild(el('p',{style:'margin-top:clamp(40px,6vw,72px)'},el('button',{class:'st-btn dim',type:'button',text:'Delete this project',on:{click:function(){
       if(!confirm('Delete "'+p.title+'" with every cut and note? The client link stops working. This cannot be undone.'))return;
-      sb.from('cp_projects').delete().eq('id',p.id).then(function(r){check(r);location.hash='#/';return reload();}).catch(fail);}}})));}
+      var keys=keysOf(p.cp_deliverables);sb.from('cp_projects').delete().eq('id',p.id).then(function(r){check(r);wipe(keys);location.hash='#/';return reload();}).catch(fail);}}})));}
 
   function deliverable(p,d){var last=d.cp_versions[d.cp_versions.length-1],box=el('section',{class:'st-del'});
     var sel=el('select',{'aria-label':'Status',style:'font:inherit;font-size:.9rem;color:var(--paper);background:transparent;border:1px solid var(--dim);border-radius:999px;padding:10px 14px;min-height:44px'});
     Object.keys(STATUS).forEach(function(k){var o=el('option',{value:k,text:STATUS[k],style:'color:#000'});if(k===d.status)o.selected=true;sel.appendChild(o);});
     sel.addEventListener('change',function(){sb.from('cp_deliverables').update({status:sel.value}).eq('id',d.id).then(function(r){check(r);return reload();}).catch(fail);});
-    box.appendChild(el('div',{class:'st-row'},el('div',null,el('h2',{class:'m',text:d.title}),el('p',{class:'label dim',style:'margin-top:8px',text:[d.spec,last?'V'+last.n+' sent '+day(last.created_at):'No cut uploaded',last?'Round '+last.n+' of '+p.rounds:null].filter(Boolean).join('  /  ')})),
+    box.appendChild(el('div',{class:'st-row'},el('div',null,el('h2',{class:'m',text:d.title}),el('p',{class:'label dim',style:'margin-top:8px',text:[d.spec,last?'V'+last.n+' sent '+day(last.created_at):'No cut uploaded',last&&last.file_name?last.file_name+(last.file_size?' ('+size(+last.file_size)+')':''):null,last?'Round '+last.n+' of '+p.rounds:null].filter(Boolean).join('  /  ')})),
       el('div',{class:'st-row'},el('span',{class:'label '+stClass(d.status),text:STATUS[d.status]}),sel)));
     if(last&&last.n>=p.rounds&&d.status!=='approved')box.appendChild(el('p',{class:'label rv-warn',text:'This is the last included round.'}));
 
@@ -105,14 +126,23 @@
         sb.from('cp_notes').insert({version_id:last.id,t:null,author:'Compound',from_studio:true,body:reply.value.trim()}).then(function(r){check(r);return reload();}).catch(fail);}}},
         field('Reply to the client',reply),el('button',{class:'pill ghost',type:'submit',text:'Post reply'})));}
 
-    var url=el('input',{type:'url',required:true,placeholder:'https://vimeo.com/...'}),dl=el('input',{type:'url',placeholder:'Optional'});
-    box.appendChild(el('form',{class:'st-form',on:{submit:function(e){e.preventDefault();var u=url.value.trim(),x=dl.value.trim();
-      if(!/^https:\/\//i.test(u)||(x&&!/^https:\/\//i.test(x))){alert('Links need to start with https://');return;}
-      sb.from('cp_versions').insert({deliverable_id:d.id,n:(last?last.n:0)+1,url:u,download_url:x||null}).then(function(r){check(r);
-        return sb.from('cp_deliverables').update({status:'review'}).eq('id',d.id);}).then(function(r){check(r);return reload();}).catch(fail);}}},
-      field(last?'Next cut: Vimeo link for V'+(last.n+1):'First cut: Vimeo link',url),field('Download link for the file',dl),el('button',{class:'pill',type:'submit',text:last?'Send V'+(last.n+1):'Send V1'})));
+    var nextN=(last?last.n:0)+1,file=el('input',{type:'file',accept:'video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm,.zip,.pdf',style:'border:0;padding:8px 0;font-size:.95rem'}),
+      url=el('input',{type:'url',placeholder:'Vimeo or Drive link'}),dl=el('input',{type:'url',placeholder:'Only with a link'}),
+      go=el('button',{class:'pill',type:'submit',text:'Send V'+nextN}),prog=el('p',{class:'label',role:'status',hidden:true,style:'flex-basis:100%'});
+    function saved(row){row.deliverable_id=d.id;row.n=nextN;return sb.from('cp_versions').insert(row).then(function(r){check(r);return sb.from('cp_deliverables').update({status:'review'}).eq('id',d.id);}).then(function(r){check(r);return reload();});}
+    box.appendChild(el('form',{class:'st-form',on:{submit:function(e){e.preventDefault();if(busy)return;var f=file.files&&file.files[0],u=url.value.trim(),x=dl.value.trim();
+      if(!f&&!u){alert('Choose a file or paste a link.');return;}
+      if(!f&&(!/^https:\/\//i.test(u)||(x&&!/^https:\/\//i.test(x)))){alert('Links need to start with https://');return;}
+      if(!f){saved({url:u,download_url:x||null}).catch(fail);return;}
+      busy=true;go.disabled=true;prog.hidden=false;prog.textContent='Starting the upload.';
+      upload(f,function(p){prog.textContent='Uploading '+f.name+': '+Math.floor(p*100)+'% of '+size(f.size)+'. Keep this tab open.';})
+        .then(function(key){prog.textContent='Saving.';return saved({file_key:key,file_name:f.name.slice(0,200),file_size:f.size});})
+        .catch(function(err){prog.textContent=(err&&err.message)||'That did not upload.';prog.className='label rv-warn';go.disabled=false;})
+        .then(function(){busy=false;});}}},
+      field((last?'Next cut':'First cut')+': upload the file',file),field('Or paste a link',url),field('Download link',dl),go,prog,
+      el('p',{class:'label dim',style:'flex-basis:100%',text:'Export as MP4 (H.264) so it plays on every device. The client watches and downloads this same file. Up to 20 GB.'})));
     box.appendChild(el('p',null,el('button',{class:'st-btn dim',type:'button',text:'Remove deliverable',on:{click:function(){if(!confirm('Remove "'+d.title+'" with its cuts and notes?'))return;
-      sb.from('cp_deliverables').delete().eq('id',d.id).then(function(r){check(r);return reload();}).catch(fail);}}})));
+      var keys=keysOf([d]);sb.from('cp_deliverables').delete().eq('id',d.id).then(function(r){check(r);wipe(keys);return reload();}).catch(fail);}}})));
     return box;}
 
   boot();
