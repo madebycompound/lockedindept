@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:'Archivo';font-weight:500;src:url(/fonts/archivo-500.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;src:url(/fonts/archivo-800.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1350px;overflow:hidden;background:#0B0B0B;font-family:Archivo,Helvetica,Arial,sans-serif}
+.s{position:absolute;inset:0;padding:72px;display:flex;flex-direction:column;color:#ECEBE7;overflow:hidden}
+.top,.bot{display:flex;justify-content:space-between;font-size:24px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;position:relative;z-index:2}
+.m{opacity:.55}.bot{margin-top:56px}
+.mv{margin-top:auto;transform-origin:0% 100%;will-change:transform}
+.qm{font-weight:800;font-size:260px;line-height:.6;letter-spacing:-.06em;height:120px;color:#E8FF2A;margin-bottom:150px}
+.q{font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.92;font-size:104px}
+/* two grain layers moving against each other, plus a soft vignette, so it reads as film and not as noise */
+.g{position:absolute;inset:-320px;background:url(/img/grain.png);pointer-events:none;z-index:5;mix-blend-mode:screen}
+.g.a{opacity:.26}.g.b{opacity:.16;background-size:420px;mix-blend-mode:overlay}
+.v{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 40% 62%,rgba(236,235,231,.07),rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%)}
+</style>
+<body data-dur="6">
+<div class="s"><div class="top"><span>Locked In Dept.</span><span class="m">A message from a client</span></div>
+<div class="mv" id="mv"><div class="qm">“</div><h1 class="q">If you told me I'd be where I am now on that first call I would have laughed.</h1></div>
+<div class="bot"><span class="m">001</span><span>Swipe →</span></div>
+<div class="v" id="v"></div><div class="g a" id="ga"></div><div class="g b" id="gb"></div></div>
+<script>
+// Pure function of time, 6 second seamless loop. The text is on screen from the first frame, because that frame is the grid cover.
+window.setT=function(t){
+  var u=(1-Math.cos(t/6*Math.PI*2))/2;                       // 0 → 1 → 0 across the loop
+  document.getElementById('mv').style.transform='scale('+(1+.028*u)+')';
+  var f=Math.floor(t*14),h=function(n){var x=Math.sin(f*n)*43758.5453;return x-Math.floor(x)};
+  document.getElementById('ga').style.transform='translate('+Math.round((h(12.9898)-.5)*300)+'px,'+Math.round((h(78.233)-.5)*300)+'px)';
+  document.getElementById('gb').style.transform='translate('+Math.round((h(39.346)-.5)*300)+'px,'+Math.round((h(11.135)-.5)*300)+'px)';
+  document.getElementById('v').style.opacity=.85+.15*(h(93.989));   // faint projector flicker
+};
+document.fonts.ready.then(function(){window.setT(0);window.READY=true});
+</script>
