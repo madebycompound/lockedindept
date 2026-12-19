@@ -47,5 +47,20 @@
       "destination": "/",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/(review|studio)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
   ]
 }
