@@ -26,8 +26,11 @@ module.exports = async (req, res) => {
   let mailed = false;
   try {
     const first = name.split(" ")[0];
-    await send(Object.assign({ to: email }, ws ? workshop.confirm(first) : course.kit(first), { unsub: `https://lockedindept.com/api/course?unsub=${id}&t=${token(id)}` }));
+    const unsub = `https://lockedindept.com/api/course?unsub=${id}&t=${token(id)}`;
+    const [nowMail, later] = ws ? workshop.onSignup(first, Date.now()) : [course.kit(first), null];
+    await send(Object.assign({ to: email }, nowMail, { unsub }));
     mailed = true;
+    if (later) await send(Object.assign({ to: email }, later, { unsub })).catch(() => {}); // the 15-minute reminder, scheduled with the email service
   } catch (e) {}
   if (!saved && !mailed) return res.status(502).json({ error: "Something went wrong. Try again in a minute." });
   return res.status(200).json({ ok: true, id: saved ? id : null, t: saved ? token(id) : null });

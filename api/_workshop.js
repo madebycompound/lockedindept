@@ -8,8 +8,24 @@ const LIVE_URL = "https://meet.google.com/nry-vjia-odr"; // Google Meet room. Th
 const REPLAY_URL = ""; // where the recording can be watched
 const WHY = "you saved a seat for the 30 December workshop at lockedindept.com";
 const PITCH = "The 90 Days is where this plan gets done, with a daily plan in the app and a live call every Tuesday from 5 January. £697 until midnight on 31 December, then £1,497.";
+const START = Date.UTC(2026, 11, 30, 11, 0), END = START + 36e5, SOON_AT = "2026-12-30T10:45:00Z";
+const soon = first => ({
+  subject: "We start in 15 minutes",
+  kicker: "Workshop / 11am", title: "15 minutes.",
+  body: `${first}, we start at 11am UK time. Grab a pen and something to write on.\n\nThe room is open now.\n\nJosh`,
+  cta: "Join on Google Meet", url: LIVE_URL || SITE + "/workshop/live", why: WHY, at: SOON_AT
+});
+// What a new signup gets, depending on when they sign up: [email to send now, email to schedule for 10:45 or null].
+function onSignup(first, now) {
+  const m = module.exports;
+  if (now >= Date.UTC(2026, 11, 31) && now < Date.UTC(2027, 0, 1) && REPLAY_URL) return [m.replay(first), null];
+  if (now >= END) return [{ subject: "You're on the list for the replay", kicker: "Workshop / Replay", title: "Replay's coming.",
+    body: `${first}, the live session has finished. I'll send you the recording as soon as it's up. It stays up until midnight on 31 December.\n\nJosh`, why: WHY }, null];
+  if (now >= Date.UTC(2026, 11, 30, 8, 0) && LIVE_URL) return [Object.assign(m.reminder(first), { subject: "You're in. It's today at 11am", title: "You're in. Today." }), now < Date.parse(SOON_AT) - 6e5 ? soon(first) : null];
+  return [m.confirm(first), null];
+}
 module.exports = {
-  LIVE_URL, REPLAY_URL,
+  LIVE_URL, REPLAY_URL, SOON_AT, soon, onSignup,
   day: "2026-12-30", after: "2026-12-31",
   confirm: first => ({
     subject: "You're in. Wednesday 30 December, 11am",

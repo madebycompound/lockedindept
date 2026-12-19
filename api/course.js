@@ -29,11 +29,11 @@ module.exports = async (req, res) => {
   if (!key) return res.status(503).json({ error: "SUPABASE_SERVICE_ROLE_KEY not set" });
   const now = new Date(), ymd = now.toISOString().slice(0, 10), since = new Date(now.getTime() - 45 * 864e5).toISOString();
   const get = async like => { const r = await fetch(`${URL_}/rest/v1/leads?select=id,email,note,created_at&note=like.${like}*&created_at=gte.${since}`, { headers: H }); return r.ok ? await r.json() : []; };
-  // Workshop emails by hand, to one address only: &workshop=0 (confirmation), 1 (reminder) or 2 (replay), with &to=<email>.
+  // Workshop emails by hand, to one address only: &workshop=0 (confirmation), 1 (reminder), 2 (replay) or 3 (15-minute reminder), with &to=<email>.
   if (q.workshop != null) {
     if (!q.to) return res.status(400).json({ error: "add &to=<email>" });
-    const m = [workshop.confirm, workshop.reminder, workshop.replay][+q.workshop]; if (!m) return res.status(400).json({ error: "workshop=0, 1 or 2" });
-    await send(Object.assign({ to: q.to }, m("Josh"))); return res.status(200).json({ sent: [[q.to, "workshop " + q.workshop]] });
+    const m = [workshop.confirm, workshop.reminder, workshop.replay, workshop.soon][+q.workshop]; if (!m) return res.status(400).json({ error: "workshop=0, 1, 2 or 3" });
+    await send(Object.assign({ to: q.to }, m("Josh"), { at: undefined })); return res.status(200).json({ sent: [[q.to, "workshop " + q.workshop]] });
   }
   const [kits, apps, res_] = [await get("KIT"), await get("APPLICATION"), await get("RESERVATION")];
   const applied = new Set(apps.concat(res_).map(a => (a.email || "").toLowerCase())); // applied or reserved: no pitch emails
@@ -77,7 +77,9 @@ module.exports = async (req, res) => {
       if (ymd === workshop.day && workshop.LIVE_URL && !has(L, "w1")) { tag = "w1"; mail = workshop.reminder(firstOf(L)); }
       else if (ymd === workshop.after && workshop.REPLAY_URL && !has(L, "w2")) { tag = "w2"; mail = workshop.replay(firstOf(L)); }
       if (!mail) continue;
-      try { await send(Object.assign({ to: L.email }, mail, { unsub: unsubOf(L) })); await mark(L, tag); sent.push([L.email, tag]); }
+      try { await send(Object.assign({ to: L.email }, mail, { unsub: unsubOf(L) })); await mark(L, tag); sent.push([L.email, tag]);
+        // second reminder: handed to the email service now, delivered at 10:45, fifteen minutes before the start
+        if (tag === "w1" && now.getTime() < Date.parse(workshop.SOON_AT) - 6e5) { await send(Object.assign({ to: L.email }, workshop.soon(firstOf(L)), { unsub: unsubOf(L) })); sent.push([L.email, "w1 soon"]); } }
       catch (e) { console.error(L.email, e.message); }
     }
   }
