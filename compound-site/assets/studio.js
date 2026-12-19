@@ -41,16 +41,27 @@
   addEventListener('beforeunload',function(e){if(busy){e.preventDefault();e.returnValue='';}});
 
   /* sign in */
-  function showLogin(note){clear(root);who.textContent='Studio';
-    var email=el('input',{id:'st-email',type:'email',autocomplete:'email',required:true}),msg=el('p',{class:'rv-msg',role:'status',hidden:!note,text:note||''});
+  function showLogin(note){clear(root);who.textContent='Studio';booted=false;
+    var email=el('input',{id:'st-email',type:'email',autocomplete:'email',required:true}),msg=el('p',{class:'rv-msg',role:'status',hidden:!note,text:note||''}),
+      code=el('input',{id:'st-code',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'10'}),sent='',
+      send=el('button',{class:'pill',type:'submit',text:'Email me a code'}),
+      step2=el('div',{hidden:true,style:'display:none;flex-direction:column;gap:28px'},el('label',{for:'st-code'},el('span',{class:'label dim',text:'Code from the email'}),code),
+        el('button',{class:'pill',type:'button',text:'Sign in',on:{click:verify}}));
+    function say(t){msg.hidden=false;msg.textContent=t;}
+    function verify(){var cd=code.value.replace(/\D/g,'');if(cd.length<6){say('Type the code from the email.');code.focus();return;}
+      say('Checking.');sb.auth.verifyOtp({email:sent,token:cd,type:'email'}).then(function(r){
+        if(r.error||!r.data||!r.data.session){say('That code did not work. Check it, or send a new one.');return;}
+        boot();}).catch(function(){say('Could not check the code. Check your connection and try again.');});}
+    code.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();verify();}});
     root.appendChild(el('p',{class:'label dim',style:'margin-bottom:24px',text:'Studio'}));
     root.appendChild(el('h1',{class:'xl',text:'Sign in'}));
     root.appendChild(el('form',{class:'form',style:'margin-top:clamp(32px,5vw,64px)',novalidate:true,on:{submit:function(e){e.preventDefault();
-      var v=email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.hidden=false;msg.textContent='Enter your email.';return;}
-      msg.hidden=false;msg.textContent='Sending.';
-      sb.auth.signInWithOtp({email:v,options:{emailRedirectTo:location.origin+'/studio/',shouldCreateUser:false}}).then(function(r){
-        msg.textContent=r.error?'That did not send: '+r.error.message:'Check your email and open the link on this device.';});}}},
-      el('label',{for:'st-email'},el('span',{class:'label dim',text:'Email'}),email),el('button',{class:'pill',type:'submit',text:'Email me a link'}),msg));}
+      var v=email.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){say('Enter your email.');return;}
+      say('Sending.');send.disabled=true;
+      sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:false}}).then(function(r){send.disabled=false;
+        if(r.error){say('That did not send: '+r.error.message);return;}
+        sent=v;step2.hidden=false;step2.style.display='flex';send.textContent='Send a new code';send.className='pill ghost';say('Code sent to '+v+'. It can take a minute to arrive.');code.focus();});}}},
+      el('label',{for:'st-email'},el('span',{class:'label dim',text:'Email'}),email),send,step2,msg));}
 
   function boot(){sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;
     if(!s)return showLogin();
