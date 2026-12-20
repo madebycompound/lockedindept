@@ -102,3 +102,11 @@
     last=y;busy=false;});},{passive:true});
   n.addEventListener('focusin',function(){n.classList.remove('hide');});
 })();
+
+/* Behind-the-scenes loops: each one loads and plays only while it is on screen. */
+(function(){
+  var v=document.querySelectorAll('video[data-src]');if(!v.length||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;
+    if(e.isIntersecting){if(!x.src)x.src=x.getAttribute('data-src');var p=x.play();if(p&&p.catch)p.catch(function(){});}else x.pause();});},{rootMargin:'200px'});
+  [].forEach.call(v,function(x){io.observe(x)});
+})();
