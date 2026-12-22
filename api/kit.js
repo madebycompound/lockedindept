@@ -9,7 +9,7 @@ const token = id => crypto.createHmac("sha256", process.env.CRON_SECRET || proce
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-  if (b.company) return res.status(200).json({ ok: true });
+  const trap = !!b.lid_trap; // hidden trap field. It used to be called "company" and browser autofill filled it, which silently dropped real signups. A tripped trap is now saved and flagged, never dropped; it just gets no email.
   if (b.action === "calc") return saveCalc(b, res);
   const name = clean(b.name, 80), email = clean(b.email, 200).toLowerCase(), handle = clean(b.handle, 80).replace(/^@/, "");
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: "Add your name and a valid email." });
@@ -17,7 +17,8 @@ module.exports = async (req, res) => {
   const url = process.env.SUPABASE_URL || "https://pqsgymxddtrmzpcawzxi.supabase.co";
   const anon = process.env.SUPABASE_ANON_KEY || "sb_publishable_wBq1dszXPJ2CZzqkQIRXTA_hXE3b3zI";
   let mailed = false, mailNote = "Mail: not sent";
-  try {
+  if (trap) mailNote = "Mail: not sent\nFlag: hidden field was filled, possible bot";
+  else try {
     const first = name.split(" ")[0];
     const unsub = `https://lockedindept.com/api/course?unsub=${id}&t=${token(id)}`;
     const [nowMail, later] = ws ? workshop.onSignup(first, Date.now()) : [course.kit(first), null];

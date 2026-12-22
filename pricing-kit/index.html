@@ -89,7 +89,7 @@
 <div class="af-row"><label for="k-name" class="lbl">First name</label><input id="k-name" name="name" autocomplete="given-name" required></div>
 <div class="af-row"><label for="k-email" class="lbl">Email</label><input id="k-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
 <div class="af-row"><label for="k-handle" class="lbl">Instagram <span class="mute">(optional)</span></label><input id="k-handle" name="handle" autocomplete="off" placeholder="@"></div>
-<div class="hp" aria-hidden="true"><label for="k-co">Company</label><input id="k-co" name="company" tabindex="-1" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><label for="k-co">Leave this field empty</label><input id="k-co" name="lid_trap" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other"></div>
 <p class="lbl err" role="alert" hidden></p>
 <button class="btn y" type="submit" style="width:100%"><span>Send me the kit</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></button>
 <p class="lbl mute" style="line-height:1.6;margin:0">You'll get the kit now and one email a day for five days, then the occasional note from Josh. Unsubscribe in one click. <a href="/privacy">Privacy</a>.</p>
@@ -112,7 +112,7 @@ f.addEventListener('submit',function(ev){
   ['name','email'].forEach(function(n){var el=f.elements[n],v=el.value.trim(),ok=v&&(n!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el;});
   if(bad){err.textContent='Add your name and a valid email.';err.hidden=false;bad.focus();return;}
   err.hidden=true; btn.disabled=true; btn.firstChild.textContent='Sending';
-  var d={name:f.elements.name.value,email:f.elements.email.value,handle:f.elements.handle.value,company:f.elements.company.value,
+  var d={name:f.elements.name.value,email:f.elements.email.value,handle:f.elements.handle.value,lid_trap:f.elements.lid_trap.value,
     source:(new URLSearchParams(location.search).get('utm_source'))||document.referrer||'direct'};
   fetch('/api/kit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})

@@ -519,7 +519,7 @@ img{max-width:100%}
 <div class="af-row"><label for="rs-name" class="lbl">Name</label><input id="rs-name" name="name" autocomplete="name" required></div>
 <div class="af-row"><label for="rs-email" class="lbl">Email</label><input id="rs-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
 <div class="af-row"><label for="rs-handle" class="lbl">Instagram <span style="color:var(--mute)">(optional)</span></label><input id="rs-handle" name="handle" autocomplete="off" placeholder="@"></div>
-<div class="af-hp" aria-hidden="true"><label for="rs-co">Company</label><input id="rs-co" name="company" tabindex="-1" autocomplete="off"></div>
+<div class="af-hp" aria-hidden="true"><label for="rs-co">Leave this field empty</label><input id="rs-co" name="lid_trap" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other"></div>
 <p class="af-err lbl" role="alert" hidden></p>
 <button class="btn" type="submit" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow);justify-content:space-between;min-height:60px;width:100%;cursor:pointer;font-family:inherit"><span>Reserve my place</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></button>
 </form>
@@ -645,7 +645,7 @@ f.addEventListener('submit',function(ev){
   ['name','email'].forEach(function(n){var el=f.elements[n],ok=el.value.trim()&&(n!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el;});
   if(bad){err.textContent='Fill in the highlighted fields.';err.hidden=false;bad.focus();return;}
   err.hidden=true; btn.disabled=true; btn.firstChild.textContent='Sending';
-  var d={}; ['name','email','handle','plan','company'].forEach(function(n){d[n]=f.elements[n].value});
+  var d={}; ['name','email','handle','plan','lid_trap'].forEach(function(n){d[n]=f.elements[n].value});
   d.source=(new URLSearchParams(location.search).get('utm_source'))||document.referrer||'direct';
   fetch('/api/apply',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
     if(!x.ok) throw new Error(x.j&&x.j.error||'');

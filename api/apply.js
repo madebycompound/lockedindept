@@ -6,7 +6,7 @@ const clean = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-  if (b.company) return res.status(200).json({ ok: true }); // honeypot: bots fill hidden fields
+  if (b.lid_trap) return res.status(200).json({ ok: true }); // trap field: bots fill hidden fields. Was named "company", which browser autofill also filled, so real people were dropped.
   // Reservation from the buy buttons while checkout links aren't live: name, email, plan.
   if (b.plan) {
     const PLANS = { full: "Group, £697", split: "Group, 3 x £247", oneone: "1:1, £2,000" };
