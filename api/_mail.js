@@ -20,5 +20,13 @@ async function send({ to, subject, ...rest }) {
   if (!r.ok) throw new Error("Resend " + r.status + " " + await r.text());
   return r.json();
 }
+// What happened to an email after the service accepted it: delivered, bounced, complained, suppressed and so on.
+async function status(id) {
+  try {
+    const r = await fetch("https://api.resend.com/emails/" + id, { headers: { authorization: "Bearer " + process.env.RESEND_API_KEY } });
+    if (!r.ok) return "status check " + r.status;
+    return (await r.json()).last_event || "unknown";
+  } catch (e) { return "status check failed"; }
+}
 function weekKey(d) { const x = new Date(d || Date.now()); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); }
-module.exports = { send, shell, weekKey };
+module.exports = { send, shell, weekKey, status };

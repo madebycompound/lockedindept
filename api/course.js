@@ -4,7 +4,7 @@
 // Also handles unsubscribe links: /api/course?unsub=<lead id>&t=<token>.
 // Needs SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY and CRON_SECRET in Vercel (the same ones the check-in reminders use).
 // Test by hand (sends to you only, records nothing): /api/course?key=<CRON_SECRET>&to=<your email>&day=<1-5>, or &closing=1|2, or &nudge=1
-const { send } = require("./_mail");
+const { send, status } = require("./_mail");
 const course = require("./_course");
 const { token } = require("./kit");
 const workshop = require("./_workshop");
@@ -81,6 +81,15 @@ module.exports = async (req, res) => {
         // second reminder: handed to the email service now, delivered at 10:45, fifteen minutes before the start
         if (tag === "w1" && now.getTime() < Date.parse(workshop.SOON_AT) - 6e5) { await send(Object.assign({ to: L.email }, workshop.soon(firstOf(L)), { unsub: unsubOf(L) })); sent.push([L.email, "w1 soon"]); } }
       catch (e) { console.error(L.email, e.message); }
+    }
+  }
+  // delivery check: for every workshop and kit signup whose first email was accepted, record what the email service did with it
+  if (!test) {
+    const FINAL = /Delivery: (delivered|bounced|complained|suppressed|failed|canceled)/;
+    for (const L of (await get("WORKSHOP")).concat(kits)) {
+      const m = (L.note || "").match(/Mail: accepted ([0-9a-f-]{36})/); if (!m || FINAL.test(L.note)) continue;
+      const note = (L.note || "").split("\n").filter(l => !l.startsWith("Delivery: ")).concat("Delivery: " + await status(m[1])).join("\n");
+      await fetch(`${URL_}/rest/v1/leads?id=eq.${L.id}`, { method: "PATCH", headers: H, body: JSON.stringify({ note }) });
     }
   }
   // applicants: book-your-call nudge two days after applying

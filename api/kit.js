@@ -1,7 +1,7 @@
 // Retainer Pricing Kit opt-in: saves the lead (note starts "KIT"), sends the kit email now.
 // Lessons 1 to 5 follow from api/course.js. Email needs RESEND_API_KEY; the save works without it.
 const crypto = require("crypto");
-const { send } = require("./_mail");
+const { send, status } = require("./_mail");
 const course = require("./_course");
 const workshop = require("./_workshop");
 const clean = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -21,8 +21,10 @@ module.exports = async (req, res) => {
     const first = name.split(" ")[0];
     const unsub = `https://lockedindept.com/api/course?unsub=${id}&t=${token(id)}`;
     const [nowMail, later] = ws ? workshop.onSignup(first, Date.now()) : [course.kit(first), null];
-    await send(Object.assign({ to: email }, nowMail, { unsub }));
-    mailed = true; mailNote = "Mail: accepted";
+    const out = await send(Object.assign({ to: email }, nowMail, { unsub }));
+    mailed = true; mailNote = "Mail: accepted" + (out && out.id ? " " + out.id : "");
+    // Test signups (name contains "test") wait a few seconds and record what the email service did with the email.
+    if (out && out.id && /\btest\b/i.test(name)) { await new Promise(r => setTimeout(r, 6000)); mailNote += "\nDelivery: " + await status(out.id); }
     if (later) await send(Object.assign({ to: email }, later, { unsub })).catch(() => {}); // the 15-minute reminder, scheduled with the email service
   } catch (e) { mailNote = "Mail: FAILED " + clean(e.message, 160); }
   let saved = false;
