@@ -30,7 +30,7 @@ module.exports = {
   confirm: first => ({
     subject: "You're in. Wednesday 30 December, 11am",
     kicker: "Workshop / 30 December", title: "You're in.",
-    body: `${first}, you've got a seat.\n\nMake 2027 your most consistent year.\nWednesday 30 December, 11am UK time. About an hour, live with me.\n\nIt's a working session, so bring something to write on. You'll leave with three things: what is really capping your business, one sentence that positions you as a brand and not a freelancer, and your first ninety days planned back to this week.\n\nHere's the link to the room. Save it now:\n${LIVE_URL}\n\nI'll send it again on the morning. If you can't make it live, stay on the list and I'll send the replay. It comes down at midnight on the 31st.\n\nJosh`,
+    body: `${first}, you've got a seat.\n\nMake 2027 your most consistent year.\nWednesday 30 December, 11am UK time. About an hour, live with me.\n\nIt's a working session, so bring something to write on. You'll leave with three things: what is really capping your business, one sentence that positions you as a brand and not a freelancer, and your first ninety days planned back to this week.\n\nHere's the link to the room. Save it now:\n${LIVE_URL}\n\nI'll send it again on the morning.\n\nOne more reason to be there live: everyone in the room gets The Money Messages. Four messages, word for word, for the money already sitting in your business. It isn't in the replay.\n\nIf you can't make it live, stay on the list and I'll send the replay. It comes down at midnight on the 31st.\n\nJosh`,
     cta: "Add it to your calendar", url: SITE + "/workshop/make-2027-consistent.ics", why: WHY
   }),
   reminder: first => ({
