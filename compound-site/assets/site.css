@@ -241,7 +241,7 @@ a:hover .frame::after,.frame:hover::after{opacity:.6}
 .onset figcaption{position:absolute;left:14px;bottom:12px;z-index:42;color:#F2F1ED;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .onset.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,48px)}
 .onset.four .os{flex:none}
-@media (max-width:760px){.onset{flex-wrap:wrap}.onset .os:first-child{flex-basis:100%}.onset.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.onset{flex-wrap:wrap}.onset .os:first-child{flex-basis:100%}.onset.four{grid-template-columns:minmax(0,1fr)}}
 
 /* Work index: floating still on hover (desktop), thumbnail per row (phone). */
 .index .th{display:none}
