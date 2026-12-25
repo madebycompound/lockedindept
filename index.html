@@ -65,6 +65,12 @@ nav{display:flex;flex-wrap:wrap;gap:24px}nav a{text-decoration:none;min-height:4
 .mask{display:block;overflow:hidden;padding-bottom:.04em}.mask span{display:block}
 .door{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding-block:14px;border-top:1px solid var(--ink)}
 .door a{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
+.proofrow{display:flex;flex-wrap:wrap;gap:10px 40px;align-items:baseline;padding-block:20px;font-size:15px}
+.proofrow b{font-weight:800;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em;margin-right:6px}
+.apply-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;min-height:56px;transform:translateY(140%);transition:transform .3s}
+.apply-bar.on{transform:none}
+@media (min-width:900px){.btn.apply-bar{display:none}}
+@media (max-width:640px){#ritual .core{min-height:0;flex:1 1 100%;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:16px;padding-top:20px;padding-bottom:20px}#ritual .core>.lbl{display:none}#ritual .core .ghost{font-size:34px;line-height:1;flex:0 0 48px;margin:0}#ritual .core h3{font-size:22px;margin-bottom:6px}}
 .split{display:flex;flex-wrap:wrap}
 .split>*{min-width:0}
 .cell{padding:32px var(--gr) 40px var(--gl);display:flex;flex-direction:column;gap:56px}
@@ -160,9 +166,9 @@ img{max-width:100%}
 <section class="hero hx gut" id="top" data-particles-stage>
 <p class="lbl in" style="animation-delay:.05s;margin-bottom:22px">Locked In Dept.© / Est. 2026</p>
 <h1 class="big lines" style="margin-top:0"><span class="mask"><span class="up" style="animation-delay:.15s">Locked in.</span></span><span class="mask"><span class="up" style="animation-delay:.25s">Not locked away.</span></span></h1>
-<p class="lead in" style="animation-delay:.5s;margin:26px auto 0;text-align:center;max-width:40ch;font-size:clamp(17px,1.6vw,21px)">Creatives are the new athletes. This is where they train: business, body and being, ninety days at a time.</p>
+<p class="lead in" style="animation-delay:.5s;margin:26px auto 0;text-align:center;max-width:40ch;font-size:clamp(17px,1.6vw,21px)">A 90-day business programme for creative freelancers and agency owners who want consistent good months without burning out.</p>
 <p class="in" style="animation-delay:.65s;margin-top:30px"><a class="btn" href="/90-days" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow)">See the 90 days <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></p>
-<p class="lbl in" style="animation-delay:.8s;margin-top:18px">Founding cohort 001 / Starts 1 January</p>
+<p class="lbl in" style="animation-delay:.8s;margin-top:18px">Starts 1 January / £697 until 31 December, then £1,497</p>
 <div class="hxf in" style="animation-delay:.9s">
 <div class="fig o"><img src="/img/orange-motion.webp" alt="" fetchpriority="high" decoding="async"><span class="cap lbl">Fig. 01 / Move</span></div>
 <div class="fig"><img src="/img/red-exit.webp" alt="" decoding="async"><span class="cap lbl">Fig. 02 / Focus</span></div>
@@ -170,10 +176,19 @@ img{max-width:100%}
 </div>
 </section>
 
+<section aria-label="Proof" style="background:var(--ink);color:var(--paper)">
+<div class="gut proofrow">
+<span class="lbl" style="color:#A9A8A3">Case 001 / Josh Gore, filmmaker</span>
+<span><b>£500 → £5K</b> shoots to retainers</span>
+<span><b>£5K → £40K</b> a month, now with a team</span>
+<span><b>100</b> ideal clients in one room</span>
+</div>
+</section>
+
 <div class="door gut lbl">
 <span>Now enrolling / Founding cohort 001</span>
 <span>Doors close 31 December</span>
-<a class="arrow" href="/pricing-kit">Not ready? Get the free pricing kit <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+<a class="arrow" href="/workshop" data-until="2026-12-30T12:00:00Z">Free live workshop / Wed 30 Dec, 11am UK <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a><a class="arrow" href="/pricing-kit" data-from="2026-12-30T12:00:00Z" hidden>Not ready? Get the free pricing kit <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 <a class="arrow" href="/90-days">Get locked in <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 </div>
 
@@ -212,6 +227,17 @@ img{max-width:100%}
 <div class="std rv"><span class="lbl n">05</span><span class="do">Come back after a bad week</span><span class="dont">Disappear</span></div>
 <div class="std rv"><span class="lbl n">06</span><span class="do">Put family and health in the plan first</span><span class="dont">Lock ourselves away to succeed</span></div>
 <div class="std rv" style="border-bottom:1px solid var(--ink)"><span class="lbl n">07</span><span class="do">Judge ourselves on effort and action</span><span class="dont">Wait for the outcome to feel good</span></div>
+</div>
+</section>
+
+<section class="rule" aria-label="Free live workshop" data-until="2026-12-30T12:00:00Z">
+<div class="gut lbl" style="display:flex;justify-content:space-between;gap:16px;padding-block:20px;border-bottom:1px solid var(--ink)"><span>Free / Live with Josh</span><span>Wed 30 December / 11am UK</span></div>
+<div class="gut" style="display:flex;flex-wrap:wrap;gap:28px 48px;align-items:flex-end;padding-block:48px">
+<h2 class="big" style="flex:1 1 520px;min-width:0;margin:0;font-size:clamp(36px,5.4vw,88px);line-height:.88;letter-spacing:-.05em">Make 2027 your most consistent year.</h2>
+<div style="flex:1 1 320px;min-width:0;max-width:460px;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:17px;line-height:1.5;margin:0">One hour, live. You leave with your first 90 days planned. For freelancers and agency owners who already have paying clients.</p>
+<a class="btn" href="/workshop" style="justify-content:space-between;background:var(--yellow);color:var(--ink);border-color:var(--yellow)">Save my seat <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+</div>
 </div>
 </section>
 
@@ -307,6 +333,8 @@ new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!v.src)v.src='/i
 </div>
 </div>
 </section>
+<a class="btn apply-bar" href="/90-days" aria-hidden="true" tabindex="-1" style="justify-content:space-between;background:var(--yellow);color:var(--ink);border-color:var(--yellow)"><span>The 90 Days / £697</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+
 <section class="fin" aria-label="Finale">
 <canvas class="phys" data-phys="field" aria-hidden="true"></canvas>
 <div class="gut meta lbl" style="position:absolute;top:24px;left:0;right:0"><span>Locked in. Not locked away.</span><a class="arrow" href="/90-days" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:-14px">Get locked in <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></div>
@@ -368,5 +396,9 @@ document.querySelectorAll('canvas.phys').forEach(c=>{
 
 <script src="/particles.js" defer></script>
 <script src="/grain.js" defer></script>
+<script>(function(){var n=Date.now();document.querySelectorAll('[data-until]').forEach(function(e){if(n>=Date.parse(e.dataset.until))e.hidden=true});document.querySelectorAll('[data-from]').forEach(function(e){e.hidden=n<Date.parse(e.dataset.from)});
+var bar=document.querySelector('.apply-bar'),en=document.getElementById('enrol');if(bar&&en&&'IntersectionObserver' in window){var past=false,near=false;function u(){bar.classList.toggle('on',past&&!near)}
+new IntersectionObserver(function(e){near=e[0].isIntersecting||e[0].boundingClientRect.top<0;u()},{rootMargin:'0px 0px 200px 0px'}).observe(en);
+addEventListener('scroll',function(){past=scrollY>innerHeight*0.9;u()},{passive:true});}})();</script>
 </body>
 </html>

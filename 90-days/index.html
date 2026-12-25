@@ -109,7 +109,7 @@ nav{display:flex;flex-wrap:wrap;gap:24px}nav a{text-decoration:none;min-height:4
 .list li{display:flex;gap:24px;padding-block:18px;border-bottom:1px solid var(--ink);font-size:17px;line-height:1.4}
 .list li .lbl{flex:0 0 32px;padding-top:5px}
 @media (max-width:860px){.fcell{border-left:0!important}}
-@media (max-width:640px){.bar nav a,.foot a{min-height:44px;display:inline-flex;align-items:center}.bar>span:nth-child(n+3){display:none}.kitb>span:last-child{display:none}}
+@media (max-width:640px){.bar nav a,.foot a{min-height:44px;display:inline-flex;align-items:center}.bar>span:nth-child(n+3){display:none}.bar nav a.dk{display:none}.kitb>span:last-child{display:none}}
 @media (max-width:860px){.ffig{flex:1 1 100%!important;min-height:440px!important}}
 .out5{display:grid;grid-template-columns:repeat(5,1fr)}.out5 .cell{gap:14px;padding-top:28px;padding-bottom:36px}.out5 p:not(.big){font-size:15px;line-height:1.5;margin:0}@media (max-width:1100px){.out5{grid-template-columns:1fr}.out5 .cellR{border-right:0;border-bottom:1px solid var(--ink)}}
 .ag6{display:grid;grid-template-columns:repeat(4,1fr);column-gap:40px}@media (max-width:1100px){.ag6{grid-template-columns:repeat(2,1fr)}}@media (max-width:640px){.ag6{grid-template-columns:1fr}}
@@ -255,14 +255,14 @@ img{max-width:100%}
 <span style="font-weight:700">Locked In Dept.</span>
 <span>Founding cohort / £697</span>
 <span>Doors close 31 December</span>
-<nav aria-label="Main"><a href="/">Home</a><a href="/workshop">Workshop</a><a href="#cash">The money</a><a href="#week">The week</a><a href="#roadmap">13 Tuesdays</a><a href="#case">Case 001</a><a href="#join">Join</a></nav>
+<nav aria-label="Main"><a href="/">Home</a><a href="/workshop">Workshop</a><a class="dk" href="#cash">The money</a><a class="dk" href="#week">The week</a><a class="dk" href="#roadmap">13 Tuesdays</a><a href="#case">Case 001</a><a href="#join">Join</a></nav>
 </div>
 </header>
 
 <section class="split" id="top" aria-label="The 90 days">
 <div class="cell" style="flex:1 1 560px;gap:32px;padding-top:56px;padding-bottom:56px;justify-content:center">
 <p class="lbl in" style="animation-delay:.1s">The 90 days / Founding cohort / Doors close 31 December</p>
-<h1 class="big" style="font-size:clamp(44px,7.2vw,112px)"><span class="mask"><span class="up" style="animation-delay:.05s">Locked in.</span></span><span class="mask"><span class="up" style="animation-delay:.15s">Not locked</span></span><span class="mask"><span class="up" style="animation-delay:.25s">away.</span></span></h1>
+<h1 class="big" style="font-size:clamp(44px,7.2vw,112px)"><span class="mask"><span class="up" style="animation-delay:.05s">Consistent</span></span><span class="mask"><span class="up" style="animation-delay:.15s">good months.</span></span><span class="mask"><span class="up" style="animation-delay:.25s">Without</span></span><span class="mask"><span class="up" style="animation-delay:.35s">burning out.</span></span></h1>
 <p class="lead in" style="animation-delay:.7s;font-size:clamp(17px,1.4vw,20px);max-width:540px">Ninety days to charge like the expert, build the business around your genius, and get your health, your focus and your people back. For creatives who are burnt out, underpaid, or both.</p>
 <div class="in" style="animation-delay:.9s;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center">
 <a class="btn" href="#join" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow)">Join for £697 <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
@@ -429,13 +429,7 @@ img{max-width:100%}
 <figure style="margin:24px 0 0">
 <div class="vid" style="position:relative;aspect-ratio:16/9;width:100%;background:var(--ink);color:var(--paper);overflow:hidden">
 <img src="/img/case-001-poster.webp" alt="Josh Gore, mid-interview" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center" loading="lazy" decoding="async">
-<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2.4vw,32px)">
-<div class="lbl" style="display:flex;justify-content:space-between;gap:16px;opacity:.7"><span>Interview / 1080p</span><span>Film coming</span></div>
-<div style="display:flex;align-items:center;gap:clamp(14px,2vw,24px)">
-<span aria-hidden="true" style="width:clamp(52px,6vw,84px);height:clamp(52px,6vw,84px);border:1px solid var(--paper);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="24" viewBox="0 0 22 24" fill="currentColor"><path d="M2 1.5v21L21 12z"/></svg></span>
-<p class="big vidh" style="margin:0;font-size:clamp(28px,4.4vw,64px);line-height:.92;letter-spacing:-.04em">IN HIS<br>OWN WORDS</p>
-</div>
-</div>
+<span class="lbl" style="position:absolute;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);color:var(--paper);opacity:.8">Case 001 / Josh Gore</span>
 </div>
 </figure>
 <div class="nums">
