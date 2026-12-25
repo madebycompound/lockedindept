@@ -220,6 +220,14 @@ img{max-width:100%}
 /* the phone */
 .phw{justify-self:center;width:min(100%,330px)}
 .phb{position:relative;width:100%;aspect-ratio:390/844;border:3px solid var(--ink);border-radius:38px;overflow:hidden;background:#0B0B0B}
+.ph3{position:relative;perspective:1500px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.phr{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,3deg)) rotateY(var(--ry,-14deg));will-change:transform}
+.phr .phb{transform:translateZ(0.1px);box-shadow:0 0 0 1px #2e2e30}
+.phe{position:absolute;inset:0;border-radius:38px;background:#151516;border:3px solid #232325;pointer-events:none}
+.phe.bk{background:#0e0e0f;border-color:#1a1a1b}
+.phg{position:absolute;inset:0;border-radius:38px;pointer-events:none;transform:translateZ(1px);background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.14) 46%,rgba(255,255,255,0) 58%);background-size:260% 100%;background-position:var(--gx,60%) 0;mix-blend-mode:screen}
+.phs{position:absolute;left:8%;right:8%;bottom:-34px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,11,11,.34),rgba(11,11,11,0));transform:translateX(var(--sx,10px));pointer-events:none;filter:blur(2px)}
+@media (prefers-reduced-motion:reduce){.phr{transform:rotateX(2deg) rotateY(-10deg)}}
 .ph{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;background:#0B0B0B;color:#ECEBE7;font-family:var(--body);font-weight:500}
 .ph .sc{position:absolute;inset:0;display:flex;flex-direction:column}
 .ph .tp{padding:44px 20px 0;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9D9C97}
@@ -333,8 +341,8 @@ img{max-width:100%}
 <p class="rv" style="margin-top:8px;font-size:16px;line-height:1.5;max-width:520px;color:#3a3a38">Your score measures what you did against what you planned. Nobody else's standard, nobody else's week.</p>
 </div>
 <div class="phw">
-<p class="lbl" style="margin-bottom:12px;display:flex;justify-content:space-between"><span>The app</span><span>Tap it</span></p>
-<div class="phb"><div class="ph" id="ph">
+<p class="lbl" style="margin-bottom:12px;display:flex;justify-content:space-between"><span>The app</span><span>Tap it. Drag it.</span></p>
+<div class="ph3" id="ph3"><div class="phr" id="phr"><div class="phb"><div class="ph" id="ph">
 <div class="sc" id="ph-today">
 <div class="tp"><span>Day 12 of 90</span><span>Streak 9</span></div>
 <div style="margin:14px 20px 0;padding:20px 18px 18px;background:#E8FF2A;color:#0B0B0B;display:flex;flex-direction:column;gap:14px;min-height:250px">
@@ -369,8 +377,8 @@ img{max-width:100%}
 <div style="margin:30px 20px 0"><div class="rw" style="border-top-width:2px"><span>Ritual</span><b id="ph-rit">4 of 4</b></div><div class="rw" style="border-bottom:1px solid"><span>Money move</span><b>Sent</b></div></div>
 <div style="padding:0 20px 34px;margin-top:auto"><button type="button" class="bt" id="ph-again" style="background:#0B0B0B;color:#ECEBE7"><span>Run it again</span><span aria-hidden="true">→</span></button></div>
 </div>
-</div></div>
-<p class="lbl" style="margin-top:12px;color:var(--mute)">Example figures. The app opens with the programme on 1 January.</p> <p style="margin-top:14px"><a href="/tour" class="lbl" style="color:inherit;text-decoration:underline;text-underline-offset:4px">See the app in 3D →</a></p>
+</div></div><i class="phg" aria-hidden="true"></i></div><i class="phs" aria-hidden="true"></i></div>
+<p class="lbl" style="margin-top:44px;color:var(--mute)">Example figures. The app opens with the programme on 1 January.</p> <p style="margin-top:14px"><a href="/tour" class="lbl" style="color:inherit;text-decoration:underline;text-underline-offset:4px">See the full tour in 3D →</a></p>
 </div>
 </section>
 
@@ -710,6 +718,26 @@ const cs=document.querySelectorAll('.count'); if(!reduce&&'IntersectionObserver'
 <script src="/grain.js" defer></script>
 <script>
 /* The phone on this page: a small working model of the daily flow. Nothing is saved or sent. */
+(function(){ /* The phone has depth: it floats, leans towards the pointer and turns when dragged. Taps still reach the screen. */
+ var w=document.getElementById('ph3'), r=document.getElementById('phr'); if(!w||!r) return;
+ for(var i=1;i<=9;i++){var e=document.createElement('i'); e.className='phe'+(i===9?' bk':''); e.setAttribute('aria-hidden','true'); e.style.transform='translateZ(-'+(i*2)+'px)'; r.insertBefore(e,r.firstChild);}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var ry=-14, rx=3, ty=-14, tx=3, drag=0, down=false, moved=0, lx=0, on=false, t0=0, hover=false, hx=0, hy=0;
+ function frame(t){ if(!on) return; if(!t0) t0=t; var s=(t-t0)/1000;
+  var by=-12+Math.sin(s*.6)*5, bx=3+Math.sin(s*.9)*1.5;
+  if(hover&&!down){ by=hx*16; bx=3-hy*7; }
+  if(!down) drag*=0.92; ty=by+drag; tx=bx;
+  ry+=(ty-ry)*.08; rx+=(tx-rx)*.08;
+  r.style.setProperty('--ry',ry.toFixed(2)+'deg'); r.style.setProperty('--rx',rx.toFixed(2)+'deg');
+  r.style.setProperty('--gx',(50-ry*1.6).toFixed(1)+'%'); w.style.setProperty('--sx',(-ry*.9).toFixed(1)+'px');
+  requestAnimationFrame(frame); }
+ if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ var v=en[0].isIntersecting; if(v&&!on){on=true; requestAnimationFrame(frame);} else if(!v) on=false; },{rootMargin:'120px'}).observe(w); } else { on=true; requestAnimationFrame(frame); }
+ w.addEventListener('pointerdown',function(e){ down=true; moved=0; lx=e.clientX; });
+ addEventListener('pointermove',function(e){ if(down){ var dx=e.clientX-lx; lx=e.clientX; moved+=Math.abs(dx); drag=Math.max(-34,Math.min(34,drag+dx*.35)); }
+  else if(e.pointerType==='mouse'){ var b=w.getBoundingClientRect(); hover=e.clientX>b.left-160&&e.clientX<b.right+160&&e.clientY>b.top-80&&e.clientY<b.bottom+80; hx=Math.max(-1,Math.min(1,(e.clientX-(b.left+b.width/2))/(b.width/2+160))); hy=Math.max(-1,Math.min(1,(e.clientY-(b.top+b.height/2))/(b.height/2+80))); } });
+ ['pointerup','pointercancel'].forEach(function(n){ addEventListener(n,function(){ down=false; }); });
+ w.addEventListener('click',function(e){ if(moved>8){ e.stopPropagation(); e.preventDefault(); } moved=0; },true);
+})();
 (function(){
   var ph=document.getElementById('ph'); if(!ph) return; var box=ph.parentNode, $=function(i){return document.getElementById(i)};
   function fit(){ph.style.transform='scale('+(box.clientWidth/390)+')';} fit(); addEventListener('resize',fit);
