@@ -223,10 +223,13 @@ img{max-width:100%}
 <div class="core cellR"><span class="lbl">Habit</span><p class="ghost">03</p><div><h3>Move the body</h3><p style="font-size:15px;line-height:1.5">Three, five or seven days a week. You choose the level and keep it.</p></div></div>
 <div class="core"><span class="lbl">Habit</span><p class="ghost">04</p><div><h3>Fuel the body</h3><p style="font-size:15px;line-height:1.5">Protein at every meal, mostly real food. You can't show up powerfully on empty.</p></div></div>
 </div>
-<picture><source media="(max-width:720px)" srcset="/img/app-duo.jpg"><img class="appimg" src="/img/app-trio.jpg" alt="The Locked In Dept. app: a training session being logged, today's next action and ritual, and a 90 day progress grid" loading="lazy" decoding="async" width="2000" height="1180"></picture>
+<video class="appimg" id="apploop" muted loop playsinline preload="none" poster="/img/app-loop-d.jpg" width="1600" height="900" aria-label="The Locked In Dept. app on a phone, turning slowly and moving between today's next action, the week and the ritual"></video>
+<script>(function(){var v=document.getElementById('apploop');if(!v)return;var m=matchMedia('(max-width:720px)').matches,k=m?'m':'d';v.poster='/img/app-loop-'+k+'.jpg';if(m){v.width=900;v.height=1200;}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!v.src)v.src='/img/app-loop-'+k+'.mp4';var q=v.play();if(q&&q.catch)q.catch(function(){});}else if(v.src)v.pause();},{rootMargin:'200px'}).observe(v);})();</script>
 <div class="gut" style="display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;padding-block:40px 56px">
 <p class="big rv" style="flex:1 1 420px;min-width:0;font-size:clamp(30px,4vw,60px);line-height:.92;letter-spacing:-.045em;color:var(--paper)">Sixty seconds a day.<br>One next action.</p>
-<p class="rv" style="flex:1 1 320px;min-width:0;max-width:460px;font-size:17px;line-height:1.5;margin:0">Plan the week on Sunday. Each day the app puts one thing in front of you, you tick the ritual, and you close the day in three lines. On the days nothing else goes to plan, this still happens.</p>
+<p class="rv" style="flex:1 1 320px;min-width:0;max-width:460px;font-size:17px;line-height:1.5;margin:0">Plan the week on Sunday. Each day the app puts one thing in front of you, you tick the ritual, and you close the day in three lines. On the days nothing else goes to plan, this still happens. <a href="/tour" style="color:inherit;text-decoration:underline;text-underline-offset:4px;white-space:nowrap">See the app in 3D →</a></p>
 </div>
 </section>
 
