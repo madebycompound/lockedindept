@@ -35,6 +35,7 @@ a.btn{display:inline-block;margin-top:20px;padding:16px 22px 14px;background:var
 a.btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 #load{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;transition:opacity .5s}
 .ready #load{opacity:0}.failed #load::after{content:' failed. Reload to try again.'}
+#scrim{display:none}
 #bar{position:fixed;left:0;right:0;top:0;height:2px;background:var(--fg);transform-origin:0 50%;transform:scaleX(0);opacity:.7;z-index:3}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 .still{display:none}
@@ -42,13 +43,14 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opac
 .nogl .layer{position:static;opacity:1!important;transform:none!important;pointer-events:auto!important;padding-top:56px;padding-bottom:24px;display:block}
 .nogl .sec.r .in{text-align:left}.nogl .sec.r p{margin-left:0}
 .nogl .still{display:block;width:min(300px,70vw);height:auto;margin:28px 0 0;border:1px solid #2a2a28;border-radius:28px}
-@media (max-width:760px){#hero{justify-content:flex-start;padding-top:calc(9vh + env(safe-area-inset-top,0px))}#hero{padding-top:calc(7vh + env(safe-area-inset-top,0px))}#hero h1{font-size:clamp(32px,10vw,44px);margin:10px 0 10px;max-width:none}#hero p{font-size:14px}.sec h2{font-size:clamp(26px,7.6vw,32px);margin:10px 0 8px}.sec,.sec.r{align-items:flex-end;justify-content:flex-start;padding-top:0;padding-bottom:calc(5vh + env(safe-area-inset-bottom,0px))}.sec.r .in{text-align:left}.sec.r p{margin-left:0}.sec p{font-size:14px}.cta{align-items:flex-end;justify-content:center;text-align:center}.cta p{margin:0 auto}}
+@media (max-width:760px){#scrim{display:block;position:fixed;left:0;right:0;bottom:0;height:46vh;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,0) 0,rgba(11,11,11,.86) 42%,#0B0B0B 70%)}.nogl #scrim{display:none}#hero{justify-content:flex-start;padding-top:calc(9vh + env(safe-area-inset-top,0px))}#hero{padding-top:calc(7vh + env(safe-area-inset-top,0px))}#hero h1{font-size:clamp(32px,10vw,44px);margin:10px 0 10px;max-width:none}#hero p{font-size:14px}.sec h2{font-size:clamp(26px,7.6vw,32px);margin:10px 0 8px}.sec,.sec.r{align-items:flex-end;justify-content:flex-start;padding-top:0;padding-bottom:calc(5vh + env(safe-area-inset-bottom,0px))}.sec.r .in{text-align:left}.sec.r p{margin-left:0}.sec p{font-size:14px}.cta{align-items:flex-end;justify-content:center;text-align:center}.cta p{margin:0 auto}}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-label="A phone showing the Locked In app, turning in a dark studio as you scroll. Drag sideways to turn it."></canvas>
 <div id="track"></div>
 <div id="bar" aria-hidden="true"></div>
+<div id="scrim" aria-hidden="true"></div>
 <div class="layer" id="hero"><span class="lbl">The 90 Days / Starts 1 January</span><h1>Imagine you, 90 days from now.</h1><p>One plan. One move a day. It lives on your phone.</p><img class="still" src="./screens/today.jpg" alt="The Today screen of the Locked In app" width="1440" height="3116" loading="lazy"><div class="foot"><span class="lbl">Locked In Dept.</span><span class="lbl">Scroll</span></div></div>
 <div class="layer sec" data-from="0.15" data-to="0.31"><div class="in"><span class="lbl">01 / Today</span><h2>One move. Every day.</h2><p>You open it and it tells you the one thing that matters today. This week it's a money move. Not a list of twenty.</p></div></div>
 <div class="layer sec r" data-from="0.36" data-to="0.52"><div class="in"><span class="lbl">02 / The week</span><h2>Cash in. Counted.</h2><p>Your target for the week, what's come in so far, and the one money move you picked on Sunday.</p><img class="still" src="./screens/week.jpg" alt="The Week screen, showing cash collected against a target" width="1440" height="3116" loading="lazy"></div></div>
