@@ -47,7 +47,7 @@ module.exports = async (req, res) => {
       cta: a.handle ? "Open their Instagram" : null, url: a.handle ? "https://instagram.com/" + encodeURIComponent(a.handle) : "" });
     mailed = true;
     await send({ to: a.email, subject: "Application in. Josh will be in touch.", kicker: "Locked In Dept. / Application", title: "You're in the queue.",
-      body: `${a.name.split(" ")[0]}, your application for the founding cohort is in.\n\nJosh reads every one himself.\n\nNext step: book your 30-minute call. Pick any time that suits you.\n\nBefore the call, score your Core Four. It's what we'll start with: https://lockedindept.com/score`,
+      body: `${a.name.split(" ")[0]}, your application for ${Date.now() < Date.UTC(2027, 0, 1) ? "the founding cohort" : "The 90 Days"} is in.\n\nJosh reads every one himself.\n\nNext step: book your 30-minute call. Pick any time that suits you.\n\nBefore the call, score your Core Four. It's what we'll start with: https://lockedindept.com/score`,
       cta: "Book your call", url: "https://lockedindept.com/book" });
   } catch (e) {}
   if (!saved && !mailed) return res.status(502).json({ error: "Something went wrong. DM LOCKED IN to @jdpearson instead." });
