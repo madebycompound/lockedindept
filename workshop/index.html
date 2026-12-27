@@ -54,7 +54,8 @@
 <li><span class="lbl">04</span><span><strong>The floor.</strong> Four small habits that keep you sharp enough to run it on your worst day.</span></li>
 </ul>
 <p class="lead" style="margin-top:28px;font-size:16px">For freelancers and agency owners who already have paying clients. Filmmakers, photographers, designers, editors. Can't make it live? Save a seat anyway and you'll get the replay, up until midnight on the 31st.</p>
-<div style="margin-top:28px;border:1px solid currentColor;padding:22px 22px 24px"><p class="lbl" style="margin:0 0 10px"><span style="background:#E8FF2A;color:#0B0B0B;padding:5px 8px">Live only</span></p><p style="margin:0;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15">The Money Messages</p><p style="margin:10px 0 0;font-size:16px;line-height:1.5">Four messages, word for word, for the money already sitting in your business. Shared in the room at the end. It isn't in the replay.</p></div>
+<div style="margin-top:28px;border:1px solid currentColor;padding:22px 22px 24px"><p class="lbl" style="margin:0 0 10px"><span style="background:#0B0B0B;color:#ECEBE7;padding:5px 8px">Yours now</span></p><p style="margin:0;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15">The AI 90 Day Planner</p><p style="margin:10px 0 0;font-size:16px;line-height:1.5">Paste it into ChatGPT or Claude, answer eight questions, and it drafts your first ninety days. You get it the moment you save a seat, so you arrive with something to work on.</p></div>
+<div style="margin-top:14px;border:1px solid currentColor;padding:22px 22px 24px"><p class="lbl" style="margin:0 0 10px"><span style="background:#E8FF2A;color:#0B0B0B;padding:5px 8px">Live only</span></p><p style="margin:0;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15">The Money Messages</p><p style="margin:10px 0 0;font-size:16px;line-height:1.5">Four messages, word for word, for the money already sitting in your business. Shared in the room at the end. It isn't in the replay.</p></div>
 </div>
 </section>
 
@@ -75,6 +76,7 @@
 <p style="margin-top:20px;font-weight:800;word-break:break-all"><a href="https://meet.google.com/nry-vjia-odr" style="text-decoration:underline;text-underline-offset:4px">meet.google.com/nry-vjia-odr</a></p>
 <p class="lbl mute" style="line-height:1.6;margin-top:14px">It's in your confirmation email too, and we'll remind you on the morning.</p>
 <p style="margin-top:28px"><a class="btn y" href="/workshop/make-2027-consistent.ics" style="width:100%"><span>Add it to your calendar</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></p>
+<p style="margin-top:12px"><a class="btn" href="/planner?open=1" style="width:100%"><span>Open your AI 90 Day Planner</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></p>
 <p class="lbl mute" style="line-height:1.6;margin-top:20px">Know someone else who's had the same kind of year? Send them this page.</p>
 </div>
 <div id="wsOver" hidden>
@@ -104,7 +106,7 @@ f.addEventListener('submit',function(ev){
   fetch('/api/kit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
   .then(function(x){ if(!x.ok) throw new Error(x.j&&x.j.error||'');
-    f.hidden=true; var done=document.getElementById('wsDone'); done.hidden=false; done.focus(); })
+    try{localStorage.setItem('lid-planner','1')}catch(e){} f.hidden=true; var done=document.getElementById('wsDone'); done.hidden=false; done.focus(); })
   .catch(function(e){err.textContent=e.message||'Something went wrong. Try again, or DM LOCKED IN to @jdpearson.';err.hidden=false;btn.disabled=false;btn.firstChild.textContent=label;});
 });
 })();
