@@ -1,7 +1,8 @@
 // AI 90 Day Planner: writes the three personal parts of a visitor's plan (what's capping them, two versions of their sentence, this week's first move).
 // The numbers, milestones, 13 weeks and habits are worked out in the browser, so the plan still works if this call fails or no key is set.
-// Only runs for someone who has just signed up: the lead id and its token from /api/kit are required. Needs ANTHROPIC_API_KEY.
+// Only runs for someone who has just signed up (the lead id and its token from /api/kit) or who came through the attendee link. Needs ANTHROPIC_API_KEY.
 const { token } = require("./kit");
+const INVITE = "2027";
 const clean = (s, n) => String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, n);
 const num = (v, max) => Math.max(0, Math.min(max, Math.round(+v || 0)));
 module.exports = async (req, res) => {
@@ -9,7 +10,8 @@ module.exports = async (req, res) => {
   const key = process.env.ANTHROPIC_API_KEY;
   const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
   const id = String(b.id || "");
-  if (!/^[0-9a-f-]{36}$/i.test(id) || b.t !== token(id)) return res.status(400).json({ error: "bad id" });
+  const invited = b.g === INVITE; // the link Josh sends to workshop attendees
+  if (!invited && (!/^[0-9a-f-]{36}$/i.test(id) || b.t !== token(id))) return res.status(400).json({ error: "bad id" });
   if (!key) return res.status(503).json({ error: "not configured" });
   const a = b.a || {}, s = o => ["leads", "price", "yes", "time", "energy", "sleep", "train", "focus"].map(k => `${k} ${num((o || {})[k], 10)}`).join(", ");
   const facts = `Work: ${clean(a.role, 80)}

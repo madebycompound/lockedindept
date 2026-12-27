@@ -22,7 +22,6 @@ module.exports = async (req, res) => {
     const first = name.split(" ")[0];
     const unsub = `https://lockedindept.com/api/course?unsub=${id}&t=${token(id)}`;
     const [nowMail, later] = ws ? workshop.onSignup(first, Date.now()) : [course.kit(first), null];
-    if (ws && nowMail.body) nowMail.body = nowMail.body.replace("lockedindept.com/planner", `lockedindept.com/planner?k=${id}&t=${token(id)}`); // the planner link carries the lead, so it never asks for the email again
     await send(Object.assign({ to: email }, nowMail, { unsub }));
     mailed = true; mailNote = "Mail: accepted";
     if (later) await send(Object.assign({ to: email }, later, { unsub })).catch(() => {}); // the 15-minute reminder, scheduled with the email service
