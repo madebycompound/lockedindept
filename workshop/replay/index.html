@@ -13,8 +13,9 @@
 .vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid .wait{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px)}
 .sec2{border-top:1px solid currentColor;margin-top:64px;padding-top:36px}
-.rail{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px calc(var(--g) * -1) 0;padding:0 var(--g) 8px;scrollbar-width:thin}
-.rail img{flex:none;width:min(86vw,960px);height:auto;aspect-ratio:16/9;scroll-snap-align:center;display:block;border:1px solid var(--ghost)}
+.rail{position:relative;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;max-width:1200px;border:1px solid var(--ghost);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail img{flex:none;width:100%;height:auto;aspect-ratio:16/9;scroll-snap-align:center;scroll-snap-stop:always;display:block}
 .ctl{display:flex;align-items:center;gap:12px;margin-top:16px}
 .ctl button{font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:none;color:inherit;border:1px solid currentColor;min-height:48px;padding:0 18px;cursor:pointer}
 .ctl button:disabled{opacity:.3;cursor:default}
