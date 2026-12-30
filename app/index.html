@@ -112,6 +112,7 @@ textarea{font:inherit;font-size:16px;line-height:1.45;color:var(--paper);backgro
 @media (prefers-reduced-motion:no-preference){#cheer.in{animation:cheer .45s cubic-bezier(.2,.8,.2,1)}@keyframes cheer{from{transform:translate(-50%,-140%)}to{transform:translate(-50%,0)}}}
 .cmd{display:flex;margin-top:12px;border:1px solid var(--line);background:#000}.cmd code{flex:1 1 auto;min-width:0;overflow-x:auto;white-space:nowrap;padding:15px 14px;font-family:SF Mono,Menlo,Consolas,monospace;font-size:12px;color:var(--paper)}
 .cmd button{flex:0 0 auto;min-height:48px;padding:0 16px;background:var(--paper);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.mbar{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}.mbar>span:first-child{flex:1;display:flex;flex-direction:column;gap:4px}.mbar b{font-size:16px}.mbar i,nav button.dot:after{width:8px;height:8px;border-radius:50%;background:var(--paper)}nav button.dot:after{content:"";display:inline-block;margin-left:6px;vertical-align:middle}
 nav{grid-template-columns:repeat(5,1fr)}nav .dk,nav .brand{display:none}
 @media (min-width:900px){
  #app{max-width:none;display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto auto;align-content:start;min-height:100vh}
@@ -175,7 +176,7 @@ nav{grid-template-columns:repeat(5,1fr)}nav .dk,nav .brand{display:none}
 <p id="cheer" role="status" hidden></p>
 <main id="v" aria-live="polite"></main>
 <nav id="nav" aria-label="Sections" hidden>
-<span class="brand">Locked In Dept.</span><button data-go="today">Today</button><button data-go="week">Week</button><button data-go="programme">90 days</button><button data-go="progress">Progress</button><button data-go="room" class="dk">The room</button><button data-go="train" class="dk">Training</button><button data-go="agents" class="dk">Agents</button><button data-go="calls" class="dk">Calls</button><button data-go="more" class="mb">More</button>
+<span class="brand">Locked In Dept.</span><button data-go="today">Today</button><button data-go="week">Week</button><button data-go="programme">90 days</button><button data-go="progress">Progress</button><button data-go="room" class="dk">The room</button><button data-go="train" class="dk">Training</button><button data-go="agents" class="dk">Agents</button><button data-go="calls" class="dk">Calls</button><button data-go="msg" class="dk">Messages</button><button data-go="more" class="mb">More</button>
 </nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -330,7 +331,7 @@ var V={
   '<div style="display:flex;gap:8px;margin-top:14px"><button class="bt o" data-pb style="flex:0 0 96px;justify-content:center"'+(pi?'':' disabled style="opacity:.3"')+'>Back</button><button class="bt y" data-pn><span>'+(pi===4?'Lock the week':'Next')+'</span><span aria-hidden="true">→</span></button></div>'},
  today:function(){var a=nextAction(),d=D(),r=d.ritual;
   var can=['train','move','being','lesson','min'].indexOf(a.k)>-1;
-  return head(dateLbl()+' / '+dayLbl(),'Score '+score()+' / Streak '+streak())+'<div class="cols"><div><div class="card"><div class="p" style="display:flex;justify-content:space-between"><span>Next</span><span>'+a.when+'</span></div><div class="h t">'+a.t+'</div><div style="font-size:14px;line-height:1.35">'+a.y+'</div><button class="bt k" data-act="'+a.k+'"><span>'+a.c+'</span><span aria-hidden="true">→</span></button>'+(can?'<button class="p" data-skip="'+a.k+'" style="min-height:44px;text-align:center;text-decoration:underline;text-underline-offset:4px">'+(a.k==='min'?'Show me the full day':'Not today')+'</button>':'')+'</div><p class="line">'+dayLine(a.k)+'</p>'+(function(){var st=firstTen(); if(!st) return ''; var dn=st.filter(function(x){return x[1]}).length; return '<section class="ft"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">First ten minutes</h2><span class="p m">'+dn+' of '+st.length+'</span></div>'+st.map(function(x){return '<button class="stp" data-go="'+x[2]+'" aria-pressed="'+x[1]+'" style="padding:12px 0"><i aria-hidden="true">'+(x[1]?'✓':'')+'</i><span>'+x[0]+'</span></button>'}).join('')+'<button class="p m" data-obhide style="min-height:40px;text-decoration:underline;text-underline-offset:4px">Hide this</button></section>'})()+'</div><div>'+
+  return head(dateLbl()+' / '+dayLbl(),'Score '+score()+' / Streak '+streak())+msgBar()+'<div class="cols"><div><div class="card"><div class="p" style="display:flex;justify-content:space-between"><span>Next</span><span>'+a.when+'</span></div><div class="h t">'+a.t+'</div><div style="font-size:14px;line-height:1.35">'+a.y+'</div><button class="bt k" data-act="'+a.k+'"><span>'+a.c+'</span><span aria-hidden="true">→</span></button>'+(can?'<button class="p" data-skip="'+a.k+'" style="min-height:44px;text-align:center;text-decoration:underline;text-underline-offset:4px">'+(a.k==='min'?'Show me the full day':'Not today')+'</button>':'')+'</div><p class="line">'+dayLine(a.k)+'</p>'+(function(){var st=firstTen(); if(!st) return ''; var dn=st.filter(function(x){return x[1]}).length; return '<section class="ft"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">First ten minutes</h2><span class="p m">'+dn+' of '+st.length+'</span></div>'+st.map(function(x){return '<button class="stp" data-go="'+x[2]+'" aria-pressed="'+x[1]+'" style="padding:12px 0"><i aria-hidden="true">'+(x[1]?'✓':'')+'</i><span>'+x[0]+'</span></button>'}).join('')+'<button class="p m" data-obhide style="min-height:40px;text-decoration:underline;text-underline-offset:4px">Hide this</button></section>'})()+'</div><div>'+
   '<div class="sec"><h2 class="h h2">The ritual</h2><button class="p m" data-go="ritual" style="min-height:44px;text-decoration:underline;text-underline-offset:4px">How it works</button></div><div class="tiles">'+RIT.map(function(x){return '<button class="tile" data-rit="'+x[0]+'" aria-pressed="'+!!r[x[0]]+'"><span class="p">'+(r[x[0]]?'Done':'Tap when done')+'</span><b>'+x[1]+'</b></button>'}).join('')+'</div>'+'<button class="bt o" data-go="train" style="margin-top:16px"><span>'+(S.tr&&S.tr.plan?'Training plan':'Build your training plan')+'</span><span aria-hidden="true">→</span></button>'+
   (a.k==='close'||a.k==='none'?'':'<button class="bt o" data-go="close" style="margin-top:16px"><span>'+(d.closed?'Day closed. Edit your three lines':'Close the day')+'</span><span aria-hidden="true">→</span></button>')+(d.closed&&a.k==='none'?'<button class="bt o" data-go="close" style="margin-top:16px"><span>Edit your three lines</span><span aria-hidden="true">→</span></button>':'')+(user?'<button class="ls" data-go="room" style="margin-top:16px"><span><span class="p m" style="display:block;margin-bottom:4px">The room</span><b>'+(ROOM.st?ROOM.st.closedYesterday+' of '+ROOM.st.members+' closed yesterday. '+money(ROOM.st.cashWeek)+' collected this week.':'See what the cohort is doing')+'</b></span><span class="p m">→</span></button>':'')+'</div></div>'},
  ritual:function(){var d=D().ritual,n=RIT.filter(function(x){return d[x[0]]}).length;
@@ -404,8 +405,9 @@ function render(){
   document.getElementById('app').style.background=view==='done'?'var(--yellow)':'';
   strip(); var nav=document.getElementById('nav'); nav.hidden=['today','week','programme','progress','more','room'].indexOf(view)<0;
   document.getElementById('app').classList.toggle('bare',['login','onboard'].indexOf(view)>-1||(!user&&!S.start));
-  var cur=PARENT[view]||view, wide=window.matchMedia&&matchMedia('(min-width:900px)').matches; if(!wide&&['train','agents','calls','room'].indexOf(cur)>-1) cur='more';
+  var cur=PARENT[view]||view, wide=window.matchMedia&&matchMedia('(min-width:900px)').matches; if(wide&&view==='msg') cur='msg'; if(!wide&&['train','agents','calls','room'].indexOf(cur)>-1) cur='more';
   [].forEach.call(nav.children,function(b){if(b.dataset.go===cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  msgDot();
   if(fresh) countUp();
   if(view==='today'){var ft=firstTen(); if(ft&&ft.every(function(x){return x[1]})){S.ob=Object.assign({},S.ob||{},{done:true}); win('Set up. Day one done.','Most people never get this far. From here it is repetition.'); save(); setTimeout(render,0);}}
 }
@@ -551,12 +553,13 @@ V.trs=function(){var t=T(),p=t.plan,c=t.cur; if(!p||!c) return V.train(); var da
     out+='</section>'; });
   return out+'</div><button class="bt y" data-tfin style="margin-top:26px"><span>Finish session</span><span aria-hidden="true">→</span></button><p class="note">Numbers save as you type. Finish to log the session and tick Move the body.</p>'; };
 /* ---- One product: More, Agents and Calls live in the app. ---- */
-var CFG=window.LID_CONFIG||{}, PARENT={msg:'more',c4:'progress',c4q:'progress',rme:'room',trs:'train',trq:'train',food:'train',fq:'train',ritual:'today',close:'today',done:'today',wk:'programme',lesson:'programme',plan:'week'};
+var CFG=window.LID_CONFIG||{}, PARENT={msg:'more',tour:'more',c4:'progress',c4q:'progress',rme:'room',trs:'train',trq:'train',food:'train',fq:'train',ritual:'today',close:'today',done:'today',wk:'programme',lesson:'programme',plan:'week'};
 function callDates(){var a=[],d=S&&S.start?parse(S.start):now();d=add(d,(2-d.getDay()+7)%7);for(var i=0;i<13;i++){a.push(add(d,7*i))}return a}
 function mrow(go,t,sub){return '<button class="ls" data-go="'+go+'"><span><b>'+t+'</b><span class="p m" style="display:block;margin-top:4px">'+sub+'</span></span><span class="p m">→</span></button>'}
 V.more=function(){var t=S.tr&&S.tr.plan;
-  return head('Locked In Dept.','More')+'<h1 class="h h1">More.</h1><div style="margin-top:18px">'+mrow('room','The room','Wins from the cohort')+mrow('msg',mCoach()?'Inbox':'Message Josh',msgUnread()?msgUnread()+' new':(mCoach()?'Private messages from members':'A private line to Josh'))+mrow('train','Training plan',t?'Your plan and every set you have logged':'Seven questions, four week plan')+mrow('food','Food plan',S.tr&&S.tr.food?'Your example days and targets':'Three questions, two example days')+mrow('c4','Core Four score',S.c4&&S.c4.d1?'Day one scored. Day ninety opens on day '+C4OPEN:'Health, self, wealth, relationships. Two minutes')+mrow('agents','Agents','Your AI team, with install commands')+mrow('calls','Calls','Live every Tuesday, and every recording')+mrow('ritual','The ritual','What counts and how it scores')+'</div>'+
+  return head('Locked In Dept.','More')+'<h1 class="h h1">More.</h1><div style="margin-top:18px">'+mrow('room','The room','Wins from the cohort')+mrow('msg',mCoach()?'Inbox':'Message Josh',msgUnread()?msgUnread()+' new':(mCoach()?'Private messages from members':'A private line to Josh'))+mrow('train','Training plan',t?'Your plan and every set you have logged':'Seven questions, four week plan')+mrow('food','Food plan',S.tr&&S.tr.food?'Your example days and targets':'Three questions, two example days')+mrow('c4','Core Four score',S.c4&&S.c4.d1?'Day one scored. Day ninety opens on day '+C4OPEN:'Health, self, wealth, relationships. Two minutes')+mrow('agents','Agents','Your AI team, with install commands')+mrow('calls','Calls','Live every Tuesday, and every recording')+mrow('ritual','The ritual','What counts and how it scores')+mrow('tour','How the app works','A ninety second walkthrough')+'</div>'+
   (user?'<p class="note" style="margin-top:24px">Logged in as '+esc(user.email||'')+'.</p><button class="bt o" data-logout style="margin-top:10px;justify-content:center">Log out</button>':'')+'<p class="note" style="margin-top:18px">Stuck? Email '+esc(CFG.SUPPORT_EMAIL||'hello@lockedindept.com')+'.</p>'};
+V.tour=function(){return '<div class="top p m"><button data-go="more" class="p m bk" style="padding:12px 0">← More</button><span>Ninety seconds</span></div><h1 class="h h1">How it<br>works.</h1><p class="note" style="font-size:15px">Every screen, in order. No sound needed.</p><video src="/app/walkthrough.mp4" poster="/app/walkthrough.jpg" controls playsinline preload="none" style="display:block;width:100%;max-width:420px;aspect-ratio:9/16;margin-top:18px;background:#000;border:1px solid var(--line)"></video><button class="bt o" data-go="today" style="margin-top:18px"><span>Back to today</span><span aria-hidden="true">→</span></button>'};
 V.agents=function(){var A=(window.LID_DATA&&LID_DATA.agents)||[];
   var out='<div class="top p m"><button data-go="more" class="p m bk" style="padding:12px 0">← More</button><span>'+A.filter(function(a){return a.download}).length+' ready</span></div><h1 class="h h1">Your<br>team.</h1><p style="margin:16px 0 0;font-size:18px;line-height:1.45">Agents that do the work you do at midnight. Each one installs into Claude Code on your computer with one command.</p><div class="grid2">';
   A.forEach(function(a){var ready=!!a.download,cmd='claude plugin marketplace add madebycompound/lockedindept && claude plugin install '+a.slug+'@lockedin-dept';
@@ -727,11 +730,17 @@ function mCoach(){return !!user&&(CFG.COACH_EMAILS||['info@madebycompound.com'])
 function msgFetch(){ if(!user||!sb) return; var c=mCoach();
   Promise.all([sb.from('member_messages').select('id,member_id,from_coach,from_name,body,created_at,read_at').order('created_at',{ascending:true}).limit(c?1000:300), c?sb.from('room_profiles').select('user_id,name,pic'):Promise.resolve({data:[]})]).then(function(a){
     MSG.rows=a[0].data||[]; MSG.err=a[0].error?'Could not load messages. Check your connection.':''; MSG.loaded=true; MSG.names={}; (a[1].data||[]).forEach(function(p){MSG.names[p.user_id]=p});
-    if(view==='msg'){msgRead(); render();} else if(view==='more') render(); },function(){MSG.err='Could not load messages. Check your connection.'; MSG.loaded=true; if(view==='msg') render();}); }
+    if(view==='msg'){msgRead(); render();} else if(view==='more'||view==='today') render(); else msgDot(); },function(){MSG.err='Could not load messages. Check your connection.'; MSG.loaded=true; if(view==='msg') render();}); }
+var WELCOME=(window.LID_DATA&&LID_DATA.welcome)||'';
+function wNew(){return !!user&&!mCoach()&&!!WELCOME&&!S.wm}
+function msgBar(){ if(!user||!sb) return ''; var c=mCoach(),n=msgUnread();
+  return '<button class="mbar" data-go="msg"><span><b>'+(c?'Inbox':'Message Josh')+'</b><span class="p m">'+(n?n+' new':(c?'Private messages from members':'Your private line'))+'</span></span>'+(n?'<i aria-hidden="true"></i>':'')+'<span class="p m" aria-hidden="true">→</span></button>'}
+function msgDot(){var b=document.querySelector('#nav [data-go="more"]'),k=document.querySelector('#nav [data-go="msg"]'),n=user?msgUnread():0; [b,k].forEach(function(x){if(x) x.classList.toggle('dot',n>0)});}
 function msgName(id){var p=MSG.names[id]||{},n=p.name; if(!n) msgThread(id).forEach(function(r){if(!r.from_coach&&r.from_name) n=r.from_name}); return n||'Member'}
 function msgThread(id){return (MSG.rows||[]).filter(function(r){return r.member_id===id})}
-function msgUnread(id){var c=mCoach(); return (MSG.rows||[]).filter(function(r){return !r.read_at&&r.from_coach!==c&&(!id||r.member_id===id)}).length}
+function msgUnread(id){var c=mCoach(); return (MSG.rows||[]).filter(function(r){return !r.read_at&&r.from_coach!==c&&(!id||r.member_id===id)}).length+(wNew()?1:0)}
 function msgRead(){ if(!user||!sb||!MSG.rows) return; var c=mCoach(),id=c?MSG.open:user.id; if(!id) return;
+  if(wNew()){S.wm=1; save();}
   var ids=msgThread(id).filter(function(r){return !r.read_at&&r.from_coach!==c}).map(function(r){return r.id}); if(!ids.length) return;
   var t=new Date().toISOString(); MSG.rows.forEach(function(r){if(ids.indexOf(r.id)>-1) r.read_at=t});
   sb.from('member_messages').update({read_at:t}).in('id',ids).then(function(){},function(){}); }
@@ -756,8 +765,9 @@ V.msg=function(){var c=mCoach(),out;
   if(!c) out+='<p class="note" style="font-size:15px">A private line to Josh. Only the two of you see it. For anything the group would learn from, ask it in the room.</p>';
   if(MSG.err) out+='<p class="note" style="color:var(--yellow)">'+esc(MSG.err)+'</p>';
   if(!MSG.loaded) out+='<p class="note">Loading messages.</p>';
-  else out+='<div style="margin-top:18px">'+(th.length?th.map(function(r){var mine=r.from_coach===c;
-    return '<div style="display:flex;justify-content:'+(mine?'flex-end':'flex-start')+';margin-top:10px"><div style="max-width:84%;border:1px solid '+(mine?'var(--line)':'var(--paper)')+';padding:12px 14px"><p style="margin:0;font-size:16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere">'+esc(r.body)+'</p><span class="p m" style="display:block;margin-top:8px">'+(mine?'You':esc(nm))+' / '+ago(r.created_at)+'</span></div></div>'}).join(''):'<p class="note">'+(c?'No messages in this thread yet.':'Nothing here yet. Say what you need.')+'</p>')+'</div>';
+  var wl=WELCOME?[{from_coach:true,body:WELCOME,auto:1}]:[]; if(MSG.loaded) th=wl.concat(th);
+  if(MSG.loaded) out+='<div style="margin-top:18px">'+(th.length?th.map(function(r){var mine=r.from_coach===c;
+    return '<div style="display:flex;justify-content:'+(mine?'flex-end':'flex-start')+';margin-top:10px"><div style="max-width:84%;border:1px solid '+(mine?'var(--line)':'var(--paper)')+';padding:12px 14px"><p style="margin:0;font-size:16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere">'+esc(r.body)+'</p><span class="p m" style="display:block;margin-top:8px">'+(r.auto?(c?'Automatic welcome, every member sees this':'Josh / Welcome'):(mine?'You':esc(nm))+' / '+ago(r.created_at))+'</span></div></div>'}).join(''):'<p class="note">'+(c?'No messages in this thread yet.':'Nothing here yet. Say what you need.')+'</p>')+'</div>';
   out+='<label style="margin-top:22px;display:block"><span class="p m">'+(c?'Reply to '+esc(nm):'Your message')+'</span><textarea id="mtx" maxlength="2000" placeholder="'+(c?'Write your reply':'What do you need from Josh?')+'" style="margin-top:8px">'+esc(MSG.draft)+'</textarea></label><button class="bt y" data-msend style="margin-top:12px"><span>Send</span><span aria-hidden="true">→</span></button>';
   return out+(c?'':'<p class="note">You get an email when Josh replies.</p>')};
 document.getElementById('app').addEventListener('input',function(e){ if(e.target.id==='mtx') MSG.draft=e.target.value; });
@@ -828,7 +838,7 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
     sb.auth.verifyOtp({email:lemail,token:cd,type:'email'}).then(function(r){ b.disabled=false;
       if(r.error||!r.data||!r.data.session){lm2.textContent='That code did not work. Check it, or send a new one.';return}
       user=r.data.session.user; lstep=false; view='today';
-      return Promise.resolve(pull()).catch(function(){}).then(function(){render(); roomStats()}); }).catch(function(){b.disabled=false; lm2.textContent='No connection. Try again in a moment.';});
+      return Promise.resolve(pull()).catch(function(){}).then(function(){render(); roomStats(); msgFetch()}); }).catch(function(){b.disabled=false; lm2.textContent='No connection. Try again in a moment.';});
     return;}
   if('logout' in d){var done=function(){user=null; try{localStorage.removeItem(KEY)}catch(x){} S=blank(); view='login'; render();}; return sb?sb.auth.signOut().then(done,done):done();}
   if('ob' in d){S.partner=d.ob==='1';S.start=(user&&fmt(now())<PS)?PS:fmt(now());save();startPlan();return render();}
@@ -867,7 +877,7 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
 addEventListener('online',function(){ if(user) push(); });
 document.getElementById('app').addEventListener('input',function(e){ if(e.target.id==='amt'){var er=document.getElementById('err'); if(er) er.textContent='';} });
 load(); loadJ();
-if(sb){ sb.auth.getSession().then(function(r){ user=r&&r.data&&r.data.session?r.data.session.user:null; if(user) return pull(); }).catch(function(){}).then(function(){ if(!user&&!S.start&&!pv()) view='login'; render(); roomStats(); }); }
+if(sb){ sb.auth.getSession().then(function(r){ user=r&&r.data&&r.data.session?r.data.session.user:null; if(user) return pull(); }).catch(function(){}).then(function(){ if(!user&&!S.start&&!pv()) view='login'; render(); roomStats(); msgFetch(); }); }
 else render();
 })();
 </script>

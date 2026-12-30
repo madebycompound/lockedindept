@@ -1,5 +1,7 @@
 // Content for the portal. Edit this file to change lessons, agents, calls and the Core Four questions.
 window.LID_DATA = {
+  // The first message every member finds in their private thread with Josh. Plain text, line breaks kept.
+  welcome: "Welcome in. This is your direct line to me.\n\nThree things to do today: add your name and your 90 day commitment, score your Core Four, and watch the short walkthrough under More so you know where everything is.\n\nTuesday is the live call. Bring one thing you're stuck on.\n\nIf something comes up before then, write it here. A price you're unsure of, a message you don't know how to send, a client going quiet. That's what this is for.",
   cohort: { name: "The 90 Days", starts: "The day you set up the app", event: "14-day cash sprint, open from the day you join", firstCall: "The first Tuesday after you start" },
 
   // The three pillars run all 90 days. The sprint comes first, the moment someone joins.
