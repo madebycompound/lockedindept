@@ -22,6 +22,6 @@ create policy "each side marks the other's messages read" on public.member_messa
   for update using (((select auth.uid()) = member_id and from_coach) or (public.is_coach() and not from_coach))
   with check (((select auth.uid()) = member_id and from_coach) or (public.is_coach() and not from_coach));
 revoke all on public.member_messages from anon;
-revoke update on public.member_messages from authenticated;
+revoke update, delete, truncate, references, trigger on public.member_messages from authenticated;
 grant select, insert on public.member_messages to authenticated;
 grant update (read_at) on public.member_messages to authenticated;
