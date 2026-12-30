@@ -79,6 +79,13 @@ window.LID_DATA = {
     { n: "06", code: "LID-ONB-06", slug: "client-onboarding", name: "Client onboarding", desc: "Sends the welcome, collects the brief, books the kickoff.", needs: "Gmail, your booking link", download: "", guide: "" }
   ],
 
+  // Call recordings, shown in the app under Calls. Add one line per call, newest anywhere in the list.
+  // date: the day of the call. title: what it covered. notes: one line, optional. mins: length, optional.
+  // video: the Google Drive link to the Meet recording, shared as "anyone with the link can view".
+  // { date: "2027-01-05", title: "Set your outcome", notes: "Core Four, your number, hot seats.", mins: 62, video: "https://drive.google.com/file/d/.../view" },
+  recordings: [
+  ],
+
   // Upcoming calls. date: ISO string. Empty list = nothing scheduled yet.
   calls: [
     { type: "Weekly group call", title: "Every Tuesday: one thing taught, then hot seats", date: "", link: "" }
