@@ -5,7 +5,7 @@ const SITE = "https://lockedindept.com";
 // Set these when Josh supplies them. Until LIVE_URL is set the reminder is held, and until REPLAY_URL is set the replay email is held,
 // so nobody is ever emailed a link that goes nowhere.
 const LIVE_URL = "https://meet.google.com/nry-vjia-odr"; // Google Meet room. The same link is on /workshop/live.
-const REPLAY_URL = ""; // where the recording can be watched
+const REPLAY_URL = SITE + "/workshop/replay"; // where the recording can be watched
 const WHY = "you saved a seat for the 30 December workshop at lockedindept.com";
 const PITCH = "The 90 Days is where this plan gets done, with a daily plan in the app and a live call every Tuesday from 5 January. £697 until midnight on 31 December, then £1,497.";
 const START = Date.UTC(2026, 11, 30, 11, 0), END = START + 36e5, SOON_AT = "2026-12-30T10:45:00Z";
