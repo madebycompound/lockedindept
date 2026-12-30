@@ -13,6 +13,21 @@ module.exports = async (req, res) => {
   const u = await fetch(url + "/auth/v1/user", { headers: H });
   const me = u.ok ? await u.json() : null;
   if (!me || !me.id) return res.status(401).json({ error: "log in first" });
+  // The coach inviting a member from the app (kept in this route so the site stays within its function limit).
+  if ((req.body || {}).invite) {
+    if (COACHES.indexOf(String(me.email || "").toLowerCase()) < 0) return res.status(403).json({ error: "coach only" });
+    const b = req.body.invite || {}, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const email = String(b.email || "").trim().toLowerCase().slice(0, 200), name = String(b.name || "").trim().slice(0, 80);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: "That email does not look right." });
+    if (!key) return res.status(500).json({ error: "The server key is missing, so the invite could not be sent." });
+    try {
+      const r = await fetch(url + "/auth/v1/invite?redirect_to=" + encodeURIComponent("https://lockedindept.com/app/"), { method: "POST",
+        headers: { apikey: key, authorization: "Bearer " + key, "content-type": "application/json" }, body: JSON.stringify({ email, data: { name, plan: "invited" } }) });
+      if (r.ok) return res.status(200).json({ ok: true, email });
+      if (r.status === 422) return res.status(200).json({ ok: true, already: true, email });
+      return res.status(502).json({ error: "The invite was not sent. Try again." });
+    } catch (e) { return res.status(502).json({ error: "The invite was not sent. Try again." }); }
+  }
   const id = parseInt((req.body || {}).id, 10);
   if (!id) return res.status(400).json({ error: "id required" });
   // Read the message as the caller, so nobody can trigger an email about a message they cannot see.
