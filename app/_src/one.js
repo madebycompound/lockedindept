@@ -1,6 +1,6 @@
 /* ---- One product: More, Agents and Calls live in the app. ---- */
 var CFG=window.LID_CONFIG||{}, PARENT={trs:'train',trq:'train',ritual:'today',close:'today',done:'today',wk:'programme',lesson:'programme',plan:'week'};
-function callDates(){var a=[],d=new Date(2027,0,5);for(var i=0;i<13;i++){a.push(new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*i))}return a}
+function callDates(){var a=[],d=S&&S.start?parse(S.start):now();d=add(d,(2-d.getDay()+7)%7);for(var i=0;i<13;i++){a.push(add(d,7*i))}return a}
 function mrow(go,t,sub){return '<button class="ls" data-go="'+go+'"><span><b>'+t+'</b><span class="p m" style="display:block;margin-top:4px">'+sub+'</span></span><span class="p m">→</span></button>'}
 V.more=function(){var t=S.tr&&S.tr.plan;
   return head('Locked In Dept.','More')+'<h1 class="h h1">More.</h1><div style="margin-top:18px">'+mrow('train','Training plan',t?'Your plan and every set you have logged':'Seven questions, four week plan')+mrow('agents','Agents','Your AI team, with install commands')+mrow('calls','Calls','Thirteen live Tuesdays')+mrow('ritual','The ritual','What counts and how it scores')+'</div>'+

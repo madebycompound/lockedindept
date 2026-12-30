@@ -183,7 +183,8 @@ nav{grid-template-columns:repeat(5,1fr)}nav .dk,nav .brand{display:none}
 <script>
 (function(){
 var KEY='lid-app-v1', DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-var MOVES={payfull:{name:'Pay in full offer',act:'Make one pay in full offer.'},upsell:{name:'Upsell a client',act:'Make one upgrade offer.'},referral:{name:'Ask for referrals',act:'Ask one client for a referral.'},old:{name:'Old leads',act:'Message three old leads.'}};
+var MOVES={current:{name:'Current clients',act:'Make one upgrade or retain offer to a current client.'},oldclients:{name:'Old clients',act:'Message three old clients with a reason to talk.'},old:{name:'Old leads',act:'Message three old leads.'},audience:{name:'Audience',act:'Post one clear offer, then message who engaged.'},referral:{name:'Referrals',act:'Ask one happy client for one name.'}}, MOVE_WAS={payfull:'current',upsell:'current'};
+function mv(k){return MOVES[k]||MOVES[MOVE_WAS[k]]||MOVES.current}
 var lstep=false,lemail='';
 var RIT=[['mind','Feed the mind'],['calm','Calm the body'],['move','Move the body'],['fuel','Fuel the body']];
 var RITG={
@@ -200,19 +201,22 @@ var S, view='today', pi=0, draft=null, armed=false, wsel=1, lsel=null, lback='pr
 var L=(window.LID_DATA&&window.LID_DATA.lessons)||[], MOD={sprint:'Cash sprint',money:'Money',expertise:'Expertise',capacity:'Capacity',leverage:'Leverage'};
 var SPRINT=L.filter(function(l){return l.module==='sprint'}).map(function(l){return l.n});
 var WEEKS=[
- {d:'Tue 5 Jan',mo:'January',t:'Kick-off',c:'Core Four, your number, and your 90-day outcome for business, body and being, with milestones at day 30, 60 and 90.',n:'First Sunday plan done',l:['01','10']},
- {d:'Tue 12 Jan',t:'Mining for gold',c:'The cash ladder: pay in full, upsell, referrals, old leads. Hot seats on real client lists.',n:'Offers sent',l:SPRINT},
- {d:'Tue 19 Jan',t:'Pricing on value',c:'Price the outcome, rebuild the rate card, and practise the quote conversation live.',n:'Offers sent and cash collected',l:['02','03','04']},
- {d:'Tue 26 Jan',t:'Day 30 review',c:'Milestone check, wins, and moving up a ritual level.',n:'Milestone one hit or reset',l:['11']},
- {d:'Tue 2 Feb',mo:'February',t:'What you actually sell',c:'Tighten the offer and the client you want.',n:'Offer sent to five people',l:['05','06']},
- {d:'Tue 9 Feb',t:'Pull: content you can keep up',c:'A content plan built in the session.',n:'Pieces of content out',l:['07','08']},
- {d:'Tue 16 Feb',t:'Push: outreach like a human',c:'Targeted outreach by message, phone and in person.',n:'Outreach sent and replies',l:['15']},
- {d:'Tue 23 Feb',t:'Day 60 review',c:'Milestone check. What to drop and what to double.',n:'Milestone two hit or reset',l:['09']},
- {d:'Tue 2 Mar',mo:'March',t:'Constraints first',c:'What breaks when you add a client, and what to hand off.',n:'Hours saved target set',l:['12']},
- {d:'Tue 9 Mar',t:'Build-along: your first agent',c:'Everyone installs their first agent, live.',n:'One agent running',l:['13']},
- {d:'Tue 16 Mar',t:'The inbox and proposals',c:'The inbox you never touch, and proposals in minutes.',n:'Hours saved',l:['14']},
- {d:'Tue 23 Mar',t:'Hot seats',c:'Every member, their biggest block.',n:'Cash collected',l:[]},
- {d:'Tue 30 Mar',t:'Day 90',c:'Core Four rescored, results against your 90-day outcome, and what comes next.',n:'Final numbers logged',l:[]}];
+ {mo:'Month one / Reset and cash',t:'Set your outcome',c:'Core Four, your number, and your 90-day outcome for business, body and being, with milestones at day 30, 60 and 90.',n:'First Sunday plan done',l:['01','10']},
+ {t:'Mining for gold',c:'The five places money already sits: current clients, old clients, old leads, your audience and referrals. A direct offer when you know what they need, a conversation when you don\'t.',n:'Offers sent',l:SPRINT},
+ {t:'Pricing on value',c:'Price the outcome, rebuild the rate card, and practise the quote conversation.',n:'Offers sent and cash collected',l:['02','03','04']},
+ {t:'Day 30 review',c:'Milestone check, wins, and moving up a ritual level.',n:'Milestone one hit or reset',l:['11']},
+ {mo:'Month two / Expertise to market',t:'What you actually sell',c:'Tighten the offer and the client you want.',n:'Offer sent to five people',l:['05','06']},
+ {t:'Pull: content you can keep up',c:'A content plan you can keep up, built this week.',n:'Pieces of content out',l:['07','08']},
+ {t:'Push: outreach like a human',c:'Targeted outreach by message, phone and in person.',n:'Outreach sent and replies',l:['15']},
+ {t:'Day 60 review',c:'Milestone check. What to drop and what to double.',n:'Milestone two hit or reset',l:['09']},
+ {mo:'Month three / Scale and leverage',t:'Constraints first',c:'What breaks when you add a client, and what to hand off.',n:'Hours saved target set',l:['12']},
+ {t:'Your first agent',c:'Install your first agent. Bring it to Tuesday if you get stuck.',n:'One agent running',l:['13']},
+ {t:'The inbox and proposals',c:'The inbox you never touch, and proposals in minutes.',n:'Hours saved',l:['14']},
+ {t:'Your biggest block',c:'Name the one thing still in the way and bring it to Tuesday for a hot seat.',n:'Cash collected',l:[]},
+ {t:'Day 90',c:'Core Four rescored, results against your 90-day outcome, and what comes next.',n:'Final numbers logged',l:[]}];
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function wkStart(i){return add(S&&S.start?parse(S.start):now(),7*i)}
+function wkLabel(i){var d=wkStart(i);return 'From '+d.getDate()+' '+MON[d.getMonth()]}
 function les(c){for(var i=0;i<L.length;i++)if(L[i].n===c)return L[i]}
 function lp(c){S.lessons=S.lessons||{}; if(!S.lessons[c])S.lessons[c]={steps:[],done:false}; return S.lessons[c]}
 function ldone(c){return !!(S.lessons&&S.lessons[c]&&S.lessons[c].done)}
@@ -298,7 +302,7 @@ function dayLine(k){var y=fmt(add(now(),-1)),y2=fmt(add(now(),-2)),had=Object.ke
 function nextAction(){var w=W(),d=D(),i=idx(now()),planned=w.plan.train.length,sk=d.skip||{};
   if(minDay()) return {k:'min',when:'Minimum day',t:'Close the day.',y:'Two days got away. No catching up and no guilt. One thing today: three lines, sixty seconds. That is the win.',c:'Close the day'};
   if(w.plan.train.indexOf(i)>-1&&!d.trained&&!sk.train) return {k:'train',when:'Body',t:'Train.',y:(S.tr&&S.tr.plan?S.tr.plan.days[S.tr.n%S.tr.plan.days.length].name+'. ':'')+'Session '+(sessions()+1)+' of '+planned+' this week. You booked it on Sunday.',c:S.tr&&S.tr.plan?'Open session':'Done'};
-  if(!d.moveDone&&!sk.move) return {k:'move',when:'Money move',t:MOVES[w.plan.move].act,y:'Your one move this week: '+MOVES[w.plan.move].name.toLowerCase()+'.',c:'Done'};
+  if(!d.moveDone&&!sk.move) return {k:'move',when:'Money move',t:mv(w.plan.move).act,y:'Your one move this week: '+mv(w.plan.move).name.toLowerCase()+'.',c:'Done'};
   if(w.plan.beingDay===i&&!w.beingDone&&!sk.being) return {k:'being',when:'Being',t:S.partner?'Date night.':'Time for you.',y:'You put it in the plan on Sunday. Protect it.',c:'Done'};
   var nl=nextLesson(); if(nl&&!sk.lesson&&!(d.lessonDone)) return {k:'lesson',when:'Lesson / '+les(nl).mins+' min',t:les(nl).title+'.',y:MOD[les(nl).module]+'. Read it, then do the first step today.',c:'Open',code:nl};
   if(!d.closed) return {k:'close',when:'Tonight',t:'Close the day.',y:'Three lines. Sixty seconds.',c:'Open'};
@@ -350,14 +354,14 @@ var V={
   '<div class="tog">'+[['planned','Meals planned'],['shop','Shop done'],['prepped','Food prepped']].map(function(f){return '<button data-food="'+f[0]+'" aria-pressed="'+!!w.food[f[0]]+'">'+f[1]+'</button>'}).join('')+'</div></section>'+
   '<section class="blk"><div class="sec" style="margin:0"><h2 class="h h2">Business</h2><span class="p m">'+(w.plan.cash>0?'Target '+money(w.plan.cash):'Nothing due this week')+'</span></div><div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span style="font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1">'+money(w.cashIn)+'</span><span class="p m">collected</span></div><div class="bar"><i style="width:'+(w.plan.cash>0?Math.min(100,w.cashIn/w.plan.cash*100):(w.cashIn>0?100:0))+'%"></i></div>'+
   '<div style="display:flex;gap:8px;align-items:flex-end;margin-top:12px"><label style="flex:1"><span class="p m">Log cash collected (£)</span><input id="cash" type="number" inputmode="numeric" min="0" placeholder="0"></label><button class="bt w" data-cash style="width:auto;min-height:48px">Add</button></div>'+
-  '<div class="rw" style="margin-top:14px"><span>'+MOVES[w.plan.move].name+'</span><b>'+moveDays()+(moveDays()===1?' day':' days')+' this week</b></div></section>'+
+  '<div class="rw" style="margin-top:14px"><span>'+mv(w.plan.move).name+'</span><b>'+moveDays()+(moveDays()===1?' day':' days')+' this week</b></div></section>'+
   '<section class="blk"><div class="sec" style="margin:0"><h2 class="h h2">Being</h2><span class="p m">'+DAYS[w.plan.beingDay]+'</span></div><div class="tog"><button data-being aria-pressed="'+!!w.beingDone+'" style="flex:1 1 100%">'+(S.partner?'Date night':'Time for you')+(w.beingDone?' / done':' / tap when it has happened')+'</button></div></section>'+
   '<button class="bt o" data-replan style="margin-top:22px"><span>Change the plan</span><span aria-hidden="true">→</span></button>'},
  progress:function(){var a=areas(),dn=dayNo(),st=parse(S.start),g='',tot=0,js=[];
   for(var i=0;i<90;i++){var k=fmt(add(st,i)),c=peek(k).closed?'c':(i<dn-1?'x':(i===dn-1?'t':''));g+='<i class="'+c+'" style="--i:'+i+'"></i>'}
   Object.keys(S.weeks).forEach(function(k){tot+=S.weeks[k].cashIn||0});
   Object.keys(J).sort().reverse().forEach(function(k){var j=J[k];if(j&&js.length<5)js.push('<div class="rw" style="flex-direction:column;gap:4px"><span class="p m">'+k+'</span><span>'+esc([j.win,j.grat,j.ins].filter(Boolean).join(' / ')||'Closed with no notes')+'</span></div>')});
-  return head('The 90 days',dn>0?Math.max(0,90-dn)+' days left':(1-dn)+' days to go')+'<h1 class="h h1">'+(dn>0?'Day '+dn+'<br>of 90.':'Starts<br>1 January.')+'</h1><div class="cols"><div><div class="grid" role="img" aria-label="Ninety day grid">'+g+'</div>'+
+  return head('The 90 days',dn>0?Math.max(0,90-dn)+' days left':(1-dn)+' days to go')+'<h1 class="h h1">'+(dn>0?'Day '+dn+'<br>of 90.':'Starts<br>'+st.getDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][st.getMonth()]+'.')+'</h1><div class="cols"><div><div class="grid" role="img" aria-label="Ninety day grid">'+g+'</div>'+
   '<div class="two"><div><b data-n="'+tot+'" data-f="m">'+money(tot)+'</b><span class="p m">Collected</span></div><div><b>'+streak()+(streak()===1?' day':' days')+'</b><span class="p m">Streak</span></div></div>'+
   '</div><div><div class="rw" style="margin-top:14px;border-bottom:1px solid var(--line)"><span>Lessons done</span><b>'+L.filter(function(l){return ldone(l.n)}).length+' of '+L.length+'</b></div>'+
   '<section style="margin-top:20px"><h2 class="h h2">This week</h2>'+[['Business',a.b],['Body',a.o],['Being',a.g]].map(function(x){return '<div style="padding:11px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+x[0]+'</span><b style="font-weight:800">'+x[1]+'</b></div><div class="thin"><i style="width:'+x[1]+'%"></i></div></div>'}).join('')+'</section>'+
@@ -370,19 +374,20 @@ var V={
   out+='<section class="mo"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Cash sprint</h2><span class="p m">'+SPRINT.filter(ldone).length+' of '+SPRINT.length+' done</span></div><p class="note" style="margin:0 0 10px">Yours the day you join. Go at your own pace.</p>'+SPRINT.map(lrow).join('')+'</section>';
   out+='</div><div>';
   WEEKS.forEach(function(w,i){ if(w.mo) out+='<h2 class="h h2 mo">'+w.mo+'</h2>'; var dn=w.l.filter(ldone).length;
-   out+='<button class="ls'+(i+1===cw()?' cur':'')+'" data-wk="'+(i+1)+'"><span><span class="p m" style="display:block;margin-bottom:4px">'+('0'+(i+1)).slice(-2)+' / '+w.d+(i+1===cw()?' / This week':'')+'</span><b>'+w.t+'</b></span><span class="p m">'+(w.l.length?dn+' of '+w.l.length:'Live')+'</span></button>'; });
+   out+='<button class="ls'+(i+1===cw()?' cur':'')+'" data-wk="'+(i+1)+'"><span><span class="p m" style="display:block;margin-bottom:4px">'+('0'+(i+1)).slice(-2)+' / '+wkLabel(i)+(i+1===cw()?' / This week':'')+'</span><b>'+w.t+'</b></span><span class="p m">'+(w.l.length?dn+' of '+w.l.length:'Tuesday')+'</span></button>'; });
   var A=(window.LID_DATA&&LID_DATA.agents)||[]; if(A.length){out+='<section class="mo"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Your team</h2><span class="p m">'+A.filter(function(g){return g.download}).length+' of '+A.length+' ready</span></div><p class="note" style="margin:0 0 10px">Agents that do the job with you. Each one shows up in the lesson it belongs to.</p>'+A.map(function(g){return '<button class="ls" data-go="agents"><span><b>'+esc(g.name)+'</b><span class="note" style="display:block;margin-top:4px">'+esc(g.desc.split('. ')[0].replace(/\.$/,''))+'.</span></span><span class="p" style="color:'+(g.download?'var(--yellow)':'var(--mute)')+'">'+(g.download?'Ready':'Being built')+'</span></button>'}).join('')+'</section>';}
   return out+'</div></div>'},
  wk:function(){var w=WEEKS[wsel-1];
-  return '<div class="top p m"><button data-go="programme" class="p m" style="padding:12px 0">← The 90 days</button><span>Week '+wsel+' of 13</span></div><p class="p" style="margin:14px 0 0;color:var(--yellow)">Live / '+w.d+'</p><h1 class="h" style="font-size:clamp(36px,11vw,48px);margin-top:10px">'+w.t+'.</h1>'+
-  '<section class="blk"><h2 class="p m" style="margin:0 0 8px;font-weight:500">On the call</h2><p style="margin:0;font-size:17px;line-height:1.45">'+w.c+'</p></section>'+
+  return '<div class="top p m"><button data-go="programme" class="p m" style="padding:12px 0">← The 90 days</button><span>Week '+wsel+' of 13</span></div><p class="p" style="margin:14px 0 0;color:var(--yellow)">'+wkLabel(wsel-1)+'</p><h1 class="h" style="font-size:clamp(36px,11vw,48px);margin-top:10px">'+w.t+'.</h1>'+
+  '<section class="blk"><h2 class="p m" style="margin:0 0 8px;font-weight:500">This week</h2><p style="margin:0;font-size:17px;line-height:1.45">'+w.c+'</p></section>'+
   '<section class="blk"><h2 class="p m" style="margin:0 0 8px;font-weight:500">Your number this week</h2><p class="h" style="font-size:26px;letter-spacing:-.03em;line-height:1">'+w.n+'</p></section>'+
-  '<section class="blk"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Lessons</h2><span class="p m">'+(w.l.length?w.l.filter(ldone).length+' of '+w.l.length+' done':'None this week')+'</span></div>'+(w.l.map(lrow).join('')||'<p class="note">This week is all live. Bring your numbers.</p>')+'</section>'+
-  '<p class="note" style="margin-top:22px">Every call is recorded. Watching the recording the same week counts.</p>'},
+  '<section class="blk"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Lessons</h2><span class="p m">'+(w.l.length?w.l.filter(ldone).length+' of '+w.l.length+' done':'None this week')+'</span></div>'+(w.l.map(lrow).join('')||'<p class="note">No lessons this week. Bring your numbers to Tuesday.</p>')+'</section>'+
+  '<p class="note" style="margin-top:22px">The live call is every Tuesday and it is the same open room whatever week you are on. Bring this week\'s work to it. Every call is recorded, and watching the recording the same week counts.</p>'},
  lesson:function(){var l=les(lsel),st=lp(lsel),steps=l.steps||[],n;
   var out='<div class="top p m"><button data-go="'+lback+'" class="p m" style="padding:12px 0">← Back</button><span>'+MOD[l.module]+' / '+l.mins+' min</span></div><p class="p m" style="margin:14px 0 0">Lesson '+l.n+'</p><h1 class="h" style="font-size:clamp(34px,10.5vw,46px);margin-top:10px">'+esc(l.title)+'.</h1><p style="margin:16px 0 0;font-size:18px;line-height:1.45">'+esc(l.summary)+'</p>';
   out+=l.video?'<a class="bt w" href="'+esc(l.video)+'" target="_blank" rel="noopener" style="margin-top:18px;text-decoration:none"><span>Watch the video</span><span aria-hidden="true">→</span></a>':'<p class="note" style="margin-top:16px;padding:14px;border:1px solid var(--line)">The video for this lesson comes from the live call. Until then, the steps are the lesson.</p>';
   out+='<section style="margin-top:22px"><div class="sec" style="margin:0 0 4px"><h2 class="h h2">Do this</h2><span class="p m">'+steps.filter(function(x,i){return st.steps[i]}).length+' of '+steps.length+'</span></div>'+steps.map(function(t,i){return '<button class="stp" data-step="'+i+'" aria-pressed="'+!!st.steps[i]+'"><i aria-hidden="true">'+(st.steps[i]?'✓':'')+'</i><span>'+esc(t)+'</span></button>'}).join('')+'</section>';
+  if(l.msgs&&l.msgs.length) out+='<section style="margin-top:22px"><div class="sec" style="margin:0 0 4px"><h2 class="h h2">Openers</h2><span class="p m">Make them yours</span></div>'+l.msgs.map(function(m){return '<div style="border:1px solid var(--line);padding:14px;margin-top:12px"><p class="p m" style="margin:0">'+esc(m.t)+'</p><p style="white-space:pre-wrap;font-size:15px;line-height:1.5;margin:10px 0 12px">'+esc(m.m)+'</p><button class="p" data-copy="'+esc(m.m)+'" style="border:1px solid var(--paper);padding:10px 14px;background:none;color:inherit">Copy</button></div>'}).join('')+'</section>';
   if(AGL[lsel]) out+='<section style="margin-top:22px"><h2 class="h h2">The agent for this</h2>'+agBox(AGL[lsel])+'</section>';
   if(st.done){n=nextLesson(); out+='<div style="margin-top:22px"><p class="p" style="color:var(--yellow);margin:0 0 10px">Lesson done</p>'+(n?'<button class="bt y" data-lesson="'+n+'"><span>Next: '+esc(les(n).title)+'</span><span aria-hidden="true">→</span></button>':'<button class="bt o" data-go="programme"><span>Back to the 90 days</span><span aria-hidden="true">→</span></button>')+'</div>';}
   else out+='<button class="bt y" data-ldone style="margin-top:22px"><span>Mark lesson done</span><span aria-hidden="true">→</span></button>';
@@ -403,7 +408,7 @@ function render(){
   if(fresh) countUp();
   if(view==='today'){var ft=firstTen(); if(ft&&ft.every(function(x){return x[1]})){S.ob=Object.assign({},S.ob||{},{done:true}); win('Set up. Day one done.','Most people never get this far. From here it is repetition.'); save(); setTimeout(render,0);}}
 }
-function startPlan(){var w=W(); draft=w?{train:w.plan.train.slice(),food:['planned','shop','prepped'].map(function(k,i){return w.food[k]?i:-1}).filter(function(i){return i>-1}),cash:w.plan.cash,move:Object.keys(MOVES).indexOf(w.plan.move),being:w.plan.beingDay}:{train:[],food:[],cash:null,move:null,being:null}; pi=0; view='plan';}
+function startPlan(){var w=W(); draft=w?{train:w.plan.train.slice(),food:['planned','shop','prepped'].map(function(k,i){return w.food[k]?i:-1}).filter(function(i){return i>-1}),cash:w.plan.cash,move:Object.keys(MOVES).indexOf(MOVES[w.plan.move]?w.plan.move:(MOVE_WAS[w.plan.move]||'current')),being:w.plan.beingDay}:{train:[],food:[],cash:null,move:null,being:null}; pi=0; view='plan';}
 function grab(){var a=document.getElementById('amt'); if(a){var v=Math.round(parseFloat(a.value)); draft.cash=v>=0?v:null;}}
 function lockPlan(){var k=wkKey(now()),old=S.weeks[k]||{cashIn:0,beingDone:false};
   S.weeks[k]={plan:{train:draft.train.slice().sort(),cash:draft.cash,move:Object.keys(MOVES)[draft.move],beingDay:draft.being},food:{planned:draft.food.indexOf(0)>-1,shop:draft.food.indexOf(1)>-1,prepped:draft.food.indexOf(2)>-1},cashIn:old.cashIn,beingDone:old.beingDone}; save(); go('today');}
@@ -546,7 +551,7 @@ V.trs=function(){var t=T(),p=t.plan,c=t.cur; if(!p||!c) return V.train(); var da
   return out+'</div><button class="bt y" data-tfin style="margin-top:26px"><span>Finish session</span><span aria-hidden="true">→</span></button><p class="note">Numbers save as you type. Finish to log the session and tick Move the body.</p>'; };
 /* ---- One product: More, Agents and Calls live in the app. ---- */
 var CFG=window.LID_CONFIG||{}, PARENT={c4:'progress',c4q:'progress',rme:'room',trs:'train',trq:'train',food:'train',fq:'train',ritual:'today',close:'today',done:'today',wk:'programme',lesson:'programme',plan:'week'};
-function callDates(){var a=[],d=new Date(2027,0,5);for(var i=0;i<13;i++){a.push(new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*i))}return a}
+function callDates(){var a=[],d=S&&S.start?parse(S.start):now();d=add(d,(2-d.getDay()+7)%7);for(var i=0;i<13;i++){a.push(add(d,7*i))}return a}
 function mrow(go,t,sub){return '<button class="ls" data-go="'+go+'"><span><b>'+t+'</b><span class="p m" style="display:block;margin-top:4px">'+sub+'</span></span><span class="p m">→</span></button>'}
 V.more=function(){var t=S.tr&&S.tr.plan;
   return head('Locked In Dept.','More')+'<h1 class="h h1">More.</h1><div style="margin-top:18px">'+mrow('room','The room','Wins from the cohort')+mrow('train','Training plan',t?'Your plan and every set you have logged':'Seven questions, four week plan')+mrow('food','Food plan',S.tr&&S.tr.food?'Your example days and targets':'Three questions, two example days')+mrow('c4','Core Four score',S.c4&&S.c4.d1?'Day one scored. Day ninety opens on day '+C4OPEN:'Health, self, wealth, relationships. Two minutes')+mrow('agents','Agents','Your AI team, with install commands')+mrow('calls','Calls','Thirteen live Tuesdays')+mrow('ritual','The ritual','What counts and how it scores')+'</div>'+
@@ -559,13 +564,13 @@ V.agents=function(){var A=(window.LID_DATA&&LID_DATA.agents)||[];
      (ready?'<div class="cmd"><code>'+esc('claude plugin install '+a.slug+'@lockedin-dept')+'</code><button data-copy="'+esc(cmd)+'">Copy</button></div>'+(a.guide?'<a class="p m" href="'+esc(a.guide)+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;color:var(--mute);text-underline-offset:4px">Setup guide</a>':''):'')+'</section>'; });
   return out+'</div><p class="note" style="margin-top:26px">Paste the command into the terminal on your computer, then start a new Claude Code session. Not listed? Email '+esc(CFG.SUPPORT_EMAIL||'hello@lockedindept.com')+' with the job eating your week.</p>'};
 V.calls=function(){var ds=callDates(),today=parse(fmt(now())),ni=-1; ds.forEach(function(d,i){if(ni<0&&d>=today)ni=i});
-  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'],nx=ni>-1?ds[ni]:null,w=nx?WEEKS[ni]:null;
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'],nx=ni>-1?ds[ni]:null,w=nx?{t:'Open room',c:'One thing taught, then hot seats on real businesses. It is the same room whatever week you are on.'}:null;
   var out='<div class="top p m"><button data-go="more" class="p m bk" style="padding:12px 0">← More</button><span>Live on Tuesdays</span></div><h1 class="h h1">Calls.</h1><div class="cols"><div>';
-  out+='<div class="card" style="min-height:0"><div class="p" style="display:flex;justify-content:space-between"><span>'+(nx?'Next call':'Calls')+'</span><span>'+(nx?'Call '+(ni+1)+' of 13':'Done')+'</span></div><div class="h t" style="font-size:clamp(30px,9.5vw,40px);line-height:.95">'+(nx?'Tue '+nx.getDate()+' '+MN[nx.getMonth()]+'.':'All thirteen done.')+'</div>'+(w?'<div style="font-size:14px;line-height:1.4">'+esc(w.t)+'. '+esc(w.c)+'</div>':'')+
+  out+='<div class="card" style="min-height:0"><div class="p" style="display:flex;justify-content:space-between"><span>'+(nx?'Next call':'Calls')+'</span><span>'+(nx?'Your call '+(ni+1)+' of 13':'Done')+'</span></div><div class="h t" style="font-size:clamp(30px,9.5vw,40px);line-height:.95">'+(nx?'Tue '+nx.getDate()+' '+MN[nx.getMonth()]+'.':'All thirteen done.')+'</div>'+(w?'<div style="font-size:14px;line-height:1.4">'+esc(w.t)+'. '+esc(w.c)+'</div>':'')+
    (CFG.GROUP_CALL_LINK?'<a class="bt k" href="'+esc(CFG.GROUP_CALL_LINK)+'" target="_blank" rel="noopener" style="text-decoration:none"><span>Join the call</span><span aria-hidden="true">→</span></a>':'<div class="p">The join link and time land here before the first call.</div>')+'</div>';
   if(user) out+='<button class="bt o" data-rgo="ask" style="margin-top:16px"><span>Ask a question for Tuesday</span><span aria-hidden="true">→</span></button>';
   if(CFG.CAL_LINK) out+='<a class="bt o" href="'+esc(CFG.CAL_LINK)+'" target="_blank" rel="noopener" style="margin-top:16px;text-decoration:none;color:inherit"><span>Book a 1:1 with Josh</span><span aria-hidden="true">→</span></a>';
-  out+='<p class="note">Come with one thing you want to leave with. Vague calls get vague answers.</p></div><div><div class="sec"><h2 class="h h2">All thirteen</h2><span class="p m">Recorded if you miss one</span></div>'+ds.map(function(d,i){return '<button class="ls'+(i===ni?' cur':'')+'" data-wk="'+(i+1)+'"><span><span class="p m" style="display:block;margin-bottom:4px">'+('0'+(i+1)).slice(-2)+' / Tue '+d.getDate()+' '+MN[d.getMonth()].slice(0,3)+(i===ni?' / Next':'')+'</span><b>'+esc(WEEKS[i].t)+'</b></span><span class="p m">'+(d<today?'Done':'→')+'</span></button>'}).join('');
+  out+='<p class="note">Come with one thing you want to leave with. Vague calls get vague answers.</p></div><div><div class="sec"><h2 class="h h2">Your thirteen</h2><span class="p m">Recorded if you miss one</span></div><p class="note" style="margin:0 0 6px">Your Tuesdays, counted from the day you started, with what you are working on that week.</p>'+ds.map(function(d,i){return '<button class="ls'+(i===ni?' cur':'')+'" data-wk="'+(i+1)+'"><span><span class="p m" style="display:block;margin-bottom:4px">'+('0'+(i+1)).slice(-2)+' / Tue '+d.getDate()+' '+MN[d.getMonth()].slice(0,3)+(i===ni?' / Next':'')+'</span><b>'+esc(WEEKS[i].t)+'</b></span><span class="p m">'+(d<today?'Done':'→')+'</span></button>'}).join('');
   return out+'</div></div>'};
 function oclick(d,b){ if('copy' in d){var done=function(){b.textContent='Copied'; setTimeout(function(){b.textContent='Copy'},1500)}; try{navigator.clipboard.writeText(d.copy).then(done,function(){b.textContent='Select and copy'})}catch(x){b.textContent='Select and copy'} return true;} return false; }
 

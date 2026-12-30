@@ -316,13 +316,14 @@ img{max-width:100%}
 <!-- How the fee comes back: the cash ladder -->
 <section class="flow gut" id="cash" aria-label="How it pays for itself">
 <p class="lbl">03 / <span class="pre">How the £697 comes back</span><span class="evo">How it pays for itself</span></p>
-<h2 class="big rv" style="font-size:clamp(40px,5.6vw,88px);max-width:15ch">Four places the money already is.</h2>
-<p class="lead rv" style="margin-top:20px">You don't need an audience or a single new lead for any of these. This is the 14-day cash sprint, and you get it the day you join.</p>
+<h2 class="big rv" style="font-size:clamp(40px,5.6vw,88px);max-width:15ch">Five places the money already is.</h2>
+<p class="lead rv" style="margin-top:20px">The first three need no audience and not a single new lead. This is the 14-day cash sprint, and you get it the day you join, with the message that opens each one.</p>
 <ol class="ladder">
-<li class="rv"><b>Pay in full</b><span>Offer the clients who pay you monthly a better rate to pay three, six or twelve months up front.</span></li>
-<li class="rv"><b>Upsell</b><span>Find where a current client needs more from you, and make the upgrade offer.</span></li>
-<li class="rv"><b>Referrals</b><span>A simple ask, built into how you work, so it happens every month without feeling awkward.</span></li>
-<li class="rv"><b>Old leads</b><span>Everyone who was interested and didn't go ahead. Go back with one sharp offer.</span></li>
+<li class="rv"><b>Current clients</b><span>Upgrade or retain. Find the next result they need and offer that. Never lead with a discount.</span></li>
+<li class="rv"><b>Old clients</b><span>Anyone you did good work for and haven't spoken to in six months. Go back with a reason.</span></li>
+<li class="rv"><b>Old leads</b><span>Everyone who was interested and didn't go ahead. Most didn't say no. The timing was wrong.</span></li>
+<li class="rv"><b>Audience</b><span>One clear offer in a post, then a conversation with the people who engage.</span></li>
+<li class="rv"><b>Referrals</b><span>Ask well, for one specific person, and thank them properly.</span></li>
 </ol>
 <p class="rv" style="margin-top:32px;font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;max-width:22ch"><span class="pre">Make back the £697 in 90 days, or your next cohort is free.</span><span class="evo">Make back what you pay in 90 days, or your next 90 days are free.</span></p>
 <p style="margin-top:10px"><a class="lnk" href="#join">See the guarantee <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></p>
@@ -408,7 +409,7 @@ img{max-width:100%}
 <h2 class="big rv" style="font-size:clamp(40px,5.6vw,88px);max-width:14ch">Start earning before it starts.</h2>
 <p class="lead rv" style="margin-top:20px"><span class="pre">Thirteen live calls with Josh</span><span class="evo">A live call with Josh every Tuesday</span>, a review every thirty days, and one number you're accountable for each week.</p>
 <ol class="tl">
-<li class="rv hot"><span class="lbl">The day you join</span><b>The 14-day cash sprint</b><p>Instant access, at your own pace. Money in from the four places it already is.</p></li>
+<li class="rv hot"><span class="lbl">The day you join</span><b>The 14-day cash sprint</b><p>Instant access, at your own pace. Money in from the five places it already is.</p></li>
 <li class="rv"><span class="lbl"><span class="pre">January</span><span class="evo">Month one</span></span><b>Reset and cash</b><p>Kick-off sets your 90-day outcome for business, body and being. Then the cash ladder, pricing, and your day 30 review.</p></li>
 <li class="rv"><span class="lbl"><span class="pre">February</span><span class="evo">Month two</span></span><b>Expertise to market</b><p>The offer, content you can keep up, outreach done like a human. Day 60 review.</p></li>
 <li class="rv"><span class="lbl"><span class="pre">March</span><span class="evo">Month three</span></span><b>Scale and leverage</b><p>What breaks when you add a client, and your first AI agent installed live. Day 90: rescored, results in.</p></li>
@@ -766,7 +767,7 @@ const cs=document.querySelectorAll('.count'); if(!reduce&&'IntersectionObserver'
 (function(){
   var ph=document.getElementById('ph'); if(!ph) return; var box=ph.parentNode, $=function(i){return document.getElementById(i)};
   function fit(){ph.style.transform='scale('+(box.clientWidth/390)+')';} fit(); addEventListener('resize',fit);
-  var steps=[{w:'06:30',t:'Gym. Push day.',y:'Session 3 of 4 this week. You booked it on Sunday.',c:'Done'},{w:'Money move',t:'Send the retainer proposal.',y:'Your one move this week: upsell a current client.',c:'Sent'},{w:'Tonight',t:'Close the day.',y:'Three lines. Sixty seconds.',c:'Open'}], i=0;
+  var steps=[{w:'06:30',t:'Gym. Push day.',y:'Session 3 of 4 this week. You booked it on Sunday.',c:'Done'},{w:'Money move',t:'Send the retainer proposal.',y:'Your one move this week: current clients.',c:'Sent'},{w:'Tonight',t:'Close the day.',y:'Three lines. Sixty seconds.',c:'Open'}], i=0;
   var tiles=[].slice.call(document.querySelectorAll('#ph-tiles .tl2'));
   function count(){return tiles.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length}
   function show(id){['ph-today','ph-close','ph-done'].forEach(function(k){$(k).hidden=k!==id;});}
