@@ -35,7 +35,7 @@
 <p class="lbl mute" style="margin:0 0 16px">Recorded live on 30 December</p>
 <h1 class="big" style="font-size:clamp(40px,7vw,104px)">Make 2027 your most consistent year.</h1>
 <p class="lead" style="margin-top:24px">The full session with Josh. It was planned as an hour and ran closer to two, because we went deeper. Grab a pen and paper before you press play. You write your plan as you watch.</p>
-<p class="lbl" style="margin-top:20px"><span style="background:#E8FF2A;color:#0B0B0B;padding:5px 8px">Up until midnight on 31 December</span></p>
+<p class="lbl" style="margin-top:20px"><span style="background:#E8FF2A;color:#0B0B0B;padding:5px 8px">Up until midnight on 6 January</span></p>
 
 <div class="vid" id="vid"><div class="wait"><p class="lbl" style="margin:0 0 12px;opacity:.7">Replay</p><p class="big" style="font-size:clamp(26px,4.4vw,60px)">The recording is on its way.</p><p style="margin:16px 0 0;max-width:30em;line-height:1.5">It's being uploaded now. Check back shortly, or use the slides below to work through it on your own.</p></div></div>
 
@@ -52,7 +52,7 @@
 <h2 class="big" style="font-size:clamp(30px,3.6vw,48px)">Turn the page into a plan.</h2>
 <div class="next">
 <div><p class="lbl mute" style="margin:0">Free</p><h3>The 90 Day Planner</h3><p>Put in the numbers you wrote down. It builds the rest: three ways to hit your floor, a move for every week and your first habits.</p><a class="btn y" href="/planner?g=2027"><span>Open the planner</span></a></div>
-<div><p class="lbl mute" style="margin:0">Starts 1 January</p><h3>The 90 Days</h3><p>Your plan, done with Josh. A live call every Tuesday from 5 January and a daily plan in the app. £697 until midnight on 31 December, then £1,497.</p><a class="btn" href="/90-days"><span>See The 90 Days</span></a></div>
+<div><p class="lbl mute" style="margin:0" id="nd-l">Starts 1 January</p><h3>The 90 Days</h3><p id="nd-p">Your plan, done with Josh. A live call every Tuesday from 5 January and a daily plan in the app. £697 until midnight on 31 December, then £1,497.</p><a class="btn" href="/90-days" id="nd-a"><span>See The 90 Days</span></a></div>
 </div>
 </section>
 </div>
@@ -60,7 +60,7 @@
 <div id="gone" hidden>
 <p class="lbl mute" style="margin:0 0 16px">Workshop / 30 December</p>
 <h1 class="big" style="font-size:clamp(40px,7vw,104px)">The replay has come down.</h1>
-<p class="lead" style="margin-top:24px">It was up until midnight on 31 December. The planner we built the session around is still free, and it gives you the same plan.</p>
+<p class="lead" style="margin-top:24px">It was up until midnight on 6 January. The planner we built the session around is still free, and it gives you the same plan.</p>
 <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn y" href="/planner"><span>Open the planner</span></a><a class="btn" href="/90-days"><span>See The 90 Days</span></a></p>
 </div>
 
@@ -70,8 +70,10 @@
 (function(){
 // Paste the recording link here. YouTube, Vimeo, Google Drive or a direct .mp4 all work.
 var VIDEO="https://www.youtube.com/watch?v=Gwu0SEdqZtA";
-var N=14,END=Date.UTC(2027,0,1,0,0);
+var N=14,END=Date.UTC(2027,0,7,0,0);
 var q=/[?&]gone=([01])/.exec(location.search),gone=q?q[1]==="1":Date.now()>=END;
+var qe=/[?&]ev=([01])/.exec(location.search),ev=qe?qe[1]==="1":Date.now()>=Date.UTC(2027,0,1);
+if(ev){document.getElementById("nd-l").textContent="Start any day";document.getElementById("nd-p").textContent="Your plan, done with Josh. A live call every Tuesday at 11am UK and a daily plan in the app. You start the day you join.";var na=document.getElementById("nd-a");na.href="/90-days#apply";na.firstChild.textContent="Apply for The 90 Days";}
 if(gone){document.getElementById("live").hidden=true;document.getElementById("gone").hidden=false;return;}
 function embed(u){var m;
   if((m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/))([\w-]{6,})/.exec(u)))return "https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0";
