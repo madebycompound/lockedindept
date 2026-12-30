@@ -13,6 +13,18 @@ module.exports = async (req, res) => {
   const u = await fetch(url + "/auth/v1/user", { headers: H });
   const me = u.ok ? await u.json() : null;
   if (!me || !me.id) return res.status(401).json({ error: "log in first" });
+  // The coach's list of everyone with a login, so the app can show who was invited and has not started.
+  if ((req.body || {}).members) {
+    if (COACHES.indexOf(String(me.email || "").toLowerCase()) < 0) return res.status(403).json({ error: "coach only" });
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!key) return res.status(500).json({ error: "The server key is missing." });
+    try {
+      const r = await fetch(url + "/auth/v1/admin/users?page=1&per_page=500", { headers: { apikey: key, authorization: "Bearer " + key } });
+      if (!r.ok) return res.status(502).json({ error: "Could not load the list." });
+      const j = await r.json(), list = Array.isArray(j) ? j : (j.users || []);
+      return res.status(200).json({ ok: true, users: list.map(x => ({ id: x.id, email: x.email || "", name: (x.user_metadata && x.user_metadata.name) || "", invited_at: x.invited_at || x.created_at || null, last_sign_in_at: x.last_sign_in_at || null })) });
+    } catch (e) { return res.status(502).json({ error: "Could not load the list." }); }
+  }
   // The coach inviting a member from the app (kept in this route so the site stays within its function limit).
   if ((req.body || {}).invite) {
     if (COACHES.indexOf(String(me.email || "").toLowerCase()) < 0) return res.status(403).json({ error: "coach only" });

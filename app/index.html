@@ -586,12 +586,17 @@ V.out=function(){var o=S.out||{},dn=dayNo();
         (open?'<div style="display:flex;gap:8px;margin-top:8px">'+[[1,'Hit it'],[0,'Not yet']].map(function(b){var on=h===b[0];return '<button class="p" data-ohit="'+a[0]+'.'+m[1]+'.'+b[0]+'" aria-pressed="'+on+'" style="min-height:40px;padding:0 14px;border:1px solid '+(on?'var(--paper)':'var(--line)')+';background:'+(on?'var(--paper)':'none')+';color:'+(on?'var(--ink)':'inherit')+';font-weight:700">'+b[1]+'</button>'}).join('')+'</div>':'')}).join('')+'</section>'});
   return out+'<p class="note" style="margin-top:22px">Saved as you type. You can change these any time. On day 30, 60 and 90 each one asks whether you hit it.</p><button class="bt y" data-go="progress" style="margin-top:14px"><span>Done</span><span aria-hidden="true">→</span></button>'};
 document.getElementById('app').addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.out; if(!k) return; k=k.split('.'); S.out=S.out||{}; S.out[k[0]]=S.out[k[0]]||{}; S.out[k[0]][k[1]]=e.target.value.slice(0,120); save(); });
-var MEM={rows:null,loaded:false,err:'',names:{},open:null};
+var MEM={rows:null,loaded:false,err:'',names:{},open:null,users:null};
 function memFetch(){ if(!mCoach()||!sb) return;
   Promise.all([sb.from('member_state').select('user_id,email,state,updated_at'),sb.from('room_profiles').select('user_id,name')]).then(function(a){
     var co=(CFG.COACH_EMAILS||['info@madebycompound.com']).map(function(x){return x.toLowerCase()});
     MEM.rows=(a[0].data||[]).filter(function(r){return co.indexOf(String(r.email||'').toLowerCase())<0}); MEM.err=a[0].error?'Could not load members. Check your connection.':''; MEM.loaded=true; MEM.names={}; (a[1].data||[]).forEach(function(x){MEM.names[x.user_id]=x.name});
-    if(view==='mem') render(); },function(){MEM.err='Could not load members. Check your connection.'; MEM.loaded=true; if(view==='mem') render();}); }
+    if(view==='mem') render(); },function(){MEM.err='Could not load members. Check your connection.'; MEM.loaded=true; if(view==='mem') render();});
+  sb.auth.getSession().then(function(s){var tk=s&&s.data&&s.data.session&&s.data.session.access_token; return fetch('/api/message',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tk},body:JSON.stringify({members:true})})}).then(function(r){return r.json()}).then(function(j){ if(j&&j.users){MEM.users=j.users; if(view==='mem') render();} },function(){}); }
+function memPending(){var co=(CFG.COACH_EMAILS||['info@madebycompound.com']).map(function(x){return x.toLowerCase()}),have={}; (MEM.rows||[]).forEach(function(r){have[r.user_id]=1});
+  return (MEM.users||[]).filter(function(u){return !have[u.id]&&co.indexOf(String(u.email||'').toLowerCase())<0}).sort(function(a,b){return String(b.invited_at||'').localeCompare(String(a.invited_at||''))})}
+function memPendHtml(){var pd=memPending(); if(!pd.length) return '';
+  return '<section style="margin-top:26px"><div class="sec" style="margin:0 0 6px"><h2 class="h h2">Invited, not started</h2><span class="p m">'+pd.length+'</span></div>'+pd.map(function(u){return '<div style="padding:12px 0;border-top:1px solid var(--line)"><b style="overflow-wrap:anywhere">'+esc(u.name?u.name+' / '+u.email:u.email)+'</b><span class="p m" style="display:block;margin-top:4px">'+(u.invited_at?'Invited '+ago(u.invited_at)+(ago(u.invited_at)==='now'?'':' ago')+' / ':'')+(u.last_sign_in_at?'Logged in, not set up':'Invite not opened')+'</span></div>'}).join('')+'</section>'}
 function memInfo(r){var a=(r.state&&r.state.app)||{},sm=a.sum||null,st=a.start?parse(a.start):null,dn=st?Math.round((now()-st)/864e5)+1:null,quiet=r.updated_at?Math.floor((Date.now()-new Date(r.updated_at))/864e5):null,tot=0;
   Object.keys(a.weeks||{}).forEach(function(k){tot+=(a.weeks[k]&&a.weeks[k].cashIn)||0});
   var planned=!!(a.weeks&&a.weeks[wkKey(now())]), flags=[];
@@ -604,10 +609,10 @@ V.mem=function(){ if(!mCoach()) return V.more(); var out;
     if(MEM.err) out+='<p class="note" style="color:var(--yellow)">'+esc(MEM.err)+'</p>';
     if(!MEM.loaded) return out+'<p class="note">Loading members.</p>';
     var list=(MEM.rows||[]).map(function(r){return {r:r,i:memInfo(r)}}).sort(function(x,y){return (y.i.flags.length?1:0)-(x.i.flags.length?1:0)||String(y.r.updated_at||'').localeCompare(String(x.r.updated_at||''))});
-    if(!list.length) return out+'<p class="note" style="font-size:15px">No members yet. Anyone who logs in and sets up the app shows here.</p>';
+    if(!list.length) return out+'<p class="note" style="font-size:15px">No active members yet. Anyone who logs in and sets up the app shows here.</p>'+memPendHtml();
     var need=list.filter(function(x){return x.i.flags.length}).length;
     out+='<p class="note" style="font-size:15px">'+list.length+(list.length===1?' member':' members')+'. '+(need?need+(need===1?' needs':' need')+' a look, shown first.':'Nobody flagged.')+'</p><div style="margin-top:14px">';
-    return out+list.map(function(x){var i=x.i;return '<button class="ls" data-memopen="'+esc(x.r.user_id)+'"><span><b>'+esc(i.name)+'</b><span class="p m" style="display:block;margin-top:4px">'+memDay(i)+(x.r.updated_at?' / active '+ago(x.r.updated_at)+(ago(x.r.updated_at)==='now'?'':' ago'):'')+'</span>'+(i.flags.length?'<span class="p" style="display:block;margin-top:4px;color:var(--yellow)">'+esc(i.flags.join(' / '))+'</span>':'')+'</span><span class="p m">→</span></button>'}).join('')+'</div>';
+    return out+list.map(function(x){var i=x.i;return '<button class="ls" data-memopen="'+esc(x.r.user_id)+'"><span><b>'+esc(i.name)+'</b><span class="p m" style="display:block;margin-top:4px">'+memDay(i)+(x.r.updated_at?' / active '+ago(x.r.updated_at)+(ago(x.r.updated_at)==='now'?'':' ago'):'')+'</span>'+(i.flags.length?'<span class="p" style="display:block;margin-top:4px;color:var(--yellow)">'+esc(i.flags.join(' / '))+'</span>':'')+'</span><span class="p m">→</span></button>'}).join('')+'</div>'+memPendHtml();
   }
   var r=(MEM.rows||[]).filter(function(x){return x.user_id===MEM.open})[0]; if(!r){MEM.open=null; return V.mem()}
   var i=memInfo(r),sm=i.sm||{},o=i.a.out||{},kv=function(k,v){return '<div class="rw" style="padding:11px 0;border-top:1px solid var(--line)"><span>'+k+'</span><b>'+v+'</b></div>'};
