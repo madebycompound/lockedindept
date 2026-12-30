@@ -42,7 +42,7 @@ module.exports = {
   replay: first => ({
     subject: "The replay, and the last day at £697",
     kicker: "Workshop / Replay", title: "Here's the replay.",
-    body: `${first}, the recording of yesterday's session is up until midnight tonight.\n\nIf you were there, the plan you wrote is only worth anything if week one happens. Put the first move in your diary before you close this email.\n\nIf you missed it, give it the hour. You'll finish with your first ninety days planned.\n\nJosh`,
+    body: `${first}, the recording of yesterday's session is up until midnight tonight.\n\nIf you were there, the plan you wrote is only worth anything if week one happens. Put the first move in your diary before you close this email.\n\nIf you missed it, it's worth the time. We went deeper than planned, so it runs closer to two hours. You'll finish with your first ninety days planned.\n\nJosh`,
     cta: "Watch the replay", url: REPLAY_URL, why: WHY, ps: PITCH, psUrl: SITE + "/90-days"
   })
 };

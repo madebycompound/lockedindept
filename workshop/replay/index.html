@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Workshop replay / Locked In Dept.</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=3">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="stylesheet" href="/assets/page.css">
+<style>
+.vid{position:relative;aspect-ratio:16/9;background:var(--ink);color:var(--paper);margin-top:40px;overflow:hidden}
+.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .wait{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px)}
+.sec2{border-top:1px solid currentColor;margin-top:64px;padding-top:36px}
+.rail{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px calc(var(--g) * -1) 0;padding:0 var(--g) 8px;scrollbar-width:thin}
+.rail img{flex:none;width:min(86vw,960px);height:auto;aspect-ratio:16/9;scroll-snap-align:center;display:block;border:1px solid var(--ghost)}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:16px}
+.ctl button{font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:none;color:inherit;border:1px solid currentColor;min-height:48px;padding:0 18px;cursor:pointer}
+.ctl button:disabled{opacity:.3;cursor:default}
+.next{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+.next>div{border:1px solid currentColor;padding:24px 22px 26px;display:flex;flex-direction:column;gap:14px}
+.next h3{margin:0;font-weight:800;font-size:26px;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.next p{margin:0;line-height:1.5;max-width:34em}
+.next .btn{margin-top:auto;align-self:flex-start}
+@media(min-width:800px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="bar lbl"><a href="/" style="font-weight:700">Locked In Dept.</a><span>Workshop / Replay</span></header>
+<main class="wrap" style="padding-top:72px;min-height:calc(100svh - 120px)">
+
+<div id="live">
+<p class="lbl mute" style="margin:0 0 16px">Recorded live on 30 December</p>
+<h1 class="big" style="font-size:clamp(40px,7vw,104px)">Make 2027 your most consistent year.</h1>
+<p class="lead" style="margin-top:24px">The full session with Josh. It was planned as an hour and ran closer to two, because we went deeper. Grab a pen and paper before you press play. You write your plan as you watch.</p>
+<p class="lbl" style="margin-top:20px"><span style="background:#E8FF2A;color:#0B0B0B;padding:5px 8px">Up until midnight on 31 December</span></p>
+
+<div class="vid" id="vid"><div class="wait"><p class="lbl" style="margin:0 0 12px;opacity:.7">Replay</p><p class="big" style="font-size:clamp(26px,4.4vw,60px)">The recording is on its way.</p><p style="margin:16px 0 0;max-width:30em;line-height:1.5">It's being uploaded now. Check back shortly, or use the slides below to work through it on your own.</p></div></div>
+
+<section class="sec2">
+<p class="lbl mute" style="margin:0 0 12px">The slides</p>
+<h2 class="big" style="font-size:clamp(30px,3.6vw,48px)">Follow along.</h2>
+<p class="lead" style="margin-top:14px;font-size:16px">Every slide from the session. The questions on them are the work, so pause and write your answers down.</p>
+<div class="rail" id="rail" tabindex="0" aria-label="Workshop slides"></div>
+<div class="ctl"><button type="button" id="prev" aria-label="Previous slide">Back</button><button type="button" id="nxt" aria-label="Next slide">Next</button><span class="lbl mute" id="count" aria-live="polite"></span></div>
+</section>
+
+<section class="sec2">
+<p class="lbl mute" style="margin:0 0 12px">After you've watched</p>
+<h2 class="big" style="font-size:clamp(30px,3.6vw,48px)">Turn the page into a plan.</h2>
+<div class="next">
+<div><p class="lbl mute" style="margin:0">Free</p><h3>The 90 Day Planner</h3><p>Put in the numbers you wrote down. It builds the rest: three ways to hit your floor, a move for every week and your first habits.</p><a class="btn y" href="/planner?g=2027"><span>Open the planner</span></a></div>
+<div><p class="lbl mute" style="margin:0">Starts 1 January</p><h3>The 90 Days</h3><p>Your plan, done with Josh. A live call every Tuesday from 5 January and a daily plan in the app. £697 until midnight on 31 December, then £1,497.</p><a class="btn" href="/90-days"><span>See The 90 Days</span></a></div>
+</div>
+</section>
+</div>
+
+<div id="gone" hidden>
+<p class="lbl mute" style="margin:0 0 16px">Workshop / 30 December</p>
+<h1 class="big" style="font-size:clamp(40px,7vw,104px)">The replay has come down.</h1>
+<p class="lead" style="margin-top:24px">It was up until midnight on 31 December. The planner we built the session around is still free, and it gives you the same plan.</p>
+<p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn y" href="/planner"><span>Open the planner</span></a><a class="btn" href="/90-days"><span>See The 90 Days</span></a></p>
+</div>
+
+</main>
+<footer class="foot lbl"><span>Locked In Dept. © 2026</span><span style="display:flex;gap:24px"><a href="/privacy" style="text-decoration:none">Privacy</a><a href="/terms" style="text-decoration:none">Terms</a></span></footer>
+<script>
+(function(){
+// Paste the recording link here. YouTube, Vimeo, Google Drive or a direct .mp4 all work.
+var VIDEO="";
+var N=14,END=Date.UTC(2027,0,1,0,0);
+var q=/[?&]gone=([01])/.exec(location.search),gone=q?q[1]==="1":Date.now()>=END;
+if(gone){document.getElementById("live").hidden=true;document.getElementById("gone").hidden=false;return;}
+function embed(u){var m;
+  if((m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/))([\w-]{6,})/.exec(u)))return "https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0";
+  if((m=/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/.exec(u)))return "https://player.vimeo.com/video/"+m[1]+(m[2]?"?h="+m[2]:"");
+  if((m=/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u)))return "https://drive.google.com/file/d/"+m[1]+"/preview";
+  return "";}
+var v=document.getElementById("vid");
+if(VIDEO){var e=embed(VIDEO),el;
+  if(e){el=document.createElement("iframe");el.src=e;el.title="Workshop replay";el.allow="fullscreen; picture-in-picture; encrypted-media";el.allowFullscreen=true;}
+  else{el=document.createElement("video");el.src=VIDEO;el.controls=true;el.playsInline=true;el.preload="metadata";el.poster="/workshop/replay/slides/01.jpg";}
+  v.textContent="";v.appendChild(el);}
+var rail=document.getElementById("rail"),h="";
+for(var i=1;i<=N;i++)h+='<img src="/workshop/replay/slides/'+(i<10?"0":"")+i+'.jpg" width="1600" height="900" alt="Workshop slide '+i+' of '+N+'"'+(i>2?' loading="lazy"':"")+">";
+rail.innerHTML=h;
+var imgs=rail.querySelectorAll("img"),cur=0,prev=document.getElementById("prev"),nxt=document.getElementById("nxt"),count=document.getElementById("count");
+function show(){count.textContent=(cur+1)+" / "+N;prev.disabled=cur===0;nxt.disabled=cur===N-1;}
+function go(k){cur=Math.max(0,Math.min(N-1,k));var im=imgs[cur];rail.scrollTo({left:im.offsetLeft-(rail.clientWidth-im.clientWidth)/2,behavior:"smooth"});show();}
+prev.onclick=function(){go(cur-1)};nxt.onclick=function(){go(cur+1)};
+rail.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
+var t;rail.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){var mid=rail.scrollLeft+rail.clientWidth/2,best=0,d=1e9;imgs.forEach(function(im,k){var x=Math.abs(im.offsetLeft+im.clientWidth/2-mid);if(x<d){d=x;best=k}});cur=best;show();},90)},{passive:true});
+show();
+})();
+</script>
+<script src="/grain.js" defer></script>
+</body>
+</html>
