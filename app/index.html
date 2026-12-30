@@ -49,6 +49,7 @@ label{display:flex;flex-direction:column;gap:6px}
 input[type=text],input[type=number]{font:inherit;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--paper);background:transparent;border:0;border-bottom:2px solid #3A3A38;border-radius:0;padding:12px 0;width:100%}
 input::placeholder{color:#8A8984;font-weight:500}
 input:focus{outline:none;border-bottom-color:var(--yellow)}
+textarea{font:inherit;font-size:16px;line-height:1.45;color:var(--paper);background:transparent;border:1px solid #3A3A38;border-radius:0;padding:12px;width:100%;min-height:104px;resize:vertical;display:block}textarea::placeholder{color:#8A8984}textarea:focus{outline:none;border-color:var(--yellow)}
 .pc{margin-top:16px;padding:22px 18px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;gap:16px;flex:1}
 .pc .q{font-size:clamp(36px,11.5vw,46px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
@@ -396,7 +397,7 @@ var V={
 
 var lastView=null;
 function countUp(){ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return; [].forEach.call(document.querySelectorAll('#v.enter [data-n]'),function(e){var to=+e.dataset.n,m=e.dataset.f==='m',t0=Date.now(); if(!(to>0)) return; (function tick(){var p=Math.min(1,(Date.now()-t0)/900),v=Math.round(to*(1-Math.pow(1-p,3))); e.textContent=m?money(v):v; if(p<1&&e.isConnected) requestAnimationFrame(tick)})(); }); }
-function go(v){ if(v==='room') roomFetch(); view=v; if(v!=='progress') armed=false; render(); scrollTo(0,0)}
+function go(v){ if(v==='room') roomFetch(); if(v==='msg'||v==='more') msgFetch(); if(v!=='msg') MSG.open=null; view=v; if(v!=='progress') armed=false; render(); scrollTo(0,0)}
 function render(){
   if(view==='login'){} else if(!S.start) view='onboard'; else if(!W()&&view!=='plan'){startPlan()}
   var el=document.getElementById('v'),fresh=view!==lastView; lastView=view; el.className=(fresh?'enter ':'')+(view==='done'?'done':'')+(['today','train','trs','agents','calls','programme','progress','food','room'].indexOf(view)>-1?' wide':''); el.innerHTML=V[view]();
@@ -550,11 +551,11 @@ V.trs=function(){var t=T(),p=t.plan,c=t.cur; if(!p||!c) return V.train(); var da
     out+='</section>'; });
   return out+'</div><button class="bt y" data-tfin style="margin-top:26px"><span>Finish session</span><span aria-hidden="true">→</span></button><p class="note">Numbers save as you type. Finish to log the session and tick Move the body.</p>'; };
 /* ---- One product: More, Agents and Calls live in the app. ---- */
-var CFG=window.LID_CONFIG||{}, PARENT={c4:'progress',c4q:'progress',rme:'room',trs:'train',trq:'train',food:'train',fq:'train',ritual:'today',close:'today',done:'today',wk:'programme',lesson:'programme',plan:'week'};
+var CFG=window.LID_CONFIG||{}, PARENT={msg:'more',c4:'progress',c4q:'progress',rme:'room',trs:'train',trq:'train',food:'train',fq:'train',ritual:'today',close:'today',done:'today',wk:'programme',lesson:'programme',plan:'week'};
 function callDates(){var a=[],d=S&&S.start?parse(S.start):now();d=add(d,(2-d.getDay()+7)%7);for(var i=0;i<13;i++){a.push(add(d,7*i))}return a}
 function mrow(go,t,sub){return '<button class="ls" data-go="'+go+'"><span><b>'+t+'</b><span class="p m" style="display:block;margin-top:4px">'+sub+'</span></span><span class="p m">→</span></button>'}
 V.more=function(){var t=S.tr&&S.tr.plan;
-  return head('Locked In Dept.','More')+'<h1 class="h h1">More.</h1><div style="margin-top:18px">'+mrow('room','The room','Wins from the cohort')+mrow('train','Training plan',t?'Your plan and every set you have logged':'Seven questions, four week plan')+mrow('food','Food plan',S.tr&&S.tr.food?'Your example days and targets':'Three questions, two example days')+mrow('c4','Core Four score',S.c4&&S.c4.d1?'Day one scored. Day ninety opens on day '+C4OPEN:'Health, self, wealth, relationships. Two minutes')+mrow('agents','Agents','Your AI team, with install commands')+mrow('calls','Calls','Live every Tuesday, and every recording')+mrow('ritual','The ritual','What counts and how it scores')+'</div>'+
+  return head('Locked In Dept.','More')+'<h1 class="h h1">More.</h1><div style="margin-top:18px">'+mrow('room','The room','Wins from the cohort')+mrow('msg',mCoach()?'Inbox':'Message Josh',msgUnread()?msgUnread()+' new':(mCoach()?'Private messages from members':'A private line to Josh'))+mrow('train','Training plan',t?'Your plan and every set you have logged':'Seven questions, four week plan')+mrow('food','Food plan',S.tr&&S.tr.food?'Your example days and targets':'Three questions, two example days')+mrow('c4','Core Four score',S.c4&&S.c4.d1?'Day one scored. Day ninety opens on day '+C4OPEN:'Health, self, wealth, relationships. Two minutes')+mrow('agents','Agents','Your AI team, with install commands')+mrow('calls','Calls','Live every Tuesday, and every recording')+mrow('ritual','The ritual','What counts and how it scores')+'</div>'+
   (user?'<p class="note" style="margin-top:24px">Logged in as '+esc(user.email||'')+'.</p><button class="bt o" data-logout style="margin-top:10px;justify-content:center">Log out</button>':'')+'<p class="note" style="margin-top:18px">Stuck? Email '+esc(CFG.SUPPORT_EMAIL||'hello@lockedindept.com')+'.</p>'};
 V.agents=function(){var A=(window.LID_DATA&&LID_DATA.agents)||[];
   var out='<div class="top p m"><button data-go="more" class="p m bk" style="padding:12px 0">← More</button><span>'+A.filter(function(a){return a.download}).length+' ready</span></div><h1 class="h h1">Your<br>team.</h1><p style="margin:16px 0 0;font-size:18px;line-height:1.45">Agents that do the work you do at midnight. Each one installs into Claude Code on your computer with one command.</p><div class="grid2">';
@@ -720,6 +721,51 @@ document.getElementById('app').addEventListener('change',function(e){ if(e.targe
   img.onload=function(){var c=document.createElement('canvas'),z=Math.min(img.width,img.height); c.width=c.height=160; c.getContext('2d').drawImage(img,(img.width-z)/2,(img.height-z)/2,z,z,0,0,160,160); ROOM.pic=c.toDataURL('image/jpeg',.82); URL.revokeObjectURL(u);
     var nm=document.getElementById('rnm'),ig=document.getElementById('rig'); var wh=document.getElementById('rwh'),gl=document.getElementById('rgl'); var tg=document.getElementById('rtg'); ROOM.form={name:nm?nm.value:'',ig:ig?ig.value.replace(/^@/,''):'',what:wh?wh.value:'',goal:gl?gl.value:'',target:tg&&tg.value!==''?+tg.value:null}; render(); };
   img.onerror=function(){var er=document.getElementById('rerr'); if(er) er.textContent='That photo would not open. Try another.'}; img.src=u; });
+/* ---- Messages: a private thread between each member and Josh. Supabase table member_messages. ---- */
+var MSG={rows:null,loaded:false,open:null,draft:'',err:'',names:{}};
+function mCoach(){return !!user&&(CFG.COACH_EMAILS||['info@madebycompound.com']).map(function(x){return x.toLowerCase()}).indexOf((user.email||'').toLowerCase())>-1}
+function msgFetch(){ if(!user||!sb) return; var c=mCoach();
+  Promise.all([sb.from('member_messages').select('id,member_id,from_coach,from_name,body,created_at,read_at').order('created_at',{ascending:true}).limit(c?1000:300), c?sb.from('room_profiles').select('user_id,name,pic'):Promise.resolve({data:[]})]).then(function(a){
+    MSG.rows=a[0].data||[]; MSG.err=a[0].error?'Could not load messages. Check your connection.':''; MSG.loaded=true; MSG.names={}; (a[1].data||[]).forEach(function(p){MSG.names[p.user_id]=p});
+    if(view==='msg'){msgRead(); render();} else if(view==='more') render(); },function(){MSG.err='Could not load messages. Check your connection.'; MSG.loaded=true; if(view==='msg') render();}); }
+function msgName(id){var p=MSG.names[id]||{},n=p.name; if(!n) msgThread(id).forEach(function(r){if(!r.from_coach&&r.from_name) n=r.from_name}); return n||'Member'}
+function msgThread(id){return (MSG.rows||[]).filter(function(r){return r.member_id===id})}
+function msgUnread(id){var c=mCoach(); return (MSG.rows||[]).filter(function(r){return !r.read_at&&r.from_coach!==c&&(!id||r.member_id===id)}).length}
+function msgRead(){ if(!user||!sb||!MSG.rows) return; var c=mCoach(),id=c?MSG.open:user.id; if(!id) return;
+  var ids=msgThread(id).filter(function(r){return !r.read_at&&r.from_coach!==c}).map(function(r){return r.id}); if(!ids.length) return;
+  var t=new Date().toISOString(); MSG.rows.forEach(function(r){if(ids.indexOf(r.id)>-1) r.read_at=t});
+  sb.from('member_messages').update({read_at:t}).in('id',ids).then(function(){},function(){}); }
+function msgSend(){ var el=document.getElementById('mtx'),text=((el&&el.value)||'').trim().slice(0,2000); if(!text||!user||!sb) return; var c=mCoach(),id=c?MSG.open:user.id; if(!id) return;
+  MSG.draft=text;
+  sb.from('member_messages').insert(c?{member_id:id,from_coach:true,body:text}:{member_id:id,from_coach:false,body:text,from_name:String((ROOM.me&&ROOM.me.name)||user.email||'').slice(0,80)}).select('id,member_id,from_coach,from_name,body,created_at,read_at').single().then(function(r){ if(r.error||!r.data){MSG.err='Not sent. Try again.'; return render();}
+    MSG.err=''; MSG.draft=''; MSG.rows=(MSG.rows||[]).concat([r.data]); render(); scrollTo(0,document.body.scrollHeight);
+    sb.auth.getSession().then(function(s){var tk=s&&s.data&&s.data.session&&s.data.session.access_token; if(!tk) return; fetch('/api/message',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tk},body:JSON.stringify({id:r.data.id})}).catch(function(){})},function(){});
+  },function(){MSG.err='Not sent. Try again.'; render();}); }
+V.msg=function(){var c=mCoach(),out;
+  if(!user) return head('Locked In Dept.','Messages')+'<h1 class="h h1">Messages.</h1><p style="margin:16px 0 0;font-size:18px;line-height:1.45">A private line to Josh. It opens when you are logged in.</p><button class="bt o" data-showlogin style="margin-top:20px"><span>Log in</span><span aria-hidden="true">→</span></button>';
+  if(c&&!MSG.open){var ids=[],last={},n=msgUnread(); (MSG.rows||[]).forEach(function(r){if(ids.indexOf(r.member_id)<0) ids.push(r.member_id); last[r.member_id]=r});
+    ids.sort(function(a,b){return last[a].created_at<last[b].created_at?1:-1});
+    out='<div class="top p m"><button data-go="more" class="p m bk" style="padding:12px 0">← More</button><span>'+(n?n+' unread':'All read')+'</span></div><h1 class="h h1">Inbox.</h1>';
+    if(MSG.err) out+='<p class="note" style="color:var(--yellow)">'+esc(MSG.err)+'</p>';
+    if(!MSG.loaded) return out+'<p class="note">Loading messages.</p>';
+    if(!ids.length) return out+'<p class="note" style="font-size:15px">No messages yet. When a member writes to you it shows here, and you get an email.</p>';
+    return out+'<div style="margin-top:18px">'+ids.map(function(id){var p=MSG.names[id]||{},l=last[id],u=msgUnread(id);
+      return '<button class="ls" data-mopen="'+esc(id)+'" style="align-items:center"><span style="display:flex;gap:12px;align-items:center;min-width:0;text-align:left">'+av({name:msgName(id),pic:p.pic})+'<span style="min-width:0"><b>'+esc(msgName(id))+'</b><span class="note" style="display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(l.from_coach?'You: ':'')+esc(l.body.slice(0,80))+'</span></span></span><span class="p" style="color:'+(u?'var(--yellow)':'var(--mute)')+';white-space:nowrap">'+(u?u+' new':ago(l.created_at))+'</span></button>'}).join('')+'</div>'; }
+  var id=c?MSG.open:user.id, th=msgThread(id), nm=c?msgName(id):'Josh';
+  out='<div class="top p m">'+(c?'<button data-mback class="p m bk" style="padding:12px 0">← Inbox</button>':'<button data-go="more" class="p m bk" style="padding:12px 0">← More</button>')+'<span>Private</span></div><h1 class="h h1">'+(c?esc(nm)+'.':'Message<br>Josh.')+'</h1>';
+  if(!c) out+='<p class="note" style="font-size:15px">A private line to Josh. Only the two of you see it. For anything the group would learn from, ask it in the room.</p>';
+  if(MSG.err) out+='<p class="note" style="color:var(--yellow)">'+esc(MSG.err)+'</p>';
+  if(!MSG.loaded) out+='<p class="note">Loading messages.</p>';
+  else out+='<div style="margin-top:18px">'+(th.length?th.map(function(r){var mine=r.from_coach===c;
+    return '<div style="display:flex;justify-content:'+(mine?'flex-end':'flex-start')+';margin-top:10px"><div style="max-width:84%;border:1px solid '+(mine?'var(--line)':'var(--paper)')+';padding:12px 14px"><p style="margin:0;font-size:16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere">'+esc(r.body)+'</p><span class="p m" style="display:block;margin-top:8px">'+(mine?'You':esc(nm))+' / '+ago(r.created_at)+'</span></div></div>'}).join(''):'<p class="note">'+(c?'No messages in this thread yet.':'Nothing here yet. Say what you need.')+'</p>')+'</div>';
+  out+='<label style="margin-top:22px;display:block"><span class="p m">'+(c?'Reply to '+esc(nm):'Your message')+'</span><textarea id="mtx" maxlength="2000" placeholder="'+(c?'Write your reply':'What do you need from Josh?')+'" style="margin-top:8px">'+esc(MSG.draft)+'</textarea></label><button class="bt y" data-msend style="margin-top:12px"><span>Send</span><span aria-hidden="true">→</span></button>';
+  return out+(c?'':'<p class="note">You get an email when Josh replies.</p>')};
+document.getElementById('app').addEventListener('input',function(e){ if(e.target.id==='mtx') MSG.draft=e.target.value; });
+function mclick(d,b){
+  if('msend' in d){msgSend(); return true;}
+  if('mopen' in d){MSG.open=d.mopen; MSG.draft=''; msgRead(); render(); scrollTo(0,document.body.scrollHeight); return true;}
+  if('mback' in d){MSG.open=null; MSG.draft=''; render(); scrollTo(0,0); return true;}
+  return false; }
 function rclick(d,b){
   if('rpost' in d){var el=document.getElementById('rtx'); ROOM.draft=el?el.value:''; if(!ROOM.draft.trim()) return true; roomPost(ROOM.draft,'win'); return true;}
   if('obhide' in d){S.ob=Object.assign({},S.ob||{},{done:true}); save(); render(); return true;}
@@ -762,6 +808,7 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
   if(oclick(d,b)) return;
   if(fclick(d)) return;
   if(cclick(d)) return;
+  if(mclick(d,b)) return;
   if(rclick(d,b)) return;
   if('go' in d) return go(d.go);
   if('showlogin' in d){view='login'; return render();}

@@ -1,0 +1,41 @@
+// Emails the other side when a private message is sent in the app.
+// The app has already saved the message. This only sends the notification, and only for a message the caller wrote.
+const { send } = require("./_mail");
+const COACHES = ["info@madebycompound.com"];
+const NOTIFY = "info@madebycompound.com";
+module.exports = async (req, res) => {
+  if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
+  const url = process.env.SUPABASE_URL || "https://pqsgymxddtrmzpcawzxi.supabase.co";
+  const anon = process.env.SUPABASE_ANON_KEY || "sb_publishable_wBq1dszXPJ2CZzqkQIRXTA_hXE3b3zI";
+  const token = (req.headers.authorization || "").replace(/^Bearer /, "");
+  if (!token) return res.status(401).json({ error: "log in first" });
+  const H = { apikey: anon, authorization: "Bearer " + token };
+  const u = await fetch(url + "/auth/v1/user", { headers: H });
+  const me = u.ok ? await u.json() : null;
+  if (!me || !me.id) return res.status(401).json({ error: "log in first" });
+  const id = parseInt((req.body || {}).id, 10);
+  if (!id) return res.status(400).json({ error: "id required" });
+  // Read the message as the caller, so nobody can trigger an email about a message they cannot see.
+  const r = await fetch(`${url}/rest/v1/member_messages?id=eq.${id}&select=id,member_id,from_coach,body,created_at`, { headers: H });
+  const row = (r.ok ? await r.json() : [])[0];
+  if (!row) return res.status(404).json({ error: "message not found" });
+  const coach = COACHES.indexOf((me.email || "").toLowerCase()) > -1;
+  if (row.from_coach !== coach || (!coach && row.member_id !== me.id)) return res.status(403).json({ error: "not your message" });
+  if (Date.now() - Date.parse(row.created_at) > 10 * 60 * 1000) return res.status(200).json({ ok: true, skipped: "old" });
+  const text = row.body.length > 600 ? row.body.slice(0, 600) + "..." : row.body;
+  try {
+    if (coach) {
+      const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+      if (!key) return res.status(503).json({ error: "SUPABASE_SERVICE_ROLE_KEY not set" });
+      const m = await fetch(`${url}/auth/v1/admin/users/${row.member_id}`, { headers: { apikey: key, authorization: "Bearer " + key } });
+      const member = m.ok ? await m.json() : null;
+      if (!member || !member.email) return res.status(404).json({ error: "member not found" });
+      await send({ to: member.email, subject: "Josh sent you a message", kicker: "Locked In Dept. / From Josh", title: "From Josh.", body: text, cta: "Reply in the app", url: "https://lockedindept.com/app" });
+    } else {
+      const p = await fetch(`${url}/rest/v1/room_profiles?user_id=eq.${me.id}&select=name`, { headers: H });
+      const name = ((p.ok ? await p.json() : [])[0] || {}).name || me.email || "A member";
+      await send({ to: NOTIFY, subject: `Message from ${name}`, kicker: "Locked In Dept. / Inbox", title: "New message.", body: `${name} wrote:\n\n${text}`, cta: "Open the inbox", url: "https://lockedindept.com/app" });
+    }
+    return res.status(200).json({ ok: true });
+  } catch (e) { return res.status(502).json({ error: e.message }); }
+};
