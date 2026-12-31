@@ -30,14 +30,15 @@ var STEPS=[
 var flow=$('pf'), body=$('pf-body'), bar=$('pf-bar'), cnt=$('pf-count'), back=$('pf-back'), next=$('pf-next'), nextLbl=next.querySelector('span');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function join(P){
-  var q=/[?&]ev=([01])/.exec(location.search), ev=q?q[1]==='1':Date.now()>=Date.UTC(2027,0,1);
+  // go: after 1 January the founding price is tied to the first ten members, not a date. ev: the application version, off until APPLY is true.
+  var APPLY=false, q=/[?&]ev=([01])/.exec(location.search), g=/[?&]go=([01])/.exec(location.search), ev=q?q[1]==='1':APPLY, go=ev||(g?g[1]==='1':Date.now()>=Date.UTC(2027,0,1));
   var gets=[['Every Tuesday','A live call','One thing taught, then hot seats on real businesses. Yours included.'],['Every day','Your plan in the app','It tells you the one move for today. Closing the day takes sixty seconds.'],['Days 1 to 14','The cash sprint','We go after the money already sitting in your business first.']];
-  return '<div class="pl-h"><span class="lbl">08 / Do it with Josh</span><span class="lbl">'+(ev?'Start any Monday':'Founding price ends 31 December')+'</span></div>'
+  return '<div class="pl-h"><span class="lbl">08 / Do it with Josh</span><span class="lbl">'+(ev?'Start any day':(go?'Founding price / First ten members':'Founding price ends 31 December'))+'</span></div>'
   +'<h2 class="big sm">A plan is the easy part.</h2>'
   +'<p class="lead">You know your number now: no month under '+money(P.target)+' by day 90. The 90 Days is where that gets done, with Josh and a small group of creatives working to the same kind of plan.</p>'
   +'<div class="fl">'+gets.map(function(g){return '<div><span class="lbl">'+g[0]+'</span><b>'+g[1]+'</b><p>'+g[2]+'</p></div>'}).join('')+'</div>'
   +(ev?'<p class="lead" style="margin-top:26px">It runs by application. Josh reads every one and replies with the price and the ways to pay, so you know both before you commit to anything.</p>'
-      :'<p class="lead" style="margin-top:26px"><strong>\u00a3697</strong>, or 3 payments of \u00a3247, until midnight on 31 December. After that it is \u00a31,497. Make the \u00a3697 back in 90 days or your next cohort is free.</p>')
+      :'<p class="lead" style="margin-top:26px"><strong>\u00a3697</strong>, or 3 payments of \u00a3247, '+(go?'for the first ten members. After that it is \u00a31,497.':'until midnight on 31 December. After that it is \u00a31,497.')+' Make the \u00a3697 back in 90 days or your next cohort is free.</p>')
   +'<p class="row2"><a class="btn y" href="/90-days'+(ev?'#apply':'#join')+'"><span>'+(ev?'Apply for The 90 Days':'Join The 90 Days')+'</span>'+ARW+'</a><button class="btn" type="button" id="pl-print" style="border-color:var(--paper)"><span>Save or print my plan</span>'+ARW+'</button></p>'
   +'<p class="lbl" style="margin-top:22px;line-height:1.6;color:#A9A8A3">Questions first? Message Josh \u201cLOCKED IN\u201d on Instagram.</p>';
 }

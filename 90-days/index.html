@@ -245,8 +245,9 @@ img{max-width:100%}
 .ph .rw{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid currentColor;font-size:16px}
 .ph .rw b{font-weight:800}
 </style>
-<script>/* From 1 January 2027 the page reads as the always-open version. Add ?ev=1 or ?ev=0 to the address to preview either. */(function(){var q=/[?&]ev=([01])/.exec(location.search),on=q?q[1]==='1':Date.now()>=Date.UTC(2027,0,1);if(on)document.documentElement.classList.add('ev')})();</script>
-<style>html:not(.ev) .evo{display:none!important}html.ev .pre{display:none!important}</style>
+<script>/* Two switches. "go" follows the calendar: from 1 January 2027 the dated lines read as rolling, and the founding price is tied to the first ten members, not a date.
+"ev" is the application version (price hidden, apply first). It stays off until APPLY is set to true. Preview either with ?go=1, ?go=0, ?ev=1 or ?ev=0. */(function(){var APPLY=false,s=location.search,q=/[?&]ev=([01])/.exec(s),g=/[?&]go=([01])/.exec(s),ev=q?q[1]==='1':APPLY,go=ev||(g?g[1]==='1':Date.now()>=Date.UTC(2027,0,1)),c=document.documentElement.classList;if(ev)c.add('ev');if(go)c.add('go')})();</script>
+<style>html:not(.ev) .evo{display:none!important}html.ev .pre{display:none!important}html:not(.go) .d1{display:none!important}html.go .d0{display:none!important}</style>
 </head>
 <body>
 
@@ -255,20 +256,20 @@ img{max-width:100%}
 <header>
 <div class="bar gut lbl">
 <span style="font-weight:700">Locked In Dept.</span>
-<span><span class="pre">Founding cohort / £697</span><span class="evo">Rolling start / By application</span></span>
-<span><span class="pre">Doors close 31 December</span><span class="evo">Start any Monday</span></span>
-<nav aria-label="Main"><a href="/">Home</a><a href="/workshop">Workshop</a><a class="dk" href="#cash">The money</a><a class="dk" href="#week">The week</a><a class="dk" href="#roadmap"><span class="pre">13 Tuesdays</span><span class="evo">The roadmap</span></a><a href="#case">Case 001</a><a href="#join"><span class="pre">Join</span><span class="evo">Apply</span></a></nav>
+<span><span class="pre"><span class="d0">Founding cohort</span><span class="d1">Founding price</span> / £697</span><span class="evo">Rolling start / By application</span></span>
+<span><span class="pre"><span class="d0">Doors close 31 December</span><span class="d1">First ten members</span></span><span class="evo">Start any day</span></span>
+<nav aria-label="Main"><a href="/">Home</a><a href="/workshop">Workshop</a><a class="dk" href="#cash">The money</a><a class="dk" href="#week">The week</a><a class="dk" href="#roadmap"><span class="d0">13 Tuesdays</span><span class="d1">The roadmap</span></a><a href="#case">Case 001</a><a href="#join"><span class="pre">Join</span><span class="evo">Apply</span></a></nav>
 </div>
 </header>
 
 <section class="split" id="top" aria-label="The 90 days">
 <div class="cell" style="flex:1 1 560px;gap:32px;padding-top:56px;padding-bottom:56px;justify-content:center">
-<p class="lbl in" style="animation-delay:.1s">The 90 days / <span class="pre">Founding cohort / Doors close 31 December</span><span class="evo">Rolling start / Start any Monday</span></p>
+<p class="lbl in" style="animation-delay:.1s">The 90 days / <span class="pre"><span class="d0">Founding cohort / Doors close 31 December</span><span class="d1">Founding price / First ten members</span></span><span class="evo">Rolling start / Start any day</span></p>
 <h1 class="big" style="font-size:clamp(44px,7.2vw,112px)"><span class="mask"><span class="up" style="animation-delay:.05s">Consistent</span></span><span class="mask"><span class="up" style="animation-delay:.15s">good months.</span></span><span class="mask"><span class="up" style="animation-delay:.25s">Without</span></span><span class="mask"><span class="up" style="animation-delay:.35s">burning out.</span></span></h1>
 <p class="lead in" style="animation-delay:.7s;font-size:clamp(17px,1.4vw,20px);max-width:540px">Ninety days to charge like the expert, build the business around your genius, and get your health, your focus and your people back. For creatives who are burnt out, underpaid, or both.</p>
 <div class="in" style="animation-delay:.9s;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center">
 <a class="btn" href="#join" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow)"><span class="pre">Join for £697</span><span class="evo">Apply for the 90 Days</span> <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
-<span class="lbl" style="color:var(--mute)"><span class="pre">Or 3 payments of £247 / Price doubles to £1,497 after 31 December</span><span class="evo">A short application / Josh replies himself</span></span>
+<span class="lbl" style="color:var(--mute)"><span class="pre">Or 3 payments of £247 / <span class="d0">Price doubles to £1,497 after 31 December</span><span class="d1">£1,497 after the first ten members</span></span><span class="evo">A short application / Josh replies himself</span></span>
 </div>
 </div>
 <div class="fig o in" style="animation-delay:.5s;flex:1 1 360px;min-height:440px"><img src="/img/red-exit.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%" fetchpriority="high" decoding="async"></div>
@@ -325,7 +326,7 @@ img{max-width:100%}
 <li class="rv"><b>Audience</b><span>One clear offer in a post, then a conversation with the people who engage.</span></li>
 <li class="rv"><b>Referrals</b><span>Ask well, for one specific person, and thank them properly.</span></li>
 </ol>
-<p class="rv" style="margin-top:32px;font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;max-width:22ch"><span class="pre">Make back the £697 in 90 days, or your next cohort is free.</span><span class="evo">Make back what you pay in 90 days, or your next 90 days are free.</span></p>
+<p class="rv" style="margin-top:32px;font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;max-width:22ch"><span class="pre">Make back the £697 in 90 days, or your next <span class="d0">cohort is</span><span class="d1">90 days are</span> free.</span><span class="evo">Make back what you pay in 90 days, or your next 90 days are free.</span></p>
 <p style="margin-top:10px"><a class="lnk" href="#join">See the guarantee <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></p>
 </section>
 
@@ -381,7 +382,7 @@ img{max-width:100%}
 <div style="padding:0 20px 34px;margin-top:auto"><button type="button" class="bt" id="ph-again" style="background:#0B0B0B;color:#ECEBE7"><span>Run it again</span><span aria-hidden="true">→</span></button></div>
 </div>
 </div></div><i class="phg" aria-hidden="true"></i></div><i class="phs" aria-hidden="true"></i></div>
-<p class="lbl" style="margin-top:44px;color:var(--mute)">Example figures. <span class="pre">The app opens with the programme on 1 January.</span><span class="evo">The app opens the day you join.</span></p> <p style="margin-top:14px"><a href="/tour" class="lbl" style="color:inherit;text-decoration:underline;text-underline-offset:4px">See the full tour in 3D →</a></p>
+<p class="lbl" style="margin-top:44px;color:var(--mute)">Example figures. <span class="d0">The app opens with the programme on 1 January.</span><span class="d1">The app opens the day you join.</span></p> <p style="margin-top:14px"><a href="/tour" class="lbl" style="color:inherit;text-decoration:underline;text-underline-offset:4px">See the full tour in 3D →</a></p>
 </div>
 </section>
 
@@ -405,17 +406,17 @@ img{max-width:100%}
 
 <!-- Thirteen Tuesdays -->
 <section class="flow gut" id="roadmap" aria-label="Thirteen Tuesdays">
-<p class="lbl">06 / <span class="pre">Thirteen Tuesdays</span><span class="evo">Your ninety days</span></p>
+<p class="lbl">06 / <span class="d0">Thirteen Tuesdays</span><span class="d1">Your ninety days</span></p>
 <h2 class="big rv" style="font-size:clamp(40px,5.6vw,88px);max-width:14ch">Start earning before it starts.</h2>
-<p class="lead rv" style="margin-top:20px"><span class="pre">Thirteen live calls with Josh</span><span class="evo">A live call with Josh every Tuesday</span>, a review every thirty days, and one number you're accountable for each week.</p>
+<p class="lead rv" style="margin-top:20px"><span class="d0">Thirteen live calls with Josh</span><span class="d1">A live call with Josh every Tuesday</span>, a review every thirty days, and one number you're accountable for each week.</p>
 <ol class="tl">
 <li class="rv hot"><span class="lbl">The day you join</span><b>The 14-day cash sprint</b><p>Instant access, at your own pace. Money in from the five places it already is.</p></li>
-<li class="rv"><span class="lbl"><span class="pre">January</span><span class="evo">Month one</span></span><b>Reset and cash</b><p>Kick-off sets your 90-day outcome for business, body and being. Then the cash ladder, pricing, and your day 30 review.</p></li>
-<li class="rv"><span class="lbl"><span class="pre">February</span><span class="evo">Month two</span></span><b>Expertise to market</b><p>The offer, content you can keep up, outreach done like a human. Day 60 review.</p></li>
-<li class="rv"><span class="lbl"><span class="pre">March</span><span class="evo">Month three</span></span><b>Scale and leverage</b><p>What breaks when you add a client, and your first AI agent installed live. Day 90: rescored, results in.</p></li>
+<li class="rv"><span class="lbl"><span class="d0">January</span><span class="d1">Month one</span></span><b>Reset and cash</b><p>Kick-off sets your 90-day outcome for business, body and being. Then the cash ladder, pricing, and your day 30 review.</p></li>
+<li class="rv"><span class="lbl"><span class="d0">February</span><span class="d1">Month two</span></span><b>Expertise to market</b><p>The offer, content you can keep up, outreach done like a human. Day 60 review.</p></li>
+<li class="rv"><span class="lbl"><span class="d0">March</span><span class="d1">Month three</span></span><b>Scale and leverage</b><p>What breaks when you add a client, and your first AI agent installed live. Day 90: rescored, results in.</p></li>
 </ol>
-<p class="lead evo" style="margin-top:28px;max-width:640px">Calls are every Tuesday at 11am UK. Your ninety days start the day you join, and the teaching for each week is in the app, so you never join halfway through someone else's course.</p>
-<div class="dates pre">
+<p class="lead d1" style="margin-top:28px;max-width:640px">Calls are every Tuesday at 11am UK. Your ninety days start the day you join, and the teaching for each week is in the app, so you never join halfway through someone else's course.</p>
+<div class="dates d0">
 <p class="rv"><b>January</b>Tuesdays 5, 12, 19 and 26.</p>
 <p class="rv"><b>February</b>Tuesdays 2, 9, 16 and 23.</p>
 <p class="rv"><b>March</b>Tuesdays 2, 9, 16, 23 and 30.</p>
@@ -470,31 +471,31 @@ img{max-width:100%}
 </section>
 
 <section id="join" aria-label="Join" class="flow gut joinx">
-<p class="lbl">10 / <span class="pre">Join the founding cohort / Doors close 31 December</span><span class="evo">Apply / Start any Monday</span></p>
+<p class="lbl">10 / <span class="pre"><span class="d0">Join the founding cohort / Doors close 31 December</span><span class="d1">Join as a founding member / First ten members</span></span><span class="evo">Apply / Start any day</span></p>
 <div class="twoup" style="padding:0;margin-top:24px;align-items:start">
 <div>
 <p class="rv" style="font-size:clamp(80px,11vw,170px);line-height:.82;font-weight:800;letter-spacing:-.06em;margin:0"><span class="pre">£697</span><span class="evo">Apply.</span></p>
-<p class="lbl" style="margin-top:14px"><span class="pre">Founding price. Or 3 monthly payments of £247 (£741 in total).</span><span class="evo">The 90 Days / Start any Monday</span></p>
+<p class="lbl" style="margin-top:14px"><span class="pre">Founding price. Or 3 monthly payments of £247 (£741 in total).</span><span class="evo">The 90 Days / Start any day</span></p>
 <p class="evo" style="margin-top:14px;font-size:17px;line-height:1.4;max-width:480px">Tell Josh where you are and what you want from the next ninety days. He reads every application himself. If it's a fit, you get a call and the payment link. If it isn't, he'll tell you straight.</p>
-<p class="pre" style="margin-top:14px;font-size:17px;line-height:1.4;max-width:480px"><b>After 31 December the price is <s>£697</s> £1,497.</b> Founding members save £800.</p>
+<p class="pre" style="margin-top:14px;font-size:17px;line-height:1.4;max-width:480px"><b><span class="d0">After 31 December</span><span class="d1">After the first ten members</span> the price is <s>£697</s> £1,497.</b> Founding members save £800.</p>
 <div style="display:flex;flex-direction:column;gap:10px;max-width:480px;margin-top:32px">
 <a class="btn evo" data-apply="group" href="#apply" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow);justify-content:space-between;min-height:60px"><span>Apply for the 90 Days</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 <a class="btn buy pre" data-plan="full" href="#join" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow);justify-content:space-between;min-height:60px"><span>Join for £697</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 <a class="btn buy pre" data-plan="split" href="#join" style="justify-content:space-between"><span>3 payments of £247</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 <a class="btn" href="#oneone" style="background:transparent;color:var(--ink);justify-content:space-between"><span>Or work 1:1 with Josh / <span class="pre">£2,000 / </span>3 places</span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 </div>
-<p class="rv" style="margin-top:32px;font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;max-width:480px" id="guarantee"><span class="pre">Make back the £697 in 90 days, or your seat in the next cohort is free.</span><span class="evo">Make back what you pay in 90 days, or your next 90 days are free.</span></p>
+<p class="rv" style="margin-top:32px;font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;max-width:480px" id="guarantee"><span class="pre">Make back the £697 in 90 days, or your <span class="d0">seat in the next cohort is</span><span class="d1">next 90 days are</span> free.</span><span class="evo">Make back what you pay in 90 days, or your next 90 days are free.</span></p>
 <p style="font-size:14px;line-height:1.5;max-width:480px;margin-top:10px;color:var(--mute)"><span class="pre">That's a £1,497 seat. </span><span class="evo"></span>You do the work: the cash sprint, 10 weekly calls, 20 offers sent, numbers logged. <a href="/terms#guarantee">Full terms</a>.</p>
 </div>
 <div>
 <p class="lbl" style="margin-bottom:18px">What you get</p>
 <ul class="got">
 <li class="rv"><b>The 14-day cash sprint</b>, the moment you join.</li>
-<li class="rv"><span class="pre"><b>Thirteen live calls with Josh</b>, Tuesdays from 5 January to 30 March, all recorded.</span><span class="evo"><b>A live call with Josh every Tuesday</b> for your ninety days, all recorded.</span></li>
+<li class="rv"><span class="d0"><b>Thirteen live calls with Josh</b>, Tuesdays from 5 January to 30 March, all recorded.</span><span class="d1"><b>A live call with Josh every Tuesday</b> for your ninety days, all recorded.</span></li>
 <li class="rv"><b>Three reviews</b> at day 30, 60 and 90, against the outcome you set at kick-off.</li>
 <li class="rv"><b>The app</b>: your week planned in two minutes, your day closed in sixty seconds, your score, and an AI assistant trained on the programme.</li>
 <li class="rv"><b>The agents</b>, installed into your own Claude: offer creator, trainer, inbox, proposals, outreach and more.</li>
-<li class="rv"><b>The room.</b> <span class="pre">A cohort doing the same work, at the same time.</span><span class="evo">Members doing the same work, some a few weeks ahead of you and some just behind.</span></li>
+<li class="rv"><b>The room.</b> <span class="d0">A cohort doing the same work, at the same time.</span><span class="d1">Members doing the same work, some a few weeks ahead of you and some just behind.</span></li>
 </ul>
 <p class="lbl" style="color:var(--mute);margin-top:24px">Questions? <a href="https://ig.me/m/jdpearson" target="_blank" rel="noopener">DM @jdpearson</a></p>
 </div>
@@ -564,21 +565,21 @@ img{max-width:100%}
 <div class="faq">
 <details><summary>Who is it for?</summary><p>Freelance filmmakers, photographers, editors and designers who have done paid work and feel stuck: undercharging, overbooked, burnt out, or all three. You don't need to be making big money. You need to want the next 90 days to be different.</p></details>
 <details><summary>I've just come out of burnout. Is this too much?</summary><p>It's built for exactly that. The ritual comes first, the work fits inside your constraints, and you set your own levels. Nobody's asking you to grind.</p></details>
-<details><summary>When are the calls?</summary><p><span class="pre">Tuesdays at 11am UK, starting 5 January.</span><span class="evo">Every Tuesday at 11am UK.</span> Every call is recorded and goes in the app, so you can watch it back if life gets in the way.</p></details>
-<details><summary>What happens straight after I pay?</summary><p>You get your app login and the 14-day cash sprint straight away. <span class="pre">Work through it at your own pace before the programme starts on 1 January.</span><span class="evo">Your ninety days start the following Monday.</span></p></details>
+<details><summary>When are the calls?</summary><p><span class="d0">Tuesdays at 11am UK, starting 5 January.</span><span class="d1">Every Tuesday at 11am UK.</span> Every call is recorded and goes in the app, so you can watch it back if life gets in the way.</p></details>
+<details><summary>What happens straight after I pay?</summary><p>You get your app login and the 14-day cash sprint straight away. <span class="d0">Work through it at your own pace before the programme starts on 1 January.</span><span class="d1">Your ninety days start the day you join.</span></p></details>
 <details><summary>Is this a fitness programme?</summary><p>No. Body and being are there because they decide how you show up. You'll get the ritual and a trainer agent that writes your plan if you want one. The focus is your power, your focus and your business.</p></details>
 <details class="evo"><summary>What does it cost?</summary><p>Josh shares the price and the ways to pay when he replies to your application. You'll know it before you commit to anything.</p></details>
 <details class="evo"><summary>Why do I have to apply?</summary><p>Because it only works for people who already have paying clients and will do the work. An application takes two minutes, and Josh will tell you straight if it isn't the right time.</p></details>
-<details class="pre"><summary>Why is it £697?</summary><p>It's the founding price, for the first cohort only. After 31 December the same programme costs £1,497. Join now and you save £800, with the guarantee.</p></details>
+<details class="pre"><summary>Why is it £697?</summary><p>It's the founding price, for the first <span class="d0">cohort only. After 31 December</span><span class="d1">ten members. After that</span> the same programme costs £1,497. Join now and you save £800, with the guarantee.</p></details>
 <details><summary>Do I need Claude for the agents?</summary><p>Yes, the agents install into Claude. Everything else (the calls, the sprint, the app, the ritual) works without it.</p></details>
 </div>
 </section>
 
-<a class="btn apply-bar" href="#join" aria-hidden="true" tabindex="-1" style="justify-content:space-between;background:var(--yellow);color:var(--ink);border-color:var(--yellow)"><span><span class="pre">Join / £697</span><span class="evo">Apply / Start any Monday</span></span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
+<a class="btn apply-bar" href="#join" aria-hidden="true" tabindex="-1" style="justify-content:space-between;background:var(--yellow);color:var(--ink);border-color:var(--yellow)"><span><span class="pre">Join / £697</span><span class="evo">Apply / Start any day</span></span><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a>
 
 <section class="fin" aria-label="Finale">
 <canvas class="phys" data-phys="field" aria-hidden="true"></canvas>
-<div class="gut meta lbl" style="position:absolute;top:24px;left:0;right:0"><span><span class="pre">Doors close 31 December</span><span class="evo">Start any Monday</span></span><a class="btn" href="#join" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow);min-height:44px;padding:0 18px;margin-top:-6px"><span class="pre">Join for £697</span><span class="evo">Apply</span> <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></div>
+<div class="gut meta lbl" style="position:absolute;top:24px;left:0;right:0"><span><span class="pre"><span class="d0">Doors close 31 December</span><span class="d1">First ten members</span></span><span class="evo">Start any day</span></span><a class="btn" href="#join" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow);min-height:44px;padding:0 18px;margin-top:-6px"><span class="pre">Join for £697</span><span class="evo">Apply</span> <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h20M15 1l5 5-5 5"></path></svg></a></div>
 <p class="crop rs" aria-hidden="true">Lock</p>
 </section>
 

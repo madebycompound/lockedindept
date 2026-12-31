@@ -10,8 +10,8 @@ const WHY = "you saved a seat for the 30 December workshop at lockedindept.com";
 const PITCH = "The 90 Days is where this plan gets done, with a daily plan in the app and a live call every Tuesday from 5 January. £697 until midnight on 31 December, then £1,497.";
 // The replay stays up for seven days: until midnight at the end of 6 January.
 const REPLAY_ENDS = Date.UTC(2027, 0, 7);
-// From 1 January the price is no longer shown and joining is by application.
-const PITCH_EV = "The 90 Days is where this plan gets done, with a daily plan in the app and a live call every Tuesday at 11am UK. You start the day you join.";
+// From 1 January the start is rolling and the founding price is tied to the first ten members, not a date.
+const PITCH_EV = "The 90 Days is where this plan gets done, with a daily plan in the app and a live call every Tuesday at 11am UK. You start the day you join. £697 for the first ten members, then £1,497.";
 const START = Date.UTC(2026, 11, 30, 11, 0), END = START + 36e5, SOON_AT = "2026-12-30T10:45:00Z";
 const soon = first => ({
   subject: "We start in 15 minutes",

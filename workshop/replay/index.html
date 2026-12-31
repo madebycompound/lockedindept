@@ -73,7 +73,7 @@ var VIDEO="https://www.youtube.com/watch?v=Gwu0SEdqZtA";
 var N=14,END=Date.UTC(2027,0,7,0,0);
 var q=/[?&]gone=([01])/.exec(location.search),gone=q?q[1]==="1":Date.now()>=END;
 var qe=/[?&]ev=([01])/.exec(location.search),ev=qe?qe[1]==="1":Date.now()>=Date.UTC(2027,0,1);
-if(ev){document.getElementById("nd-l").textContent="Start any day";document.getElementById("nd-p").textContent="Your plan, done with Josh. A live call every Tuesday at 11am UK and a daily plan in the app. You start the day you join.";var na=document.getElementById("nd-a");na.href="/90-days#apply";na.firstChild.textContent="Apply for The 90 Days";}
+if(ev){document.getElementById("nd-l").textContent="Start any day";document.getElementById("nd-p").textContent="Your plan, done with Josh. A live call every Tuesday at 11am UK and a daily plan in the app. You start the day you join. £697 for the first ten members, then £1,497.";}
 if(gone){document.getElementById("live").hidden=true;document.getElementById("gone").hidden=false;return;}
 function embed(u){var m;
   if((m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/))([\w-]{6,})/.exec(u)))return "https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0";
