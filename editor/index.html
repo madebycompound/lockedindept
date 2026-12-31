@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Editor setup / Locked In Dept.</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=3">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="stylesheet" href="/assets/page.css">
+<style>
+.col{max-width:760px}
+.col .big{word-spacing:.1em}
+.col p{font-size:17px;line-height:1.6;margin:14px 0 0}
+.col code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--ghost);padding:2px 6px;overflow-wrap:anywhere}
+.sec2{border-top:1px solid var(--ink);margin-top:72px;padding-top:36px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.facts span{border:1px solid var(--ink);padding:6px 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;padding-top:18px;border-top:1px solid var(--ghost)}
+.prog{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--ink);padding:10px var(--g);display:flex;align-items:center;gap:14px}
+.prog i{flex:1;height:4px;background:var(--ghost);position:relative;display:block}
+.prog i b{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0;transition:width .3s}
+.gl{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
+.gl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--ghost);font-size:16px;line-height:1.5}
+.sts{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:20px}
+.st{border:1px solid var(--ink);padding:22px 20px 20px;scroll-margin-top:60px}
+.st.done{background:#E3E2DD}
+.st.done .st-n:after{content:" / Done"}
+.st h3{margin:8px 0 0;font-weight:800;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.h4,.col h4{margin:26px 0 0;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.rq{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--ghost)}
+.rq li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--ghost);font-size:16px;line-height:1.5}
+.ol,.ul{margin:14px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.55}
+.nt{border-left:3px solid var(--ink);padding-left:14px;font-size:15.5px!important}
+.see{border:1px solid var(--ghost);padding:12px 14px;font-size:15.5px!important;background:rgba(255,255,255,.35)}
+.see b{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.tk{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.tk input{width:22px;height:22px;accent-color:var(--ink)}
+.cp{display:flex;align-items:stretch;border:1px solid var(--ink);margin-top:12px;background:#fff}
+.cp code{flex:1;min-width:0;background:none;padding:13px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cp button,.pr-h .btn{flex:none}
+.cp button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:0;border-left:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:0 16px;cursor:pointer;min-width:84px}
+.pr{border:1px solid var(--ink);margin-top:16px;background:#fff}
+.pr-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px}
+.pr-h h4{margin:0}.pr-h p{margin:4px 0 0;font-size:14px}
+.pr-h .btn{min-height:46px}
+.pr pre{margin:0;padding:14px;border-top:1px solid var(--ghost);font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow-y:auto;background:#F6F5F2}
+.dl{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
+.dl>div{border:1px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:8px}
+.dl h4{margin:0;font-size:20px}.dl p{margin:0;font-size:15.5px}
+.dl .fn{font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+.dl .btn{margin-top:auto;align-self:flex-start}
+.eg{border:1px dashed var(--ink);padding:14px 16px;margin-top:14px}.eg p{margin:6px 0 0;font-size:16px}
+.tw{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--ink);margin-top:14px}
+.tw>div{padding:14px 16px}.tw>div:first-child{border-bottom:1px solid var(--ink);color:var(--mute)}
+.tw>div:last-child{background:var(--ink);color:var(--paper)}
+.tw p{margin:6px 0 0;font-size:17px;line-height:1.45}
+.rl{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--ink)}
+.rl li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid var(--ink)}
+.rl .lbl{padding-top:6px}.rl h4{margin:0;font-size:20px}.rl p{margin:6px 0 0;font-size:16.5px}
+.gd{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
+.gd>div{border:1px solid var(--ink);padding:16px}.gd b{font-size:11px;letter-spacing:.04em;text-transform:uppercase}.gd p{margin:8px 0 0;font-size:16px}
+details{border:1px solid var(--ink);margin-top:10px}
+summary{cursor:pointer;padding:16px;font-weight:700;font-size:17px;min-height:44px}
+details>div{padding:0 16px 16px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(min-width:720px){.dl,.gd{grid-template-columns:repeat(2,minmax(0,1fr))}.tw{grid-template-columns:repeat(2,minmax(0,1fr))}.tw>div:first-child{border-bottom:0;border-right:1px solid var(--ink)}}
+@media(max-width:520px){.gl li,.rq li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="bar lbl"><a href="/" style="font-weight:700">Locked In Dept.</a><span>Editor / Setup</span></header>
+<div class="prog lbl" aria-live="polite"><span id="pg-t">0 of 9 steps done</span><i><b id="pg-b"></b></i></div>
+<main class="wrap" style="padding-top:64px">
+<div class="col">
+<p class="lbl mute" style="margin:0 0 16px">Setup guide</p>
+<h1 class="big" style="font-size:clamp(40px,7vw,88px)">Set up your editing assistant.</h1>
+<p class="lead" style="margin-top:24px">Claude works as your assistant editor. It cuts, sorts your b-roll, sets up the grade and builds a Final Cut timeline. You open the timeline, finish it and export. This page takes you from nothing to your first video, one step at a time.</p>
+<div class="facts lbl"><span>About 45 minutes</span><span>Mostly waiting</span><span>Once per Mac</span><span>No coding</span></div>
+<nav class="toc lbl" aria-label="On this page"><a href="#words">Words you will see</a><a href="#install">1. Install</a><a href="#brand">2. Make it yours</a><a href="#talk">3. Talking to Claude</a><a href="#expect">What to expect</a><a href="#fix">If it goes wrong</a></nav>
+
+<section class="sec2" id="words">
+<p class="lbl mute" style="margin:0 0 12px">Before you start</p>
+<h2 class="big" style="font-size:clamp(30px,3.6vw,48px)">Five words you will see.</h2>
+<p>You do not need to know anything technical. These are the only terms this page uses.</p>
+<ul class="gl"><li><b>Claude Code</b><span>The app where Claude can open, read and change files on your Mac. Ordinary Claude chat cannot do that.</span></li><li><b>Terminal</b><span>A plain text window that comes with every Mac. You paste one line into it. That is all.</span></li><li><b>Prompt</b><span>A message you send to Claude. The long ones on this page are written for you. You copy and paste them.</span></li><li><b>Library</b><span>A Final Cut project file. This is what Claude hands you at the end.</span></li><li><b>Grade</b><span>The colour of the picture: exposure, contrast and the overall look.</span></li></ul>
+<p class="nt" style="margin-top:22px">Your original footage is never moved, renamed or changed. Claude works from copies or points at the originals.</p>
+</section>
+
+<section class="sec2" id="install">
+<p class="lbl mute" style="margin:0 0 12px">Part 1</p>
+<h2 class="big" style="font-size:clamp(30px,3.6vw,48px)">Install it.</h2>
+<p>Do these in order and tick each one as you go. Your ticks are saved on this device, so you can close the page and come back.</p>
+<ol class="sts"><li class="st" id="st1"><div class="st-n lbl">Step 01</div><h3>Check your Mac</h3><p>The editor only runs on newer Macs. Check these four things before anything else. It takes two minutes and saves you an hour.</p><ul class="rq"><li><b>The chip</b><span>Click the Apple logo, top left, then <i>About This Mac</i>. Next to "Chip" it must say Apple M1, M2, M3 or newer. If it says Intel, stop here. It will not work.</span></li><li><b>macOS</b><span>Same window. It needs to be version 15 or newer. If it is older, update in <i>System Settings, General, Software Update</i>.</span></li><li><b>Final Cut Pro</b><span>Open Final Cut, then <i>Final Cut Pro, About Final Cut Pro</i> in the menu. Version 12.0 or later. Open it once before you carry on, so it finishes its own setup.</span></li><li><b>Free space</b><span>About 40 GB on the Mac, and 40 GB on the drive your footage lives on.</span></li></ul><label class="tk"><input type="checkbox" data-step="1"><span>Done</span></label></li><li class="st" id="st2"><div class="st-n lbl">Step 02</div><h3>Get Claude Code</h3><p>Claude Code is the app that lets Claude work with the files on your Mac, not only chat. It comes with a paid Claude plan (Pro or Max).</p><p><a class="btn" href="https://claude.com/claude-code" target="_blank" rel="noopener"><span>Get Claude Code</span></a></p><p>Install it and sign in with your Claude account.</p><p class="see"><b>You should see</b> Claude Code opens and shows you signed in.</p><label class="tk"><input type="checkbox" data-step="2"><span>Done</span></label></li><li class="st" id="st3"><div class="st-n lbl">Step 03</div><h3>Get the two downloads</h3><p>You need two files. Save both in your <b>Downloads</b> folder and do not rename them.</p><div class="dl"><div><span class="lbl mute">Sent to you by Josh</span><h4>The editor</h4><p class="fn">video-editor-client-2026.10.29.zip</p><p>About 200 MB. This is the engine. It is too big to sit on this page, so Josh sends it to you directly.</p></div><div><span class="lbl mute">Download here</span><h4>The starter pack</h4><p class="fn">editor-starter-pack.zip</p><p>Small. This is the way of working, the quality checks and the prompts.</p><a class="btn y" href="/editor/editor-starter-pack.zip" download><span>Download starter pack</span></a></div></div><p class="see"><b>You should see</b> Two zip files in Downloads.</p><label class="tk"><input type="checkbox" data-step="3"><span>Done</span></label></li><li class="st" id="st4"><div class="st-n lbl">Step 04</div><h3>Unzip the editor and put it in the right place</h3><ol class="ol"><li>In Finder, open your home folder (the one with your name and a house icon). Make a new folder there called <code>AI Projects</code>.</li><li>Double-click <code>video-editor-client-2026.10.29.zip</code> in Downloads. A folder called <code>video-editor</code> appears.</li><li>Drag <code>video-editor</code> into <code>AI Projects</code>.</li></ol><p class="nt">Do not keep it on your Desktop or in Documents if those sync to iCloud. iCloud moves files around and the editor loses track of them.</p><p class="see"><b>You should see</b> <code>AI Projects</code>, with <code>video-editor</code> inside it, and inside that a file called <code>setup.sh</code>.</p><p class="see no"><b>If you don't</b> If you see a <code>video-editor</code> folder inside another <code>video-editor</code> folder, use the inner one. The right one has <code>setup.sh</code> directly inside it.</p><label class="tk"><input type="checkbox" data-step="4"><span>Done</span></label></li><li class="st" id="st5"><div class="st-n lbl">Step 05</div><h3>Open that folder in Claude Code</h3><p>Claude needs to be pointed at the editor folder. There are two ways. Use whichever feels easier.</p><p><b>In the Claude desktop app:</b> open Code, choose <b>local folder</b>, and pick the <code>video-editor</code> folder.</p><p><b>Or in Terminal:</b> Terminal is a plain text window that comes with every Mac. Press Cmd and Space, type Terminal, press Return. Then paste this line and press Return:</p><div class="cp"><code id="c-open">cd ~/&quot;AI Projects/video-editor&quot; &amp;&amp; claude</code><button type="button" data-copy="c-open">Copy</button></div><p>It asks if you trust the folder. Say yes.</p><p class="see"><b>You should see</b> A box where you can type a message to Claude.</p><label class="tk"><input type="checkbox" data-step="5"><span>Done</span></label></li><li class="st" id="st6"><div class="st-n lbl">Step 06</div><h3>Tell Claude to set it up</h3><p>Type this, exactly, and press Return:</p><div class="cp"><code id="c-setup">Set this up on my machine</code><button type="button" data-copy="c-setup">Copy</button></div><p>Claude now installs everything it needs. This is the long part, 20 to 30 minutes, and most of it is waiting. Three things will need you:</p><ul class="ul"><li><b>Your Mac password, once.</b> You type it yourself. Nothing shows on screen as you type, which is normal. Press Return when done. Claude never sees or types your password.</li><li><b>One click on Continue.</b> A window opens for a tool called SpliceKit. It makes a separate copy of Final Cut for Claude to work in. Your own Final Cut is not changed, and your libraries open in both.</li><li><b>One or two restarts.</b> When Claude asks, quit Claude Code, open the same folder again, and type the line below.</li></ul><div class="cp"><code id="c-cont">continue setup</code><button type="button" data-copy="c-cont">Copy</button></div><p class="see"><b>You should see</b> Claude says the self-test passed and lists what it installed.</p><p class="see no"><b>If you don't</b> Go to <a href="#fix">If it goes wrong</a>. Most problems here are one of four things.</p><label class="tk"><input type="checkbox" data-step="6"><span>Done</span></label></li><li class="st" id="st7"><div class="st-n lbl">Step 07</div><h3>Add the starter pack</h3><ol class="ol"><li>Double-click <code>editor-starter-pack.zip</code> in Downloads.</li><li>Drag the whole <code>editor-starter-pack</code> folder into <code>video-editor</code>.</li><li>Copy the prompt below, paste it into Claude Code and press Return.</li></ol><div class="pr"><div class="pr-h"><div><h4>Prompt 1: install the pack</h4><p class="mute">Once, straight after setup.</p></div><button class="btn" type="button" data-copy="p1"><span>Copy it</span></button></div><pre id="p1" tabindex="0">There is a folder called editor-starter-pack in this project. It is an add-on from another editor who runs this same system in Final Cut. Install it and adopt its way of working.
+
+1. Read editor-starter-pack/README.md and every file in editor-starter-pack/addon.
+2. Copy into place:
+   - addon/workflows/* into workflows/
+   - addon/.claude/agents/* into .claude/agents/
+   - addon/.claude/commands/* into .claude/commands/
+   - addon/lanes/finalcut/templates/* into lanes/finalcut/templates/
+   - addon/SHARED-RULES.md, new-job.sh, switch-brand.sh and intake-batch.sh into the project root (make the scripts executable)
+   - addon/reference/reel-build-order.md into presets/ as a reference
+   If a file with the same name already exists, show me the difference before replacing it.
+3. These files were written on another install. Check each one against this install: paths, file names, tool versions, anything that points at a file I do not have. Fix what does not match. Known gaps:
+   a. switch-brand.sh expects brands/_pristine/presets, an untouched copy of presets/. Create it now, before any brand is added.
+   b. workflows/gradelib.py points at assets/luts/look/house-look.cube, a look I do not have. Make the look optional until a brand has one.
+   c. The camera conversion LUTs in assets/luts/camera/ are not included. Ask me which cameras I shoot on, tell me where to download each maker&#x27;s official conversion to Rec.709, and put them there. Never use a home-made curve.
+4. Add the line @SHARED-RULES.md to my-rules.md so the shared rules load on every job.
+5. Add the section below to my-rules.md word for word.
+6. Test: run each new script with --help or on the package&#x27;s sample project, and run the package&#x27;s own self-test again.
+7. Report in six lines: what you installed, what you changed to fit this install, what failed, and what you need from me.
+
+## Way of working
+
+1. You are the assistant editor. I am the editor. Your default deliverable is a Final Cut library and timeline that I open and finish, not a rendered video. Nothing is baked in: no effects, titles or grade burned into the picture. No exports unless I ask.
+2. Originals are never moved, renamed or changed. Work from copies or from references to the originals.
+3. Colour: convert each clip with its Camera LUT in Final Cut, chosen by camera from the clip&#x27;s own metadata. Rec.709 clips get none. Exposure and shot matching go on as adjustable corrections. Any look sits on one adjustment layer above the footage and under graphics, so I can change it in one place. I add the creative look.
+4. B-roll goes on the timeline as the original camera file, framed with Final Cut&#x27;s own transform, with nothing baked into the pixels. Measure camera shake before choosing a section and use the steadiest part. Never reuse a b-roll clip across videos for the same client: keep a used-clips list per brand.
+5. Run every check on the cut before anything is rendered: repeated takes, false starts, hidden stumbles, clipped words, blinks on cuts, shots too short to read. Fix them on the cut.
+6. If a video has graphics or captions, build a fast low-resolution proof first, check that, then build the Final Cut timeline once. One full-quality export at most, and only when I ask for one.
+7. Hand over exactly one Final Cut library per video, named &quot;&lt;video&gt; EDIT&quot;. Move earlier working libraries into a folder called old.
+8. When I give notes, change only what I name. If you notice something else, list it and leave it.
+9. If I tell you I have edited a library by hand, that library is the master. Never rebuild it. Give me replacement clips with the same start and length, and say which clip each one replaces.
+10. Never change my Final Cut export defaults. If a script has to, put them back.
+11. When I call something a rule, write it into that client&#x27;s RULES.md, or into SHARED-RULES.md if it applies to every client, with the reason.
+12. Reports are five lines or fewer, in plain English: what you made, where it is, what you could not do, what you need from me.</pre></div><p>You do not need to read or understand the prompt. It tells Claude how to install the pack and how to work with you. Claude will ask which cameras you shoot on, so it can fetch the right colour conversion for each.</p><p class="nt">Run Prompt 1 once, on a fresh install. Do not run it again later.</p><p class="see"><b>You should see</b> A short report: what it installed, what it changed, and anything it needs from you.</p><label class="tk"><input type="checkbox" data-step="7"><span>Done</span></label></li></ol>
+</section>
+
+<section class="sec2" id="brand">
+<p class="lbl mute" style="margin:0 0 12px">Part 2</p>
+<h2 class="big" style="font-size:clamp(30px,3.6vw,48px)">Make it yours.</h2>
+<p>The editor is now installed, but it does not know your brand yet. These two steps teach it your look and get your first video out.</p>
+<ol class="sts"><li class="st" id="st8"><div class="st-n lbl">Step 08</div><h3>Set up your brand</h3><p>This is where it stops being a generic editor and becomes yours. You do this once for each brand or type of video.</p><h4 class="h4">Have these ready first</h4><ul class="rq"><li><b>Logo files</b><span>PNG or SVG, in a folder you can find.</span></li><li><b>Colours</b><span>The exact codes if you have them (they look like #0B0B0B). If not, a screenshot of your website is fine.</span></li><li><b>Fonts</b><span>The names, and the font files if they are not standard.</span></li><li><b>Two or three videos you like</b><span>Links or files. Ones where the edit is how you want yours to feel. They can be yours or someone else's. Claude takes the pace and structure from them, never the content.</span></li><li><b>Your cameras</b><span>The make and model of each one you shoot on.</span></li><li><b>Where your footage is</b><span>The name of the drive and the folder.</span></li></ul><p>Change CLIENT NAME to your brand name, then paste it:</p><div class="pr"><div class="pr-h"><div><h4>Prompt 2: set up a brand</h4><p class="mute">Once for each brand, client or type of video.</p></div><button class="btn" type="button" data-copy="p2"><span>Copy it</span></button></div><pre id="p2" tabindex="0">Set up a new client called CLIENT NAME.
+
+1. Create brands/CLIENT NAME/ with brand-kit.md, STYLE.md, RULES.md, BROLL-USED.md and a templates folder holding README.md, REJECTED.md and entries/.
+2. Ask me, in one message, for:
+   - what this client&#x27;s videos are (talking head, brand film, event, wedding, documentary) and the formats (vertical, landscape, both)
+   - colours, fonts and logo files, if the videos use graphics or captions
+   - two or three videos whose edit I like for this client, as links or files
+   - the cameras used
+   - where the footage lives
+3. From the reference videos, measure the pace: how often it cuts, how long shots hold, how much b-roll, how the opening works. Write that into STYLE.md as rules for when to stay on the main shot and when to cut away. Take the pace and structure, not the content.
+4. Grade: identify the cameras from the footage metadata and write the conversion rule. Then render three look options on real frames from this client&#x27;s footage as one image and show me. Save the one I pick as an adjustable recipe in STYLE.md.
+5. If the videos use captions or graphics: render two or three options for each (captions, titles, lower third, end card) over real frames as one image. My picks go into templates/ as the approved set. Anything I turn down goes into REJECTED.md with my reason.
+6. Report in five lines and tell me what is still missing.</pre></div><h4 class="h4">What happens next</h4><ol class="ol"><li>Claude asks for everything on the list above, in one message. Answer in plain words.</li><li>It watches your reference videos and writes down the pace: how often they cut, how long shots hold, how much b-roll.</li><li>It shows you <b>three grade options</b> as one image, made from your own footage. Tell it which one, by number.</li><li>If you use captions or graphics, it shows you options for those too. Pick the ones you like.</li></ol><p>Anything you turn down is saved with your reason, so it never offers you that again.</p><p class="see"><b>You should see</b> A folder with your brand name inside <code>video-editor/brands</code>, and a short report of what is still missing.</p><label class="tk"><input type="checkbox" data-step="8"><span>Done</span></label></li><li class="st" id="st9"><div class="st-n lbl">Step 09</div><h3>Make your first video</h3><p>Change the words in CAPITALS, then paste it. Here is a filled-in example so you can see the shape:</p><div class="eg"><span class="lbl mute">Example</span><p>New job for <b>Northside Studio</b>: <b>a 60 second reel about our new space</b>, <b>about 60 seconds</b>, <b>vertical</b>.<br>Footage is at <b>the folder "Studio launch" on my drive called T7</b>. Script: <b>none</b>.</p></div><div class="pr"><div class="pr-h"><div><h4>Prompt 3: a new video</h4><p class="mute">Every time you want a video made.</p></div><button class="btn" type="button" data-copy="p3"><span>Copy it</span></button></div><pre id="p3" tabindex="0">New job for CLIENT NAME: WHAT THE VIDEO IS, ROUGH LENGTH, FORMAT.
+Footage is at PATH TO THE FOLDER ON MY DRIVE. Script: PATH, or none.
+
+1. Make the job on the drive next to the footage (new-job.sh with --on), so nothing large is copied to my Mac.
+2. Catalogue the footage if it has not been done: one frame every 3 seconds, a quality score from 1 to 5, the best segment of each clip, steadiness, and what is in the shot. Save a CSV and contact sheets in a broll-catalogue folder on the drive.
+3. Cut:
+   - If there is speech: transcribe, cut to the script if there is one, keep the last good take, and run every check on the cut.
+   - If there is no speech: choose shots from the catalogue to fit the brief and the client&#x27;s pace rules, in a sensible order.
+4. Build the Final Cut library: keyword collections by scene or subject, favourites on the best segments, and a rough cut project with handles on every clip, markers on anything I should look at, and b-roll placed where it fits. Add a second project with the next best alternates.
+5. Colour as in my rules: Camera LUT by camera, exposure and matching as adjustable corrections, the client&#x27;s look on one adjustment layer.
+6. Open the library in Final Cut and report in five lines.</pre></div><p>You can describe where the footage is in plain words, like the example. You do not need to type a file path.</p><p>Then leave it. A three minute video takes about 45 minutes of machine time, and longer on your first one. Keep the Mac awake and plugged in, the drive connected and the Claude Code window open.</p><p class="see"><b>You should see</b> Final Cut opens with a library named after your video. Inside is a rough cut, your footage sorted, and the grade as settings you can change.</p><label class="tk"><input type="checkbox" data-step="9"><span>Done</span></label></li></ol>
+</section>
+
+<section class="sec2" id="talk">
+<p class="lbl mute" style="margin:0 0 12px">Part 3</p>
+<h2 class="big" style="font-size:clamp(30px,3.6vw,48px)">How to talk to Claude.</h2>
+<p>This is the part that decides whether you get a good edit or a frustrating afternoon. Treat Claude like a capable assistant editor on their first day with you: fast, careful, and with no idea what you like until you say it.</p>
+<h4 class="h4">The difference a clear note makes</h4>
+<div class="tw"><div><span class="lbl">Vague</span><p>"Make it punchier."</p></div><div><span class="lbl">Clear</span><p>"0:08 to 0:15 drags. Cut the second sentence and go straight to the shot of the desk."</p></div></div>
+<div class="tw"><div><span class="lbl">Vague</span><p>"The colour looks off."</p></div><div><span class="lbl">Clear</span><p>"The interview shots are too orange on skin. Cooler, and a touch darker."</p></div></div>
+<div class="tw"><div><span class="lbl">Vague</span><p>"I don't like the b-roll."</p></div><div><span class="lbl">Clear</span><p>"The b-roll at 0:25 is shaky. Use a steadier part of the same clip."</p></div></div>
+<ul class="rl"><li><span class="lbl">01</span><div><h4>Say what you see, and when.</h4><p>Give the time on the timeline and what is wrong at that moment. Claude changes only what you name, so nothing else moves.</p></div></li><li><span class="lbl">02</span><div><h4>Say what you want instead.</h4><p>"Too fast" leaves it guessing. "Hold that shot for two seconds" does not.</p></div></li><li><span class="lbl">03</span><div><h4>One change per line.</h4><p>A list of five short notes works better than one long paragraph. It can tick them off and tell you which it could not do.</p></div></li><li><span class="lbl">04</span><div><h4>Ask to see options before it builds.</h4><p>For anything about taste, such as a caption style, a look or an opening, ask for two or three options as one image first. Choosing takes you ten seconds. Rebuilding takes it twenty minutes.</p></div></li><li><span class="lbl">05</span><div><h4>Turn taste into a rule.</h4><p>When you notice yourself giving the same note twice, say "make that a rule for this brand". It writes it down and applies it to every future video. This is how it gets better the more you use it.</p></div></li><li><span class="lbl">06</span><div><h4>Tell it when you have changed something by hand.</h4><p>If you edit the timeline yourself in Final Cut, say so. From then on your version is the master. Claude gives you replacement clips to drop in and leaves your work alone.</p></div></li><li><span class="lbl">07</span><div><h4>Ask what it did.</h4><p>"What did you change, and what could you not do?" It answers in a few lines. If the answer surprises you, that is the thing to fix.</p></div></li><li><span class="lbl">08</span><div><h4>When it gets something wrong, say so plainly.</h4><p>You do not need to be polite or technical. "That is not what I asked for. I wanted X." Then ask it to write down why it went wrong, so it does not repeat it.</p></div></li></ul>
+<h4 class="h4">Lines worth keeping</h4>
+<p>Copy any of these straight into Claude Code.</p>
+<div class="cp"><code id="ph1">Show me three options as one image before you build anything.</code><button type="button" data-copy="ph1">Copy</button></div><div class="cp"><code id="ph2">Make that a rule for this brand, and write down why.</code><button type="button" data-copy="ph2">Copy</button></div><div class="cp"><code id="ph3">Change only what I list. If you notice anything else, tell me and leave it.</code><button type="button" data-copy="ph3">Copy</button></div><div class="cp"><code id="ph4">I edited this library by hand. Treat it as the master from now on.</code><button type="button" data-copy="ph4">Copy</button></div><div class="cp"><code id="ph5">What did you change, and what could you not do? Five lines.</code><button type="button" data-copy="ph5">Copy</button></div><div class="cp"><code id="ph6">That went wrong. Fix it, then write down why it happened so it does not happen again.</code><button type="button" data-copy="ph6">Copy</button></div>
+<p class="nt" style="margin-top:22px">Expect your first video for each brand to take the most notes. Every note you turn into a rule is one you never give again.</p>
+</section>
+
+<section class="sec2" id="expect">
+<p class="lbl mute" style="margin:0 0 12px">Be realistic</p>
+<h2 class="big" style="font-size:clamp(30px,3.6vw,48px)">What to expect.</h2>
+<div class="gd"><div><b>Good at</b><p>Cutting to a script, catching repeated takes and clipped words, sorting and choosing b-roll, building timelines, captions.</p></div><div><b>A starting point</b><p>The grade. It converts each camera correctly and matches exposure, as settings you can change. The look is yours to finish.</p></div><div><b>Not good at</b><p>Judging whether an edit feels right. That stays with you.</p></div><div><b>Speed</b><p>A three minute video takes about 45 minutes of machine time, more on your first.</p></div></div>
+</section>
+
+<section class="sec2" id="fix">
+<p class="lbl mute" style="margin:0 0 12px">Stuck</p>
+<h2 class="big" style="font-size:clamp(30px,3.6vw,48px)">If it goes wrong.</h2>
+<p>These are the problems that came up on real installs, and what fixed each one.</p>
+<details open><summary>It says to put the editor zip in Downloads, but it is already there</summary><div><p>Claude Code was opened on the wrong folder, so it cannot see the editor.</p><ol class="ol"><li>Double-click the zip in Downloads to unpack it yourself.</li><li>Find the folder that has <code>setup.sh</code> directly inside it.</li><li>Open that folder in Claude Code and type <code>Set this up on my machine</code> again.</li></ol><p>Two other causes: the zip was renamed (for example it has <code>(1)</code> on the end), or macOS has not let the app read Downloads. You can allow that in <i>System Settings, Privacy and Security, Files and Folders</i>.</p></div></details><details><summary>It asks whether to work in a local folder or somewhere else</summary><div><p>Choose <b>local folder</b>, then pick the <code>video-editor</code> folder. The editor has to run on the Mac that has Final Cut.</p></div></details><details><summary>I opened the starter pack folder by mistake</summary><div><p>The starter pack does nothing on its own. Open the <code>video-editor</code> folder, with the <code>editor-starter-pack</code> folder sitting inside it.</p></div></details><details><summary>The installer stops straight away</summary><div><p>It checks the Mac first. It stops on Intel Macs, on macOS older than 15 and on Final Cut older than 12.0. Go back to step 1.</p></div></details><details><summary>After a restart, Claude does not carry on</summary><div><p>Open the same <code>video-editor</code> folder and type <code>continue setup</code>.</p></div></details><details><summary>It asked for my password and nothing appears when I type</summary><div><p>That is normal. Terminal hides passwords completely, with no dots. Type it and press Return.</p></div></details><details><summary>Final Cut stopped responding to Claude after an update</summary><div><p>The copy of Final Cut that Claude works in has to be refreshed after each Final Cut update. Ask Claude to run the Final Cut setup again and click Continue in the window that opens.</p></div></details><details><summary>Claude asks permission for every single command</summary><div><p>That is the safe default, and for your first few videos it is worth leaving on so you can see what it does.</p><p>Once you trust it, Claude Code has a setting called Bypass permissions that lets a job run while you are away. It means Claude can run anything in the editor folder without asking, so only switch it on if you are comfortable with that on this Mac.</p></div></details><details><summary>Claude cannot find the footage</summary><div><p>Plug the drive in and check its name matches what you told it. Jobs live on the drive, so it has to be connected whenever a video is being worked on.</p></div></details><details><summary>Something else</summary><div><p>Tell Claude what happened in plain words and ask it to fix it and write down why. If that does not work, send Josh a screenshot of the Claude Code window and the last thing you typed.</p></div></details>
+</section>
+</div>
+</main>
+<footer class="foot lbl"><span>Locked In Dept. © 2026</span><span style="display:flex;gap:24px"><a href="/privacy" style="text-decoration:none">Privacy</a><a href="/terms" style="text-decoration:none">Terms</a></span></footer>
+<script>
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    var sp=b.querySelector('span')||b,label=sp.textContent;
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.getAttribute('data-copy')),text=el.textContent;
+      var done=function(){sp.textContent='Copied';setTimeout(function(){sp.textContent=label},1600)};
+      var fallback=function(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);sp.textContent='Selected. Press Cmd+C';setTimeout(function(){sp.textContent=label},3200)};
+      try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}
+    });
+  });
+  var KEY='lid-editor-setup',saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  var boxes=document.querySelectorAll('[data-step]'),t=document.getElementById('pg-t'),bar=document.getElementById('pg-b');
+  function paint(){var n=0;boxes.forEach(function(c){if(c.checked)n++});t.textContent=n===boxes.length?'All '+n+' steps done':n+' of '+boxes.length+' steps done';bar.style.width=(100*n/boxes.length)+'%'}
+  boxes.forEach(function(c){var st=c.closest('.st'),id=c.getAttribute('data-step');
+    if(saved[id]){c.checked=true;st.classList.add('done')}
+    c.addEventListener('change',function(){st.classList.toggle('done',c.checked);saved[id]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};paint()})});
+  paint();
+})();
+</script>
+<script src="/grain.js" defer></script>
+</body>
+</html>
