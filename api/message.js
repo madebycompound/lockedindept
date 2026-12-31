@@ -25,6 +25,18 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true, users: list.map(x => ({ id: x.id, email: x.email || "", name: (x.user_metadata && x.user_metadata.name) || "", invited_at: x.invited_at || x.created_at || null, last_sign_in_at: x.last_sign_in_at || null })) });
     } catch (e) { return res.status(502).json({ error: "Could not load the list." }); }
   }
+  // The coach's sales and sign-ups list (kept in this route so the site stays within its function limit).
+  if ((req.body || {}).leads) {
+    if (COACHES.indexOf(String(me.email || "").toLowerCase()) < 0) return res.status(403).json({ error: "coach only" });
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!key) return res.status(500).json({ error: "The server key is missing." });
+    try {
+      const r = await fetch(url + "/rest/v1/leads?select=id,created_at,email,handle,total,lowest,note&order=created_at.desc&limit=1000", { headers: { apikey: key, authorization: "Bearer " + key } });
+      if (!r.ok) return res.status(502).json({ error: "Could not load the list." });
+      const rows = await r.json();
+      return res.status(200).json({ ok: true, leads: (Array.isArray(rows) ? rows : []).map(x => ({ at: x.created_at, email: x.email || "", handle: x.handle || "", total: x.total, lowest: x.lowest || "", note: String(x.note || "").slice(0, 400) })) });
+    } catch (e) { return res.status(502).json({ error: "Could not load the list." }); }
+  }
   // The coach inviting a member from the app (kept in this route so the site stays within its function limit).
   if ((req.body || {}).invite) {
     if (COACHES.indexOf(String(me.email || "").toLowerCase()) < 0) return res.status(403).json({ error: "coach only" });
