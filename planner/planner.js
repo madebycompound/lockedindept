@@ -38,7 +38,7 @@ function join(P){
   +'<p class="lead">You know your number now: no month under '+money(P.target)+' by day 90. The 90 Days is where that gets done, with Josh and a small group of creatives working to the same kind of plan.</p>'
   +'<div class="fl">'+gets.map(function(g){return '<div><span class="lbl">'+g[0]+'</span><b>'+g[1]+'</b><p>'+g[2]+'</p></div>'}).join('')+'</div>'
   +(ev?'<p class="lead" style="margin-top:26px">It runs by application. Josh reads every one and replies with the price and the ways to pay, so you know both before you commit to anything.</p>'
-      :'<p class="lead" style="margin-top:26px"><strong>\u00a3697</strong>, or 3 payments of \u00a3247, '+(go?'for the first ten members. After that it is \u00a31,497.':'until midnight on 31 December. After that it is \u00a31,497.')+' Make the \u00a3697 back in 90 days or your next cohort is free.</p>')
+      :'<p class="lead" style="margin-top:26px"><strong>\u00a3697</strong>, or 3 payments of \u00a3247, '+(go?'for the first ten members. After that it is \u00a31,497.':'until midnight on 31 December. After that it is \u00a31,497.')+' Make the \u00a3697 back in 90 days or your next 90 days are free.</p>')
   +'<p class="row2"><a class="btn y" href="/90-days'+(ev?'#apply':'#join')+'"><span>'+(ev?'Apply for The 90 Days':'Join The 90 Days')+'</span>'+ARW+'</a><button class="btn" type="button" id="pl-print" style="border-color:var(--paper)"><span>Save or print my plan</span>'+ARW+'</button></p>'
   +'<p class="lbl" style="margin-top:22px;line-height:1.6;color:#A9A8A3">Questions first? Message Josh \u201cLOCKED IN\u201d on Instagram.</p>';
 }
