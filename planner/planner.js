@@ -31,7 +31,7 @@ var flow=$('pf'), body=$('pf-body'), bar=$('pf-bar'), cnt=$('pf-count'), back=$(
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function join(P){
   // go: after 1 January the founding price is tied to the first ten members, not a date. ev: the application version, off until APPLY is true.
-  var APPLY=false, q=/[?&]ev=([01])/.exec(location.search), g=/[?&]go=([01])/.exec(location.search), ev=q?q[1]==='1':APPLY, go=ev||(g?g[1]==='1':Date.now()>=Date.UTC(2027,0,1));
+  var APPLY=false, q=/[?&]ev=([01])/.exec(location.search), g=/[?&]go=([01])/.exec(location.search), ev=q?q[1]==='1':APPLY, go=ev||(g?g[1]==='1':true);
   var gets=[['Every Tuesday','A live call','One thing taught, then hot seats on real businesses. Yours included.'],['Every day','Your plan in the app','It tells you the one move for today. Closing the day takes sixty seconds.'],['Days 1 to 14','The cash sprint','We go after the money already sitting in your business first.']];
   return '<div class="pl-h"><span class="lbl">08 / Do it with Josh</span><span class="lbl">'+(ev?'Start any day':(go?'Founding price / First ten members':'Founding price ends 31 December'))+'</span></div>'
   +'<h2 class="big sm">A plan is the easy part.</h2>'

@@ -60,7 +60,7 @@ module.exports = async (req, res) => {
       else if (elapsed >= 1 && elapsed <= 5) n = elapsed;
       if (n && !(gone && n === 5)) { tag = "d" + n; mail = course.lessons[n](firstOf(L), calc); if (n < 5 && !gone) mail = course.withPs(mail, n); }
       // closing emails: only for people who finished the course and haven't applied
-      else if (!gone && elapsed > 5 && course.isOpen()) {
+      else if (false && !gone && elapsed > 5 && course.isOpen()) { // closing emails are retired: doors no longer close on a date
         if (ymd >= "2026-12-26" && ymd <= "2026-12-28" && !has(L, "c1")) { tag = "c1"; mail = course.closing[0](firstOf(L)); }
         else if (ymd >= "2026-12-30" && ymd <= "2026-12-31" && !has(L, "c2")) { tag = "c2"; mail = course.closing[1](firstOf(L)); }
       }

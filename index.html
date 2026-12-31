@@ -149,7 +149,7 @@ img{max-width:100%}
 @media (max-width:640px){.hxf .fig{aspect-ratio:3/4}.hxf .cap{left:8px;bottom:8px;font-size:9px}.bar nav a.dk{display:none}.bar nav{gap:20px}}
 @media (max-width:640px){.std{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 12px}.std .dont{grid-column:2}.std .dont::before{content:"We don't: ";font-size:11px;letter-spacing:.04em;text-transform:uppercase}.std.hd{display:none}.mem>div{padding-right:0}}
 </style>
-<script>/* Two switches, the same as on the 90 Days page. "go" follows the calendar from 1 January 2027. "ev" is the application version and stays off until APPLY is set to true. Preview with ?go=1, ?go=0, ?ev=1 or ?ev=0. */(function(){var APPLY=false,s=location.search,q=/[?&]ev=([01])/.exec(s),g=/[?&]go=([01])/.exec(s),ev=q?q[1]==='1':APPLY,go=ev||(g?g[1]==='1':Date.now()>=Date.UTC(2027,0,1)),c=document.documentElement.classList;if(ev)c.add('ev');if(go)c.add('go')})();</script>
+<script>/* Two switches, the same as on the 90 Days page. "go" is on (it used to wait for 1 January 2027). "ev" is the application version and stays off until APPLY is set to true. Preview with ?go=1, ?go=0, ?ev=1 or ?ev=0. */(function(){var APPLY=false,s=location.search,q=/[?&]ev=([01])/.exec(s),g=/[?&]go=([01])/.exec(s),ev=q?q[1]==='1':APPLY,go=ev||(g?g[1]==='1':true),c=document.documentElement.classList;if(ev)c.add('ev');if(go)c.add('go')})();</script>
 <style>html:not(.ev) .evo{display:none!important}html.ev .pre{display:none!important}html:not(.go) .d1{display:none!important}html.go .d0{display:none!important}</style>
 </head>
 <body>

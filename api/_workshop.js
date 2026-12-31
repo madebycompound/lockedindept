@@ -7,7 +7,7 @@ const SITE = "https://lockedindept.com";
 const LIVE_URL = "https://meet.google.com/nry-vjia-odr"; // Google Meet room. The same link is on /workshop/live.
 const REPLAY_URL = SITE + "/workshop/replay"; // where the recording can be watched
 const WHY = "you saved a seat for the 30 December workshop at lockedindept.com";
-const PITCH = "The 90 Days is where this plan gets done, with a daily plan in the app and a live call every Tuesday from 5 January. £697 until midnight on 31 December, then £1,497.";
+const PITCH = "The 90 Days is where this plan gets done, with a daily plan in the app and a live call every Tuesday at 11am UK. £697 for the first ten members, then £1,497.";
 // The replay stays up for seven days: until midnight at the end of 6 January.
 const REPLAY_ENDS = Date.UTC(2027, 0, 7);
 // From 1 January the start is rolling and the founding price is tied to the first ten members, not a date.
@@ -46,7 +46,7 @@ module.exports = {
     cta: "Join on Google Meet", url: LIVE_URL || SITE + "/workshop/live", why: WHY
   }),
   replay: (first, now) => {
-    const ev = (now || Date.now()) >= Date.UTC(2027, 0, 1);
+    const ev = true; // the founding price is tied to the first ten members now, not a date
     return {
       subject: ev ? "The workshop replay" : "The replay, and the last day at £697",
       kicker: "Workshop / Replay", title: "Here's the replay.",

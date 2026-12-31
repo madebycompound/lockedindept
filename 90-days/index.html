@@ -245,8 +245,8 @@ img{max-width:100%}
 .ph .rw{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid currentColor;font-size:16px}
 .ph .rw b{font-weight:800}
 </style>
-<script>/* Two switches. "go" follows the calendar: from 1 January 2027 the dated lines read as rolling, and the founding price is tied to the first ten members, not a date.
-"ev" is the application version (price hidden, apply first). It stays off until APPLY is set to true. Preview either with ?go=1, ?go=0, ?ev=1 or ?ev=0. */(function(){var APPLY=false,s=location.search,q=/[?&]ev=([01])/.exec(s),g=/[?&]go=([01])/.exec(s),ev=q?q[1]==='1':APPLY,go=ev||(g?g[1]==='1':Date.now()>=Date.UTC(2027,0,1)),c=document.documentElement.classList;if(ev)c.add('ev');if(go)c.add('go')})();</script>
+<script>/* Two switches. "go" is on: the dated lines read as rolling, and the founding price is tied to the first ten members, not a date. (It used to wait for 1 January 2027.)
+"ev" is the application version (price hidden, apply first). It stays off until APPLY is set to true. Preview either with ?go=1, ?go=0, ?ev=1 or ?ev=0. */(function(){var APPLY=false,s=location.search,q=/[?&]ev=([01])/.exec(s),g=/[?&]go=([01])/.exec(s),ev=q?q[1]==='1':APPLY,go=ev||(g?g[1]==='1':true),c=document.documentElement.classList;if(ev)c.add('ev');if(go)c.add('go')})();</script>
 <style>html:not(.ev) .evo{display:none!important}html.ev .pre{display:none!important}html:not(.go) .d1{display:none!important}html.go .d0{display:none!important}</style>
 </head>
 <body>
