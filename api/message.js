@@ -7,6 +7,22 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const url = process.env.SUPABASE_URL || "https://pqsgymxddtrmzpcawzxi.supabase.co";
   const anon = process.env.SUPABASE_ANON_KEY || "sb_publishable_wBq1dszXPJ2CZzqkQIRXTA_hXE3b3zI";
+  // Login help, no login needed: a member who was invited but never opened the invite link cannot get a login code,
+  // because their email was never confirmed. If that is the case for this email, confirm it so the code can be sent.
+  // It only ever touches people who were invited (by the coach or by buying), and always answers the same way.
+  if ((req.body || {}).unlock) {
+    const em = String(req.body.unlock || "").trim().toLowerCase(), key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    try {
+      if (key && /^\S+@\S+\.\S+$/.test(em) && em.length < 200) {
+        const HA = { apikey: key, authorization: "Bearer " + key, "content-type": "application/json" };
+        const r = await fetch(url + "/auth/v1/admin/users?per_page=1000", { headers: HA });
+        const j = r.ok ? await r.json() : null, list = (j && (j.users || j)) || [];
+        const x = (Array.isArray(list) ? list : []).find(v => String(v.email || "").toLowerCase() === em);
+        if (x && x.invited_at && !x.email_confirmed_at) await fetch(url + "/auth/v1/admin/users/" + x.id, { method: "PUT", headers: HA, body: JSON.stringify({ email_confirm: true }) });
+      }
+    } catch (e) {}
+    return res.status(200).json({ ok: true });
+  }
   const token = (req.headers.authorization || "").replace(/^Bearer /, "");
   if (!token) return res.status(401).json({ error: "log in first" });
   const H = { apikey: anon, authorization: "Bearer " + token };

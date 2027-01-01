@@ -923,9 +923,13 @@ document.getElementById('app').addEventListener('click',function(e){var b=e.targ
   if('login' in d){var em=(document.getElementById('em').value||'').trim(), lm=document.getElementById('lmsg');
     if(!/^\S+@\S+\.\S+$/.test(em)){lm.textContent='Type the email you joined with.';return}
     lm.textContent='Sending.'; b.disabled=true;
-    sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:false}}).then(function(r){ b.disabled=false;
-      if(r.error){lm.textContent='That did not work. Use the email you joined with, or message Josh.';return}
-      lemail=em; lstep=true; render(); var c=document.getElementById('cd'); if(c) c.focus(); }).catch(function(){b.disabled=false; lm.textContent='No connection. Try again in a moment.';});
+    var ask=function(){return sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:false}})};
+    var okGo=function(){b.disabled=false; lemail=em; lstep=true; render(); var c=document.getElementById('cd'); if(c) c.focus();};
+    ask().then(function(r){ if(!r.error) return okGo();
+      // Invited but never opened the invite: ask the server to clear that, then try once more.
+      return fetch('/api/message',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({unlock:em})}).then(function(){return ask()},function(){return ask()}).then(function(r2){
+        if(!r2.error) return okGo(); b.disabled=false; lm.textContent='That did not work. Use the email you joined with, or message Josh.'; });
+    }).catch(function(){b.disabled=false; lm.textContent='No connection. Try again in a moment.';});
     return;}
   if('relogin' in d){lstep=false; return render();}
   if('code' in d){var cd=(document.getElementById('cd').value||'').replace(/\D/g,''), lm2=document.getElementById('lmsg');
