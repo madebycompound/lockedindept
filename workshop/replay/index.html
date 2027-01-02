@@ -13,6 +13,13 @@
 .vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid .wait{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px)}
 .sec2{border-top:1px solid currentColor;margin-top:64px;padding-top:36px}
+.chap{max-width:min(1080px,calc((100vh - 120px)*16/9));margin:0 auto}
+.chap ol{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--ghost)}
+.chap button{font:inherit;width:100%;display:flex;gap:16px;align-items:baseline;text-align:left;background:none;color:inherit;border:0;border-bottom:1px solid var(--ghost);padding:14px 2px;min-height:48px;cursor:pointer;line-height:1.3}
+.chap button:hover span:last-child,.chap button:focus-visible span:last-child{text-decoration:underline}
+.chap button span:first-child{flex:none;width:4.6em;font-weight:700;font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.chap button.on{background:#E8FF2A;color:#0B0B0B}
+@media(min-width:800px){.chap ol{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
 .rail{position:relative;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;max-width:1200px;border:1px solid var(--ghost);scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail img{flex:none;width:100%;height:auto;aspect-ratio:16/9;scroll-snap-align:center;scroll-snap-stop:always;display:block}
@@ -38,6 +45,7 @@
 <p class="lbl" style="margin-top:20px"><span style="background:#E8FF2A;color:#0B0B0B;padding:5px 8px">Up until midnight on 6 January</span></p>
 
 <div class="vid" id="vid"><div class="wait"><p class="lbl" style="margin:0 0 12px;opacity:.7">Replay</p><p class="big" style="font-size:clamp(26px,4.4vw,60px)">The recording is on its way.</p><p style="margin:16px 0 0;max-width:30em;line-height:1.5">It's being uploaded now. Check back shortly, or use the slides below to work through it on your own.</p></div></div>
+<div class="chap" id="chap" hidden><p class="lbl mute" style="margin:0">Jump to a part</p><ol id="chapl"></ol></div>
 
 <section class="sec2">
 <p class="lbl mute" style="margin:0 0 12px">The slides</p>
@@ -85,6 +93,14 @@ if(VIDEO){var e=embed(VIDEO),el;
   if(e){el=document.createElement("iframe");el.src=e;el.title="Workshop replay";el.allow="fullscreen; picture-in-picture; encrypted-media";el.allowFullscreen=true;}
   else{el=document.createElement("video");el.src=VIDEO;el.controls=true;el.playsInline=true;el.preload="metadata";el.poster="/workshop/replay/slides/01.jpg";}
   v.textContent="";v.appendChild(el);}
+// Chapters. Times are seconds into the recording.
+var CH=[[0,"What you stand for, and against"],[470,"Twelve months from now: build, become, life"],[3565,"Four scores out of ten"],[3990,"Good month, slow month, repeat"],[4440,"A freelancer gets compared. A brand gets chosen."],[4935,"Your 90 days on one page"],[5055,"From your number to what you do each week"],[5805,"Should you pick a niche?"],[6325,"The fastest path to cash"]];
+if(VIDEO&&/youtube-nocookie/.test(e||"")){var cl=document.getElementById("chapl"),ch="";
+  CH.forEach(function(c,k){var t=c[0],hh=Math.floor(t/3600),mm=Math.floor(t%3600/60),ss=t%60;ch+='<li><button type="button" data-k="'+k+'"><span>'+(hh?hh+":"+(mm<10?"0":"")+mm:mm)+":"+(ss<10?"0":"")+ss+"</span><span>"+c[1]+"</span></button></li>";});
+  cl.innerHTML=ch;document.getElementById("chap").hidden=false;
+  cl.addEventListener("click",function(x){var b=x.target.closest("button");if(!b)return;var c=CH[+b.dataset.k];
+    el.src=e+"&start="+c[0]+"&autoplay=1";[].forEach.call(cl.querySelectorAll("button"),function(y){y.classList.toggle("on",y===b)});
+    v.scrollIntoView({behavior:"smooth",block:"center"});});}
 var rail=document.getElementById("rail"),h="";
 for(var i=1;i<=N;i++)h+='<img src="/workshop/replay/slides/'+(i<10?"0":"")+i+'.jpg" width="1600" height="900" alt="Workshop slide '+i+' of '+N+'"'+(i>2?' loading="lazy"':"")+">";
 rail.innerHTML=h;
