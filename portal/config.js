@@ -5,7 +5,7 @@ window.LID_CONFIG = {
   SUPABASE_URL: "https://pqsgymxddtrmzpcawzxi.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_wBq1dszXPJ2CZzqkQIRXTA_hXE3b3zI",
   CAL_LINK: "",                 // e.g. https://cal.com/joshpearson/locked-in-1-1
-  GROUP_CALL_LINK: "",          // Zoom / Meet link for the weekly group call
+  GROUP_CALL_LINK: "https://meet.google.com/nhq-urkm-dnt",          // Zoom / Meet link for the weekly group call
   COMMUNITY_LINK: "",           // WhatsApp / Slack / Circle link
   COACH_EMAILS: ["info@madebycompound.com"],   // who sees the Coach view (must also be invited members)
   SUPPORT_EMAIL: "hello@lockedindept.com"
